@@ -2,9 +2,11 @@
 
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#eaf5f9',
+    backgroundColor: Brand[50],
     flex: 1,
   },
   content: {
@@ -47,7 +49,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   selectedThemeCard: {
-    borderColor: '#409CB7',
+    borderColor: Brand[500],
     borderWidth: 3,
   },
   themeIcon: {
@@ -64,7 +66,7 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
   },
   actionMessage: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -125,13 +127,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   copyAddressButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 11,
     fontWeight: '600',
   },
   addMissionButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     justifyContent: 'center',
     minHeight: 38,
@@ -252,7 +254,7 @@ export const styles = StyleSheet.create({
     width: 47,
   },
   selectedDateOption: {
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
   },
   dateOptionText: {
     color: '#8A9194',
@@ -271,7 +273,7 @@ export const styles = StyleSheet.create({
   },
   confirmDateButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     height: 50,
     justifyContent: 'center',
@@ -310,7 +312,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
   },
   scheduleMissionCount: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 13,
     fontWeight: '700',
     marginLeft: 12,

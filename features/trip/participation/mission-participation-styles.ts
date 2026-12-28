@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // 미션 참여 화면의 참여자 목록과 하단 액션 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -45,7 +47,7 @@ export const styles = StyleSheet.create({
   },
   leaderCard: {
     alignItems: 'center',
-    backgroundColor: '#E9F8FF',
+    backgroundColor: Brand[50],
     borderRadius: 20,
     flexDirection: 'row',
     gap: 13,
@@ -60,13 +62,13 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   leaderBadge: {
-    backgroundColor: '#C9EBFA',
+    backgroundColor: Brand[200],
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
   leaderBadgeText: {
-    color: '#63B5CD',
+    color: Brand[400],
     fontSize: 12,
     fontWeight: '600',
   },
@@ -109,10 +111,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   enabledStartButton: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   disabledStartButton: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
   },
   startButtonText: {
     color: '#FFFFFF',
@@ -120,7 +122,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   disabledStartButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
   },
   participationButton: {
     alignItems: 'center',
@@ -129,10 +131,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   participateButton: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   passButton: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
   },
   participationButtonText: {
     color: '#FFFFFF',
@@ -140,7 +142,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   passButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
   },
   message: {
     color: '#D06958',

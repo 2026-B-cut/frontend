@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 
@@ -255,7 +256,7 @@ const styles = StyleSheet.create({
     width: '14.2%',
   },
   rangeFill: {
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
     bottom: 3,
     left: 0,
     position: 'absolute',
@@ -295,13 +296,13 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
   activeConfirmButton: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   disabledConfirmButton: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
   },
   confirmButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '500',
   },

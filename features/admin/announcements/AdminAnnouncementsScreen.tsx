@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Modal, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -165,7 +166,7 @@ export default function AdminAnnouncementsScreen() {
         <TopBar onBack={() => router.back()} title="운영자 공지 관리" />
       </View>
 
-      {isLoading || isAdminAuthorized === null ? <ActivityIndicator color="#74B1C9" style={styles.message} /> : !isAdminAuthorized ? (
+      {isLoading || isAdminAuthorized === null ? <ActivityIndicator color={Brand[400]} style={styles.message} /> : !isAdminAuthorized ? (
         <View style={styles.permissionState}>
           <Text style={styles.permissionTitle}>운영자 권한이 필요해요.</Text>
           <Text style={styles.permissionMessage}>일반 계정은 운영자 공지 관리 화면을 사용할 수 없습니다.</Text>
@@ -186,7 +187,7 @@ export default function AdminAnnouncementsScreen() {
             if (!isLoadingMore && hasNext) void loadPage(page + 1, 'more');
           }}
           onEndReachedThreshold={0.5}
-          refreshControl={<RefreshControl onRefresh={() => void loadPage(1, 'refresh')} refreshing={isRefreshing} tintColor="#74B1C9" />}
+          refreshControl={<RefreshControl onRefresh={() => void loadPage(1, 'refresh')} refreshing={isRefreshing} tintColor={Brand[400]} />}
           renderItem={({ item }) => (
             <View style={styles.card}>
               <View style={styles.cardHeader}>
@@ -202,7 +203,7 @@ export default function AdminAnnouncementsScreen() {
               </View>
             </View>
           )}
-          ListFooterComponent={isLoadingMore ? <ActivityIndicator color="#74B1C9" style={styles.loadingMore} /> : null}
+          ListFooterComponent={isLoadingMore ? <ActivityIndicator color={Brand[400]} style={styles.loadingMore} /> : null}
           showsVerticalScrollIndicator={false}
         />
       )}

@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -71,7 +72,7 @@ export default function AnnouncementDetailScreen() {
       ) : errorMessage ? (
         <Text style={styles.message}>{errorMessage}</Text>
       ) : (
-        <ActivityIndicator color="#74B1C9" style={styles.message} />
+        <ActivityIndicator color={Brand[400]} style={styles.message} />
       )}
     </View>
   );

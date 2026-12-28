@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -60,7 +61,7 @@ export default function AnnouncementsScreen() {
       </View>
 
       {isLoading ? (
-        <ActivityIndicator color="#74B1C9" style={styles.message} />
+        <ActivityIndicator color={Brand[400]} style={styles.message} />
       ) : (
         <FlatList
           contentContainerStyle={[styles.listContent, { paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding }]}
@@ -71,14 +72,14 @@ export default function AnnouncementsScreen() {
               <Text style={styles.emptyMessage}>{errorMessage || '등록된 공지사항이 없어요.'}</Text>
             </View>
           }
-          ListFooterComponent={isLoadingMore ? <ActivityIndicator color="#74B1C9" style={styles.loadingMore} /> : null}
+          ListFooterComponent={isLoadingMore ? <ActivityIndicator color={Brand[400]} style={styles.loadingMore} /> : null}
           onEndReached={() => {
             if (!isLoadingMore && hasNext) {
               void loadPage(page + 1, 'more');
             }
           }}
           onEndReachedThreshold={0.5}
-          refreshControl={<RefreshControl onRefresh={() => void loadPage(1, 'refresh')} refreshing={isRefreshing} tintColor="#74B1C9" />}
+          refreshControl={<RefreshControl onRefresh={() => void loadPage(1, 'refresh')} refreshing={isRefreshing} tintColor={Brand[400]} />}
           renderItem={({ item }) => (
             <ScalePressable onPress={() => openAnnouncement(item)} pressedScale={0.98} style={styles.item}>
               <View style={styles.itemHeader}>

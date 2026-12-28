@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import {
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
   },
   retryButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     marginTop: 18,
     minWidth: 132,

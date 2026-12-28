@@ -1,5 +1,6 @@
 import { ActivityIndicator, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 
 import { FlowButton } from '@/components/flow-screen';
@@ -25,7 +26,7 @@ export function TripInvitePreview({ invitePreview, message, onAccept, onBack, on
 
   return (
     <View style={styles.centerContainer}>
-      {isBusy ? <ActivityIndicator color="#409CB7" /> : null}
+      {isBusy ? <ActivityIndicator color={Brand[500]} /> : null}
       <Text style={styles.previewTitle}>{title}</Text>
 
       {invitePreview && status !== 'success' ? (

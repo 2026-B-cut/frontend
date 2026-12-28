@@ -1,13 +1,14 @@
 import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
 import type { TripInvite } from '@/lib/trip-invite-api';
 
 // 여행 초대 화면에서 사용하는 데이터 변환·검증 유틸입니다.
 
 export const INVITE_COMPANIONS = [
-  { label: '나', color: '#b9d7ee' },
+  { label: '나', color: Brand[200] },
   { label: '선우', color: '#c9d1d7' },
 ];
 

@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // review 화면의 댓글·사진·입력 영역 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -88,7 +90,7 @@ export const styles = StyleSheet.create({
     fontWeight: '800',
   },
   memberReady: {
-    color: '#409CB7',
+    color: Brand[500],
   },
   readyGuide: {
     alignItems: 'center',
@@ -104,7 +106,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   readyAutoText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 21,
@@ -133,10 +135,10 @@ export const styles = StyleSheet.create({
     width: 8
   },
   pageDotActive: {
-    backgroundColor: '#A9D4E3'
+    backgroundColor: Brand[300]
   },
   progressBox: {
-    backgroundColor: '#EAF5F8',
+    backgroundColor: Brand[100],
     borderRadius: 14,
     padding: 14,
   },
@@ -294,7 +296,7 @@ export const styles = StyleSheet.create({
   },
   sendButton: {
     alignItems: 'center',
-    backgroundColor: '#ADD8E7',
+    backgroundColor: Brand[300],
     borderRadius: 999,
     height: 38,
     justifyContent: 'center',
@@ -308,7 +310,7 @@ export const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#6EA8BE',
+    backgroundColor: Brand[400],
     borderRadius: 14,
     justifyContent: 'center',
     minHeight: 52,

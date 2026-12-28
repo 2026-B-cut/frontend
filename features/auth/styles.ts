@@ -1,7 +1,9 @@
 // 인증 화면 전체에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-export const MATCH_COLOR = '#409CB7';
+import { Brand } from '@/constants/design';
+
+export const MATCH_COLOR = Brand[500];
 export const MISMATCH_COLOR = '#B74040';
 
 export const styles = StyleSheet.create({
@@ -157,7 +159,7 @@ export const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     borderRadius: 14,
     justifyContent: 'center',
     marginTop: 32,
@@ -167,7 +169,7 @@ export const styles = StyleSheet.create({
     opacity: 0.65,
   },
   primaryButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '500',
   },

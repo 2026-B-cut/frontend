@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
@@ -65,12 +66,12 @@ export default function MissionReviewScreen() {
 
       {isLoading && !session ? (
         <View style={styles.centerState}>
-          <ActivityIndicator color="#409CB7" />
+          <ActivityIndicator color={Brand[500]} />
           <Text style={styles.stateText}>서버에서 세션을 불러오는 중이에요.</Text>
         </View>
       ) : isWaitingForReveal ? (
         <View style={styles.centerState}>
-          <ActivityIndicator color="#409CB7" />
+          <ActivityIndicator color={Brand[500]} />
           <Text style={styles.stateText}>참여자들의 촬영이 끝나면 댓글 화면이 열려요.</Text>
         </View>      ) : (
         <View style={styles.reviewStage}>

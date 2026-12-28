@@ -1,6 +1,7 @@
 import { Image, type ImageSource } from 'expo-image';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 
 const missionLevelFrames = [
@@ -10,9 +11,9 @@ const missionLevelFrames = [
 ];
 
 const missionLevelByType = {
-  BASIC: { accentColor: '#437084', frame: missionLevelFrames[0], label: '기본 미션', titleColor: '#163745' },
-  RARE: { accentColor: '#83B1C3', frame: missionLevelFrames[1], label: '희귀 미션', titleColor: '#F3F9FC' },
-  SIDE: { accentColor: '#245B6B', frame: missionLevelFrames[2], label: '사이드 미션', titleColor: '#182428' },
+  BASIC: { accentColor: Brand[700], frame: missionLevelFrames[0], label: '기본 미션', titleColor: Brand[950] },
+  RARE: { accentColor: Brand[400], frame: missionLevelFrames[1], label: '희귀 미션', titleColor: Brand[50] },
+  SIDE: { accentColor: Brand[800], frame: missionLevelFrames[2], label: '사이드 미션', titleColor: '#182428' },
 };
 
 export type MissionCardData = {

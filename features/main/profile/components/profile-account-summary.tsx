@@ -1,6 +1,7 @@
 // 로그인 정보와 활동 정보를 보여주는 계정 관리 화면의 본문입니다.
 import { ActivityIndicator, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 
 import { styles } from '../styles';
@@ -42,7 +43,7 @@ export function ProfileAccountSummary({
     <View style={[styles.accountSummarySection, { paddingHorizontal: horizontalPadding }]}>
       {isLoading ? (
         <View style={styles.accountLoadingState}>
-          <ActivityIndicator color="#6EA4BF" />
+          <ActivityIndicator color={Brand[500]} />
           <Text style={styles.accountLoadingText}>계정 정보를 불러오는 중이에요.</Text>
         </View>
       ) : null}

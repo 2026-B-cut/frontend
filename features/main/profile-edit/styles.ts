@@ -1,6 +1,8 @@
 // 프로필 편집 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   keyboardView: {
     backgroundColor: '#ffffff',
@@ -95,7 +97,7 @@ export const styles = StyleSheet.create({
   saveButton: {
     alignItems: 'center',
     alignSelf: 'center',
-    backgroundColor: '#6EA6BF',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     justifyContent: 'center',
     minHeight: 65,
@@ -163,7 +165,7 @@ export const styles = StyleSheet.create({
     width: 58,
   },
   profileOptionSelected: {
-    borderColor: '#6EA6BF',
+    borderColor: Brand[400],
   },
   profileOptionImage: {
     height: '100%',
@@ -183,21 +185,21 @@ export const styles = StyleSheet.create({
   },
   sheetDeleteButton: {
     alignItems: 'center',
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
     borderRadius: 18,
     flex: 1,
     height: 58,
     justifyContent: 'center',
   },
   sheetDeleteText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '500',
     letterSpacing: 0,
   },
   sheetSaveButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 18,
     flex: 1,
     height: 58,

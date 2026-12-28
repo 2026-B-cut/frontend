@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { getMissionCardLevel } from '@/components/mission-card';
 import { LocalizedText as Text } from '@/components/localized-text';
@@ -52,7 +53,7 @@ export function ActiveMissionStartModal({
               disabled={isSessionBusy}
               onPress={onStart}
               pressedScale={0.97}
-              style={[styles.missionStartButton, { backgroundColor: '#63B5CD' }]}>
+              style={[styles.missionStartButton, { backgroundColor: Brand[400] }]}>
               {isSessionBusy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.missionStartButtonText}>미션 시작하기</Text>}
             </ScalePressable>
           </View>

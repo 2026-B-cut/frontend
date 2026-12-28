@@ -2,6 +2,7 @@
 
 import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -105,7 +106,7 @@ export function SchedulePickerModal({
               })}
             </View>
           )}
-          {isAddingMission ? <ActivityIndicator color="#409CB7" style={styles.panelLoader} /> : null}
+          {isAddingMission ? <ActivityIndicator color={Brand[500]} style={styles.panelLoader} /> : null}
         </Pressable>
       </Pressable>
     </Modal>

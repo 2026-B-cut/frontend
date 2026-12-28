@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
 
@@ -155,7 +156,7 @@ export function TripEditForm({
       </ScrollView>
 
       <View style={[styles.bottomBar, { paddingBottom: bottomSafeInset + 10, paddingHorizontal: horizontalPadding }]}>
-        <ScalePressable accessibilityRole="button" disabled={isSaving || !canSubmit} onPress={() => void handleSave()} pressedScale={0.98} style={[styles.saveButton, canSubmit && styles.activeSaveButton]}>{isSaving ? <ActivityIndicator color={canSubmit ? '#FFFFFF' : '#6EA4BF'} /> : <Text style={[styles.saveText, canSubmit && styles.activeSaveText]}>수정 완료</Text>}</ScalePressable>
+        <ScalePressable accessibilityRole="button" disabled={isSaving || !canSubmit} onPress={() => void handleSave()} pressedScale={0.98} style={[styles.saveButton, canSubmit && styles.activeSaveButton]}>{isSaving ? <ActivityIndicator color={canSubmit ? '#FFFFFF' : Brand[500]} /> : <Text style={[styles.saveText, canSubmit && styles.activeSaveText]}>수정 완료</Text>}</ScalePressable>
       </View>
 
       <TripDatePicker endDate={endDate} onClose={() => setDatePickerVisible(false)} onConfirm={handleDateConfirm} startDate={startDate} visible={datePickerVisible} />

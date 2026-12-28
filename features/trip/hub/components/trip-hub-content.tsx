@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -86,7 +87,7 @@ export function TripHubContent({
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>여행 목록</Text>
           <View style={styles.sectionActions}>
-            {isLoading || isSavingOrder ? <ActivityIndicator color="#6EA4BF" /> : null}
+            {isLoading || isSavingOrder ? <ActivityIndicator color={Brand[500]} /> : null}
             <Pressable accessibilityLabel={isEditing ? '여행 목록 편집 완료' : '여행 목록 편집'} onPress={() => { setActiveDrag(null); setIsEditing(!isEditing); }} style={styles.moreButton}>
               <Text style={[styles.moreIcon, isEditing && styles.doneText]}>{isEditing ? '완료' : '•••'}</Text>
             </Pressable>

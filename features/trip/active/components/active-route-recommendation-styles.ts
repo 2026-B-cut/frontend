@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     marginTop: 51,
@@ -9,7 +11,7 @@ export const styles = StyleSheet.create({
   },
   dayHeader: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     flexDirection: 'row',
     minHeight: 40,
@@ -41,7 +43,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 10,
   },
   routeButtonText: {
-    color: '#2F7F9A',
+    color: Brand[600],
     fontSize: 12,
     fontWeight: '500',
   },

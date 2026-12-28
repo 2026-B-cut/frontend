@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -418,7 +419,7 @@ const styles = StyleSheet.create({
     width: 48,
   },
   toggleOn: {
-    backgroundColor: '#64ABBF',
+    backgroundColor: Brand[400],
   },
   toggleOff: {
     backgroundColor: '#D9E4E7',
@@ -443,7 +444,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   toggleStateOn: {
-    color: '#287D95',
+    color: Brand[600],
   },
   toggleStateOff: {
     color: '#8A9194',

@@ -1,6 +1,8 @@
 // 알림 설정 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
@@ -101,7 +103,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   requiredLabel: {
-    color: '#287D95',
+    color: Brand[600],
     fontSize: 11,
     fontWeight: '700',
   },
@@ -125,7 +127,7 @@ export const styles = StyleSheet.create({
     width: 48,
   },
   toggleOn: {
-    backgroundColor: '#64ABBF',
+    backgroundColor: Brand[400],
   },
   toggleOff: {
     backgroundColor: '#D9E4E7',
@@ -150,7 +152,7 @@ export const styles = StyleSheet.create({
     marginTop: 3,
   },
   toggleStateOn: {
-    color: '#287D95',
+    color: Brand[600],
   },
   toggleStateOff: {
     color: '#8A9194',
@@ -163,7 +165,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
   },
   systemSettingStatus: {
-    color: '#64ABBF',
+    color: Brand[400],
     fontSize: 11,
     lineHeight: 16,
     marginTop: 4,

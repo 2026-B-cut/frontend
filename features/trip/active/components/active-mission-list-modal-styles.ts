@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // active 여행 화면의 날짜별 미션 관리 모달 스타일입니다.
 export const styles = StyleSheet.create({
   modalBackdrop: {
@@ -25,7 +27,7 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
   },
   missionListMessage: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 17,
@@ -114,7 +116,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   selectedDateEditorOption: {
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
   },
   dateEditorText: {
     color: '#53626A',
@@ -151,7 +153,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
   },
   panelMissionStatus: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 11,
     fontWeight: '700',
     marginTop: 6,

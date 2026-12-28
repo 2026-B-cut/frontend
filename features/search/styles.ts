@@ -1,6 +1,8 @@
 // 검색 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
@@ -99,13 +101,13 @@ export const styles = StyleSheet.create({
   },
   recommendedChip: {
     alignItems: 'center',
-    backgroundColor: '#EAF4F9',
+    backgroundColor: Brand[100],
     borderRadius: 18,
     minHeight: 36,
     paddingHorizontal: 14,
   },
   recommendedChipText: {
-    color: '#659AB3',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '500',
     lineHeight: 36,
@@ -144,13 +146,13 @@ export const styles = StyleSheet.create({
     marginTop: 1,
   },
   resultImage: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     height: 77,
     width: 113,
   },
   resultImagePlaceholder: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     height: 77,
     width: 113,
@@ -170,7 +172,7 @@ export const styles = StyleSheet.create({
   },
   resultTag: {
     alignItems: 'center',
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
     borderRadius: 18,
     flexDirection: 'row',
     gap: 6,
@@ -178,7 +180,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   resultTagText: {
-    color: '#2F7F9A',
+    color: Brand[600],
     fontSize: 12,
     fontWeight: '500',
   },
@@ -230,13 +232,13 @@ export const styles = StyleSheet.create({
     paddingTop: 16,
   },
   detailImage: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 16,
     height: 210,
     width: '100%',
   },
   detailImagePlaceholder: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 16,
     height: 210,
     width: '100%',
@@ -256,7 +258,7 @@ export const styles = StyleSheet.create({
     marginTop: 3,
   },
   detailPhone: {
-    color: '#659AB3',
+    color: Brand[500],
     fontSize: 13,
     fontWeight: '500',
     lineHeight: 20,
@@ -336,20 +338,20 @@ export const styles = StyleSheet.create({
     marginTop: 3,
   },
   missionRecommendationDistance: {
-    color: '#659AB3',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 19,
     marginTop: 2,
   },
   missionRecommendationImage: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     height: 76,
     width: 110,
   },
   missionRecommendationImagePlaceholder: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     height: 76,
     width: 110,
@@ -368,13 +370,13 @@ export const styles = StyleSheet.create({
     marginTop: 13,
   },
   matchReason: {
-    backgroundColor: '#E5F2F8',
+    backgroundColor: Brand[100],
     borderRadius: 15,
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
   matchReasonText: {
-    color: '#659AB3',
+    color: Brand[500],
     fontSize: 11,
     fontWeight: '500',
     lineHeight: 16,
@@ -465,13 +467,13 @@ export const styles = StyleSheet.create({
   },
   introImage: {
     aspectRatio: 1.5,
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 16,
     width: '100%',
   },
   introImagePlaceholder: {
     aspectRatio: 1.5,
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 16,
     width: '100%',
   },
@@ -496,13 +498,13 @@ export const styles = StyleSheet.create({
     marginTop: 17,
   },
   placeTag: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     borderRadius: 50,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
   placeTagText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '500',
   },
@@ -525,7 +527,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
   },
   eventSection: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     paddingBottom: 44,
     paddingTop: 42,
   },
@@ -536,7 +538,7 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
   },
   sectionTitleAccent: {
-    color: '#4C88A4',
+    color: Brand[600],
   },
   eventList: {
     gap: 14,
@@ -562,7 +564,7 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
   },
   eventImage: {
-    backgroundColor: '#DDEBF2',
+    backgroundColor: Brand[100],
     borderRadius: 8,
     height: 58,
     width: 78,
@@ -624,29 +626,29 @@ export const styles = StyleSheet.create({
     width: 251,
   },
   missionCardSea: {
-    backgroundColor: '#ABD4E3',
+    backgroundColor: Brand[300],
   },
   missionCardMountain: {
     backgroundColor: '#B8D7C2',
   },
   missionCardCity: {
-    backgroundColor: '#304957',
+    backgroundColor: Brand[900],
   },
   missionBadge: {
     alignSelf: 'center',
-    borderColor: '#5C7C8A',
+    borderColor: Brand[600],
     borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
   missionBadgeText: {
-    color: '#456778',
+    color: Brand[700],
     fontSize: 11,
     lineHeight: 16,
   },
   missionCardTitle: {
-    color: '#243A4A',
+    color: Brand[950],
     fontSize: 20,
     fontWeight: '700',
     lineHeight: 29,
@@ -664,7 +666,7 @@ export const styles = StyleSheet.create({
     marginTop: 7,
   },
   missionCardDescription: {
-    color: '#456778',
+    color: Brand[700],
     fontSize: 12,
     lineHeight: 19,
     marginTop: 2,

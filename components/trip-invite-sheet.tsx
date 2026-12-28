@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, StyleSheet, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   message: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     lineHeight: 17,
     marginTop: 10,

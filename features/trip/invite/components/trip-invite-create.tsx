@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, Modal, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { INVITE_COMPANIONS } from '@/features/trip/invite/trip-invite-data';
@@ -73,7 +74,7 @@ export function TripInviteCreate({
             onPress={onCreateInvite}
             style={styles.companionItem}>
             <View style={[styles.addAvatar, { height: avatarSize, width: avatarSize }, isCreatingInvite && styles.disabledButton]}>
-              {isCreatingInvite ? <ActivityIndicator color="#409CB7" /> : <Text style={styles.addIcon}>+</Text>}
+              {isCreatingInvite ? <ActivityIndicator color={Brand[500]} /> : <Text style={styles.addIcon}>+</Text>}
             </View>
             <Text style={styles.mutedLabel}>추가</Text>
           </Pressable>

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 import type { ReactNode } from 'react';
 
+import { Brand } from '@/constants/design';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import {
   AuthApiError,
@@ -175,7 +176,7 @@ export default function TermsAgreementScreen() {
             onPress={completeAgreement}
             style={[styles.completeButton, allSelected && styles.completeButtonSelected]}>
             {isCompleting ? (
-              <ActivityIndicator color={allSelected ? '#FFFFFF' : '#409CB7'} />
+              <ActivityIndicator color={allSelected ? '#FFFFFF' : Brand[500]} />
             ) : (
               <TextBlock style={[styles.completeButtonText, allSelected && styles.completeButtonTextSelected]}>완료</TextBlock>
             )}
@@ -304,17 +305,17 @@ const styles = StyleSheet.create({
   },
   completeButton: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     borderRadius: 10,
     justifyContent: 'center',
     marginTop: 24,
     minHeight: 63,
   },
   completeButtonSelected: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   completeButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '500',
   },

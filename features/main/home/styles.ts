@@ -1,6 +1,8 @@
 // main 홈과 매거진 카드에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
@@ -27,7 +29,7 @@ export const styles = StyleSheet.create({
     width: 56,
   },
   magazineCard: {
-    backgroundColor: '#224958',
+    backgroundColor: Brand[900],
     borderRadius: 20,
     flex: 1,
     flexDirection: 'row',

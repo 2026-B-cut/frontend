@@ -1,4 +1,5 @@
 // 검색 결과에서 선택한 관광지 상세 화면입니다.
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { MissionCard } from '@/components/mission-card';
 import { TopBar } from '@/components/top-bar';
@@ -358,8 +359,8 @@ export default function TourismPlaceDetailScreen() {
         <Svg height="100%" pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} width="100%">
           <Defs>
             <LinearGradient id="tourism-detail-background" x1="0" x2="0" y1="0" y2="1">
-              <Stop offset="0" stopColor="#BDEAFB" stopOpacity="0.7" />
-              <Stop offset="0.24" stopColor="#BDEAFB" stopOpacity="0.32" />
+              <Stop offset="0" stopColor={Brand[200]} stopOpacity="0.7" />
+              <Stop offset="0.24" stopColor={Brand[200]} stopOpacity="0.32" />
               <Stop offset="0.56" stopColor="#FFFFFF" stopOpacity="0" />
             </LinearGradient>
           </Defs>
@@ -403,7 +404,7 @@ export default function TourismPlaceDetailScreen() {
         </View>
       ) : (
         <View style={styles.detailLoadingState}>
-          <ActivityIndicator color="#74B1C9" />
+          <ActivityIndicator color={Brand[400]} />
         </View>
       )}
     </View>

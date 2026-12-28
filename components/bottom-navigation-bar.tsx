@@ -3,6 +3,7 @@ import { router, usePathname, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useTutorialTarget, type TutorialTargetId } from '@/components/tutorial-provider';
 
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
   },
   searchButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 52,
     justifyContent: 'center',

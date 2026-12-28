@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -61,7 +62,7 @@ export function MissionParticipationView({
 
       {isLoading || (session?.members.length === 1 && !message) ? (
         <View style={styles.centerState}>
-          <ActivityIndicator color="#409CB7" />
+          <ActivityIndicator color={Brand[500]} />
           {session?.members.length === 1 ? <Text style={styles.stateText}>촬영 화면을 준비하고 있어요.</Text> : null}
         </View>
       ) : (
@@ -103,7 +104,7 @@ export function MissionParticipationView({
                 onPress={() => void handleStart()}
                 pressedScale={0.97}
                 style={[styles.startButton, participantCount > 0 ? styles.enabledStartButton : styles.disabledStartButton]}>
-                {isSubmitting ? <ActivityIndicator color={participantCount > 0 ? '#FFFFFF' : '#409CB7'} /> : <Text style={[styles.startButtonText, participantCount === 0 && styles.disabledStartButtonText]}>미션 시작</Text>}
+                {isSubmitting ? <ActivityIndicator color={participantCount > 0 ? '#FFFFFF' : Brand[500]} /> : <Text style={[styles.startButtonText, participantCount === 0 && styles.disabledStartButtonText]}>미션 시작</Text>}
               </ScalePressable>
             </View>
           ) : canChangeParticipation ? (
@@ -114,7 +115,7 @@ export function MissionParticipationView({
                 pressedScale={0.97}
                 style={[styles.participationButton, isMyParticipationActive ? styles.passButton : styles.participateButton]}>
                 {isSubmitting ? (
-                  <ActivityIndicator color={isMyParticipationActive ? '#409CB7' : '#FFFFFF'} />
+                  <ActivityIndicator color={isMyParticipationActive ? Brand[500] : '#FFFFFF'} />
                 ) : (
                   <Text style={[styles.participationButtonText, isMyParticipationActive && styles.passButtonText]}>
                     {isMyParticipationActive ? '패스하기' : '참여하기'}

@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Modal, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -81,7 +82,7 @@ export function ProfileDeleteAccountModal({
             onPress={() => setHasAgreed((previous) => !previous)}
             style={styles.agreementRow}>
             <MaterialCommunityIcons
-              color={hasAgreed ? '#409CB7' : '#AAB5B8'}
+              color={hasAgreed ? Brand[500] : '#AAB5B8'}
               name={hasAgreed ? 'checkbox-marked' : 'checkbox-blank-outline'}
               size={23}
             />

@@ -1,8 +1,10 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#f1f8fb',
+    backgroundColor: Brand[50],
     flex: 1,
   },
   header: {
@@ -61,14 +63,14 @@ export const styles = StyleSheet.create({
     shadowRadius: 8,
   },
   selectedCategoryButton: {
-    backgroundColor: '#64ABBF',
+    backgroundColor: Brand[400],
   },
   categoryIcon: {
     height: 24,
     width: 24,
   },
   categoryLabel: {
-    color: '#224853',
+    color: Brand[900],
     fontSize: 12,
     fontWeight: '500',
   },
@@ -113,10 +115,11 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   },
   /*
+  // 디버그 스타일을 사용할 때는 @/constants/design에서 brandRgba도 가져옵니다.
   districtTouchDebugOverlay: {
     alignItems: 'center',
-    backgroundColor: 'rgba(64, 156, 183, 0.28)',
-    borderColor: '#2F8DA4',
+    backgroundColor: brandRgba(500, 0.28),
+    borderColor: Brand[600],
     borderRadius: 4,
     borderWidth: 1,
     bottom: -6,
@@ -127,7 +130,7 @@ export const styles = StyleSheet.create({
     top: -6,
   },
   districtTouchDebugText: {
-    color: '#15566A',
+    color: Brand[800],
     fontSize: 9,
     fontWeight: '700',
     textAlign: 'center',

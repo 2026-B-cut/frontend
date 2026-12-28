@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // 여행 일정 수정 화면의 입력·동행자·미션 관리 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -72,7 +74,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   changedDateBox: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
   },
   dateText: {
     color: '#8A9194',
@@ -123,7 +125,7 @@ export const styles = StyleSheet.create({
   },
   avatar: {
     alignItems: 'center',
-    backgroundColor: '#DCEAF0',
+    backgroundColor: Brand[100],
     borderRadius: 44,
     height: 56,
     justifyContent: 'center',
@@ -246,16 +248,16 @@ export const styles = StyleSheet.create({
   },
   saveButton: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
     borderRadius: 42,
     height: 63,
     justifyContent: 'center',
   },
   activeSaveButton: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   saveText: {
-    color: '#6EA4BF',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '600',
   },

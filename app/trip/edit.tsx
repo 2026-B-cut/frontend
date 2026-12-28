@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { TripEditForm } from '@/features/trip/edit/components/trip-edit-form';
 import { getParamValue } from '@/features/trip/trip-data';
 import { useTripEdit } from '@/features/trip/edit/hooks/use-trip-edit';
@@ -17,7 +18,7 @@ export default function EditTripScreen() {
   const edit = useTripEdit({ onSaveSuccess: handleSaveSuccess, scheduleId });
 
   if (edit.isLoading) {
-    return <View style={styles.center}><ActivityIndicator color="#6EA4BF" /></View>;
+    return <View style={styles.center}><ActivityIndicator color={Brand[500]} /></View>;
   }
 
   return (

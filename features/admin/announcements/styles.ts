@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: { backgroundColor: '#F7FAFB', flex: 1 },
   header: { alignItems: 'center', flexDirection: 'row', height: 44, justifyContent: 'space-between' },
@@ -12,13 +14,13 @@ export const styles = StyleSheet.create({
   content: { paddingTop: 24 },
   toolbar: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 14 },
   count: { color: '#53666D', fontSize: 13 },
-  createButton: { backgroundColor: '#409CB7', borderRadius: 10, minHeight: 42, justifyContent: 'center', paddingHorizontal: 15 },
+  createButton: { backgroundColor: Brand[500], borderRadius: 10, minHeight: 42, justifyContent: 'center', paddingHorizontal: 15 },
   createButtonText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
   card: { backgroundColor: '#FFFFFF', borderRadius: 14, marginBottom: 12, padding: 16 },
   cardHeader: { alignItems: 'center', flexDirection: 'row' },
   cardTitle: { color: '#10161F', flex: 1, fontSize: 16, fontWeight: '700' },
   status: { borderRadius: 6, fontSize: 11, fontWeight: '700', marginLeft: 10, overflow: 'hidden', paddingHorizontal: 7, paddingVertical: 4 },
-  published: { backgroundColor: '#EAF7FA', color: '#287D95' },
+  published: { backgroundColor: Brand[50], color: Brand[600] },
   draft: { backgroundColor: '#F0F2F3', color: '#6B7478' },
   cardContent: { color: '#59666B', fontSize: 13, lineHeight: 20, marginTop: 10 },
   cardDate: { color: '#8A9194', fontSize: 11, marginTop: 10 },
@@ -40,6 +42,6 @@ export const styles = StyleSheet.create({
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   cancelButton: { backgroundColor: '#F1F5F6', borderRadius: 10, flex: 1, minHeight: 48, justifyContent: 'center' },
   cancelButtonText: { color: '#53666D', fontSize: 14, fontWeight: '700', textAlign: 'center' },
-  saveButton: { backgroundColor: '#409CB7', borderRadius: 10, flex: 1, minHeight: 48, justifyContent: 'center' },
+  saveButton: { backgroundColor: Brand[500], borderRadius: 10, flex: 1, minHeight: 48, justifyContent: 'center' },
   saveButtonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700', textAlign: 'center' },
 });

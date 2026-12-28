@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // 일정 목록 화면과 일정 카드에서 공유하는 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -41,7 +43,7 @@ export const styles = StyleSheet.create({
     width: 48,
   },
   createCard: {
-    backgroundColor: '#E9F8FF',
+    backgroundColor: Brand[50],
     borderRadius: 32,
     minHeight: 174,
     paddingHorizontal: 24,
@@ -78,7 +80,7 @@ export const styles = StyleSheet.create({
   createButton: {
     alignItems: 'center',
     alignSelf: 'stretch',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 46,
     justifyContent: 'center',
@@ -124,7 +126,7 @@ export const styles = StyleSheet.create({
     textAlignVertical: 'center',
   },
   doneText: {
-    color: '#6EA4BF',
+    color: Brand[500],
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 20,
@@ -148,7 +150,7 @@ export const styles = StyleSheet.create({
   },
   scheduleCard: {
     alignItems: 'center',
-    backgroundColor: '#E9F8FF',
+    backgroundColor: Brand[50],
     borderRadius: 20,
     flexDirection: 'row',
     minHeight: 88,
@@ -156,7 +158,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   creatorScheduleCard: {
-    backgroundColor: '#EAF6FB',
+    backgroundColor: Brand[100],
   },
   closedScheduleCard: {
     backgroundColor: '#F6F9FB',
@@ -173,14 +175,14 @@ export const styles = StyleSheet.create({
   },
   scheduleThumb: {
     alignItems: 'center',
-    backgroundColor: '#D8EEF7',
+    backgroundColor: Brand[200],
     borderRadius: 18,
     height: 48,
     justifyContent: 'center',
     width: 48,
   },
   scheduleThumbText: {
-    color: '#4D8DA9',
+    color: Brand[600],
     fontSize: 16,
     fontWeight: '600',
   },
@@ -254,7 +256,7 @@ export const styles = StyleSheet.create({
     lineHeight: 26,
   },
   pinnedLabel: {
-    color: '#6EA4BF',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '700',
     marginLeft: 12,

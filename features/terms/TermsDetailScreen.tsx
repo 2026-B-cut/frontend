@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View, type StyleProp, 
 import type { ReactNode } from 'react';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
+import { Brand } from '@/constants/design';
 import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -74,8 +75,8 @@ export default function TermsDetailScreen() {
       <Svg height={height} pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} width={width}>
         <Defs>
           <LinearGradient id="terms-detail-background" x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor="#BDEAFB" stopOpacity="0.7" />
-            <Stop offset="0.24" stopColor="#BDEAFB" stopOpacity="0.32" />
+            <Stop offset="0" stopColor={Brand[200]} stopOpacity="0.7" />
+            <Stop offset="0.24" stopColor={Brand[200]} stopOpacity="0.32" />
             <Stop offset="0.56" stopColor="#FFFFFF" stopOpacity="0" />
           </LinearGradient>
         </Defs>
@@ -91,7 +92,7 @@ export default function TermsDetailScreen() {
 
         {isLoading ? (
           <View style={styles.loadingState}>
-            <ActivityIndicator color="#63B5CD" />
+            <ActivityIndicator color={Brand[400]} />
             <TextBlock style={styles.loadingText}>약관 내용을 불러오는 중입니다.</TextBlock>
           </View>
         ) : errorMessage && visibleDocuments.length === 0 ? (

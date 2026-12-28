@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import type { ReactNode } from 'react';
 
@@ -102,7 +103,7 @@ export function AuthFormLayout({
             disabled={isSubmitting}
             onPress={onSubmit}
             style={[styles.primaryButton, isSubmitting && styles.disabledButton]}>
-            {isSubmitting ? <ActivityIndicator color="#5E9DB8" /> : <Text style={styles.primaryButtonText}>{submitLabel}</Text>}
+            {isSubmitting ? <ActivityIndicator color={Brand[500]} /> : <Text style={styles.primaryButtonText}>{submitLabel}</Text>}
           </ScalePressable>
 
           {isLoginMode ? (

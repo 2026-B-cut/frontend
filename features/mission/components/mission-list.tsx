@@ -4,6 +4,7 @@ import { Image } from 'expo-image';
 import * as Clipboard from 'expo-clipboard';
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
@@ -65,7 +66,7 @@ export function MissionList({
                     onPress={() => void Clipboard.setStringAsync(mission.location)}
                     pressedScale={0.94}
                     style={styles.copyAddressButton}>
-                    <Feather color="#409CB7" name="copy" size={13} />
+                    <Feather color={Brand[500]} name="copy" size={13} />
                     <Text style={styles.copyAddressButtonText}>복사</Text>
                   </ScalePressable>
                 </View>

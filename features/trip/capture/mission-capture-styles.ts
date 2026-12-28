@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand, brandRgba } from '@/constants/design';
 import { MISSION_CARD_HEIGHT, MISSION_CARD_WIDTH } from './mission-capture-data';
 
 // capture 화면의 카메라·미리보기·판정 상태 스타일입니다.
@@ -69,7 +70,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   waitingHint: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
@@ -174,7 +175,7 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
   uploadMessage: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     fontWeight: '700',
     marginTop: 6,
@@ -226,7 +227,7 @@ export const styles = StyleSheet.create({
   previewWrap: {
     alignSelf: 'center',
     aspectRatio: 3 / 4,
-    backgroundColor: '#E5EEF3',
+    backgroundColor: Brand[100],
     borderRadius: 20,
     overflow: 'hidden',
     position: 'relative',
@@ -258,17 +259,17 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   retakeButton: {
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
   },
   completeButton: {
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
   },
   reviewButtonText: {
     fontSize: 16,
     fontWeight: '500',
   },
   retakeButtonText: {
-    color: '#409CB7',
+    color: Brand[500],
   },
   completeButtonText: {
     color: '#FFFFFF',
@@ -393,8 +394,8 @@ export const styles = StyleSheet.create({
   },
   shutterOuter: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
-    borderColor: '#eef3fb',
+    backgroundColor: Brand[100],
+    borderColor: Brand[50],
     borderRadius: 999,
     borderWidth: 5,
     height: 72,
@@ -417,7 +418,7 @@ export const styles = StyleSheet.create({
   },
   switchButton: {
     alignItems: 'center',
-    backgroundColor: 'rgba(227, 240, 246, 0.42)',
+    backgroundColor: brandRgba(100, 0.42),
     borderRadius: 999,
     height: 50,
     justifyContent: 'center',
@@ -461,7 +462,7 @@ export const styles = StyleSheet.create({
   },
   permissionButton: {
     alignItems: 'center',
-    backgroundColor: '#c9edf7',
+    backgroundColor: Brand[200],
     borderRadius: 999,
     justifyContent: 'center',
     paddingHorizontal: 28,

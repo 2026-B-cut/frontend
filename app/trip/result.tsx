@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
@@ -63,7 +64,7 @@ export default function MissionResultScreen() {
     <View style={styles.container}>
       {isLoading && !session ? (
         <View style={styles.centerState}>
-          <ActivityIndicator color="#409CB7" />
+          <ActivityIndicator color={Brand[500]} />
         </View>
       ) : winnerSubmission ? (
         <View style={[styles.resultContent, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]}>

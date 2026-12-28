@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 
+import { Brand } from '@/constants/design';
 import { getPersistentAuthItem, setPersistentAuthItem } from '@/lib/auth-storage';
 
 import { registerCurrentNotificationDevice } from './push-device-api';
@@ -67,7 +68,7 @@ export async function configureMissionNotifications() {
   await Notifications.setNotificationChannelAsync(MISSION_NOTIFICATION_CHANNEL_ID, {
     name: '미션 알림',
     importance: Notifications.AndroidImportance.HIGH,
-    lightColor: '#64ABBF',
+    lightColor: Brand[400],
     vibrationPattern: [0, 250, 250, 250],
   });
 }
@@ -85,7 +86,7 @@ async function configureMagazineNotifications() {
   await Notifications.setNotificationChannelAsync(MAGAZINE_NOTIFICATION_CHANNEL_ID, {
     name: '매거진 알림',
     importance: Notifications.AndroidImportance.DEFAULT,
-    lightColor: '#64ABBF',
+    lightColor: Brand[400],
   });
 }
 
@@ -198,7 +199,7 @@ export async function showMissionNotification({ missionTitle, scheduleId, schedu
   await Notifications.scheduleNotificationAsync({
     content: {
       body: `${missionTitle} 미션에 참여해주세요.`,
-      color: '#64ABBF',
+      color: Brand[400],
       data: { url },
       sound: 'default',
       title: '새 미션이 시작됐어요',
@@ -268,7 +269,7 @@ async function scheduleMagazineRequest(
   await Notifications.scheduleNotificationAsync({
     content: {
       body: `${scheduleName} 매거진을 만들어보세요.`,
-      color: '#64ABBF',
+      color: Brand[400],
       data: { endDate, nightEnabled, scheduleId, scheduleName, type: MAGAZINE_NOTIFICATION_KIND, url },
       sound: 'default',
       title: '여행 매거진을 만들어보세요',

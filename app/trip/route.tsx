@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { TopBar } from '@/components/top-bar';
 import { ActiveRouteRecommendation, type ActiveRouteMissionGroup } from '@/features/trip/active/components/active-route-recommendation';
@@ -123,7 +124,7 @@ export default function RouteRecommendationScreen() {
         </View>
         {isLoading ? (
           <View style={styles.stateBox}>
-            <ActivityIndicator color="#409CB7" />
+            <ActivityIndicator color={Brand[500]} />
             <Text style={styles.stateText}>일정을 불러오는 중이에요.</Text>
           </View>
         ) : message ? (

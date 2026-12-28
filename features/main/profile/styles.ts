@@ -1,9 +1,11 @@
 // 프로필 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F2F8FB',
+    backgroundColor: Brand[50],
     flex: 1,
   },
   scrollContent: {
@@ -221,7 +223,7 @@ export const styles = StyleSheet.create({
     minHeight: 25,
   },
   deletedDataBullet: {
-    backgroundColor: '#7BAFBC',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 4,
     marginRight: 9,
@@ -321,8 +323,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   selectedLanguageOption: {
-    backgroundColor: '#F0FAFC',
-    borderColor: '#409CB7',
+    backgroundColor: Brand[50],
+    borderColor: Brand[500],
   },
   languageOptionText: {
     color: '#252B30',
@@ -330,7 +332,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   selectedLanguageOptionText: {
-    color: '#287D95',
+    color: Brand[600],
     fontWeight: '700',
   },
 });

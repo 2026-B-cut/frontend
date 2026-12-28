@@ -14,8 +14,8 @@
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_382_601" result="shape"/>
 </filter>
 <radialGradient id="paint0_radial_382_601" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(81.9 100.4) rotate(90) scale(83.5 61)">
-<stop stop-color="#B1D8E6"/>
-<stop offset="1" stop-color="#98CCDC"/>
+<stop data-brand="200" stop-color="#C9E4EE"/>
+<stop offset="1" data-brand="300" stop-color="#9ACFDF"/>
 </radialGradient>
 </defs>
 </svg>

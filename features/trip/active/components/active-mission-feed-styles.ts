@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // active 여행 화면의 미션 사진 피드 스타일입니다.
 export const styles = StyleSheet.create({
   feedPanel: {
@@ -35,7 +37,7 @@ export const styles = StyleSheet.create({
   },
   feedIcon: {
     alignItems: 'center',
-    backgroundColor: '#6EA6BF',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 42,
     justifyContent: 'center',

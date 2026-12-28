@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { TopBar } from '@/components/top-bar';
@@ -150,7 +151,7 @@ export default function MagazineDetailScreen() {
 
         {isLoading || isCreating ? (
           <View style={styles.centerState}>
-            <ActivityIndicator color="#409CB7" />
+            <ActivityIndicator color={Brand[500]} />
             <Text style={styles.message}>{isCreating ? '매거진을 만들고 있어요.' : '매거진을 불러오는 중이에요.'}</Text>
           </View>
         ) : imageUrls.length > 0 ? (
@@ -249,8 +250,8 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   selectedCandidateCard: {
-    backgroundColor: '#F0FAFC',
-    borderColor: '#409CB7',
+    backgroundColor: Brand[50],
+    borderColor: Brand[500],
   },
   candidatePhoto: {
     borderRadius: 10,
@@ -280,8 +281,8 @@ const styles = StyleSheet.create({
     width: 24,
   },
   selectedCheck: {
-    backgroundColor: '#409CB7',
-    borderColor: '#409CB7',
+    backgroundColor: Brand[500],
+    borderColor: Brand[500],
   },
   checkText: {
     color: '#FFFFFF',
@@ -290,7 +291,7 @@ const styles = StyleSheet.create({
   },
   createButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     marginTop: 20,
     paddingVertical: 16,

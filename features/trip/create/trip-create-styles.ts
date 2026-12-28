@@ -2,6 +2,8 @@
 
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#ffffff',
@@ -11,7 +13,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   stepText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 16,
     fontWeight: '600',
     marginBottom: 8,
@@ -80,7 +82,7 @@ export const styles = StyleSheet.create({
     width: '14.285714%',
   },
   rangeFill: {
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
     borderRadius: 999,
     height: 40,
     position: 'absolute',
@@ -149,10 +151,10 @@ export const styles = StyleSheet.create({
   },
   nextButton: {
     alignItems: 'center',
-    backgroundColor: '#6EA4BF',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     justifyContent: 'center',
-    shadowColor: '#6EA4BF',
+    shadowColor: Brand[500],
     shadowOffset: { height: 8, width: 0 },
     shadowOpacity: 0.26,
     shadowRadius: 18,
@@ -161,7 +163,7 @@ export const styles = StyleSheet.create({
     opacity: 0.65,
   },
   startTripButton: {
-    backgroundColor: '#D6EAF5',
+    backgroundColor: Brand[100],
     shadowOpacity: 0,
   },
   nextButtonText: {
@@ -170,7 +172,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   startTripButtonText: {
-    color: '#6EA4BF',
+    color: Brand[500],
   },
   inviteModalBackdrop: {
     alignItems: 'center',
@@ -301,7 +303,7 @@ export const styles = StyleSheet.create({
     width: 16,
   },
   inviteMessageText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     lineHeight: 17,
     marginTop: 10,

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -175,7 +176,7 @@ export default function MissionCategoryScreen() {
   if (onboardingVersion === null || !isFirstImageReady) {
     return (
       <View style={[styles.container, styles.loadingContainer]}>
-        <ActivityIndicator color="#63B5CD" />
+        <ActivityIndicator color={Brand[400]} />
       </View>
     );
   }
@@ -185,8 +186,8 @@ export default function MissionCategoryScreen() {
       <Svg height={height} pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} width={width}>
         <Defs>
           <LinearGradient id="onboarding-background" x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor="#BDEAFB" stopOpacity="0.7" />
-            <Stop offset="0.24" stopColor="#BDEAFB" stopOpacity="0.32" />
+            <Stop offset="0" stopColor={Brand[200]} stopOpacity="0.7" />
+            <Stop offset="0.24" stopColor={Brand[200]} stopOpacity="0.32" />
             <Stop offset="0.56" stopColor="#FFFFFF" stopOpacity="0" />
           </LinearGradient>
         </Defs>
@@ -286,14 +287,14 @@ const styles = StyleSheet.create({
     width: 4,
   },
   activeProgressDot: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   spacer: {
     flex: 1,
   },
   button: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 63,
     justifyContent: 'center',

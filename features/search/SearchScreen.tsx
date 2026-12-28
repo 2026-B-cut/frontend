@@ -1,4 +1,5 @@
 // 관광지 검색 화면의 검색 전, 입력 중, 검색 후 상태를 조립합니다.
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -54,14 +55,14 @@ function TourismResultCard({ place, onPress }: { place: TourismPlaceSearchItem; 
 
       <View style={styles.resultTags}>
         <View style={styles.resultTag}>
-          <MaterialCommunityIcons color="#659AB3" name="map-marker-outline" size={15} />
+          <MaterialCommunityIcons color={Brand[500]} name="map-marker-outline" size={15} />
           <Text style={styles.resultTagText}>부산 관광지</Text>
         </View>
         <View style={styles.resultTag}>
-          <MaterialCommunityIcons color="#659AB3" name="paw" size={15} />
+          <MaterialCommunityIcons color={Brand[500]} name="paw" size={15} />
           <Text style={styles.resultTagText}>상세 정보</Text>
         </View>
-        <Feather color="#4C88A4" name="arrow-right" size={18} />
+        <Feather color={Brand[600]} name="arrow-right" size={18} />
       </View>
     </Pressable>
   );
@@ -249,7 +250,7 @@ export default function SearchScreen() {
           data={results}
           keyExtractor={(item) => item.content_id}
           ListEmptyComponent={errorMessage ? <Text style={styles.searchMessage}>{errorMessage}</Text> : <Text style={styles.searchMessage}>검색 결과가 없습니다.</Text>}
-          ListFooterComponent={isLoadingMore ? <ActivityIndicator color="#74B1C9" style={styles.loadingMore} /> : null}
+          ListFooterComponent={isLoadingMore ? <ActivityIndicator color={Brand[400]} style={styles.loadingMore} /> : null}
           onEndReached={loadMoreResults}
           onEndReachedThreshold={0.6}
           renderItem={({ item }) => <TourismResultCard onPress={openPlaceDetail} place={item} />}
@@ -257,7 +258,7 @@ export default function SearchScreen() {
         />
       ) : hasQuery && isSearching ? (
         <View style={styles.loadingState}>
-          <ActivityIndicator color="#74B1C9" size="small" />
+          <ActivityIndicator color={Brand[400]} size="small" />
         </View>
       ) : hasQuery && hasSearched && errorMessage ? (
         <View style={styles.errorState}>

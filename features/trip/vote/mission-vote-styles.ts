@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // 미션 투표 화면의 선택 카드와 하단 버튼 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -42,7 +44,7 @@ export const styles = StyleSheet.create({
     width: '48%',
   },
   selectedPhotoCard: {
-    borderColor: '#63B5CD',
+    borderColor: Brand[400],
   },
   ownPhotoCard: {
     opacity: 0.48,
@@ -53,7 +55,7 @@ export const styles = StyleSheet.create({
   },
   selectedBadge: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 32,
     justifyContent: 'center',
@@ -78,7 +80,7 @@ export const styles = StyleSheet.create({
   },
   voteButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 100,
     height: 63,
     justifyContent: 'center',

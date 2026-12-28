@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+import { Brand } from '@/constants/design';
+
 // 여행 초대 화면의 레이아웃과 상태별 표현을 담당하는 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -60,7 +62,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addIcon: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 27,
     fontWeight: '400',
     lineHeight: 40,
@@ -69,7 +71,7 @@ export const styles = StyleSheet.create({
     borderRadius: 999,
   },
   activeLabel: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
   },
   mutedLabel: {
@@ -84,10 +86,10 @@ export const styles = StyleSheet.create({
   },
   startButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     justifyContent: 'center',
-    shadowColor: '#409CB7',
+    shadowColor: Brand[500],
     shadowOffset: { height: 8, width: 0 },
     shadowOpacity: 0.26,
     shadowRadius: 18,
@@ -191,7 +193,7 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
   inviteMessageText: {
-    color: '#409CB7',
+    color: Brand[500],
     fontSize: 12,
     lineHeight: 17,
     marginTop: 10,
@@ -231,7 +233,7 @@ export const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
+    backgroundColor: Brand[500],
     borderRadius: 999,
     justifyContent: 'center',
     minHeight: 52,

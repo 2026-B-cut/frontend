@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
@@ -70,7 +71,7 @@ export function ActiveMissionFeed({
       <Text style={styles.dayLabel}>{tripDayLabel}</Text>
       {isLoading && !hasSchedule ? (
         <View style={styles.stateBox}>
-          <ActivityIndicator color="#409CB7" />
+          <ActivityIndicator color={Brand[500]} />
           <Text style={styles.stateText}>담긴 미션을 불러오는 중이에요.</Text>
         </View>
       ) : message ? (

@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { Brand } from '@/constants/design';
 import { LocalizedText as Text } from '@/components/localized-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
@@ -32,7 +33,7 @@ export default function MissionVoteScreen() {
     <View style={styles.container}>
 
       {isLoading ? (
-        <View style={styles.centerState}><ActivityIndicator color="#63B5CD" /></View>
+        <View style={styles.centerState}><ActivityIndicator color={Brand[400]} /></View>
       ) : (
         <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSafeInset + 118, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]} showsVerticalScrollIndicator={false}>
           <Text style={styles.title}>당신의 선택은?</Text>

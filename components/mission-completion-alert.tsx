@@ -4,6 +4,7 @@ import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 
@@ -169,7 +170,7 @@ export function MissionCompletionAlert() {
           <Text style={styles.title}>사진 찍기 미션 완료!</Text>
           <Text style={styles.description}>이제 서로의 사진을 감상하고 댓글을 남겨보세요.</Text>
           <View style={styles.missionCard}>
-            {alert?.mission.emojiUrl ? <Image source={{ uri: alert.mission.emojiUrl }} style={styles.missionIcon} contentFit="contain" /> : <Ionicons color="#6EA6BF" name="camera-outline" size={38} />}
+            {alert?.mission.emojiUrl ? <Image source={{ uri: alert.mission.emojiUrl }} style={styles.missionIcon} contentFit="contain" /> : <Ionicons color={Brand[400]} name="camera-outline" size={38} />}
             <View style={styles.missionCopy}>
               <Text numberOfLines={1} style={styles.missionTitle}>{alert?.mission.title ?? alert?.session.missionTitle ?? '미션'}</Text>
               <Text style={styles.missionMeta}>사진 {alert?.session.submissions.length ?? 0}장 제출 완료</Text>
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
   },
   badge: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     height: 48,
     justifyContent: 'center',
@@ -242,8 +243,8 @@ const styles = StyleSheet.create({
   },
   missionCard: {
     alignItems: 'center',
-    backgroundColor: '#F1F8FA',
-    borderColor: '#D8ECF2',
+    backgroundColor: Brand[50],
+    borderColor: Brand[100],
     borderRadius: 18,
     borderWidth: 1,
     flexDirection: 'row',
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
     borderRadius: 999,
     flexDirection: 'row',
     gap: 8,

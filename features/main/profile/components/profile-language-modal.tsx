@@ -2,6 +2,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Modal, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { LocalizedText as Text } from '@/components/localized-text';
 import type { AppLanguage } from '@/lib/language';
@@ -58,7 +59,7 @@ export function ProfileLanguageModal({
                 }}
                 style={[styles.languageOption, isSelected && styles.selectedLanguageOption]}>
                 <Text style={[styles.languageOptionText, isSelected && styles.selectedLanguageOptionText]}>{option.label}</Text>
-                {isSelected ? <MaterialCommunityIcons color="#409CB7" name="check" size={23} /> : null}
+                {isSelected ? <MaterialCommunityIcons color={Brand[500]} name="check" size={23} /> : null}
               </Pressable>
             );
           })}
