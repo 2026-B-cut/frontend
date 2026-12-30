@@ -84,13 +84,7 @@ async function request<T>(path: string, init?: RequestInit) {
   return readAuthResponse<T>(response);
 }
 
-export function normalizeAnnouncementAssetUrl(url: string | null | undefined) {
-  if (!url) {
-    return null;
-  }
-
-  return url.startsWith('http://') || url.startsWith('https://') ? url : `${API_BASE_URL}${url}`;
-}
+export { resolveApiAssetUrl as normalizeAnnouncementAssetUrl } from '@/lib/api-config';
 
 export function getAnnouncements(page = 1, limit = 20, signal?: AbortSignal) {
   const params = new URLSearchParams({ page: String(page), limit: String(Math.min(Math.max(limit, 1), 100)) });

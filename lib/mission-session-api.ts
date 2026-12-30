@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
-import { API_BASE_URL, fetchWithAuth } from '@/lib/auth-api';
+import { API_BASE_URL, resolveApiAssetUrl, WS_BASE_URL } from '@/lib/api-config';
+import { fetchWithAuth } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
 import { getCurrentLanguage, getLanguageHeaders } from '@/lib/language';
 import { normalizeMissionLocations, type MissionLocation } from '@/lib/mission-location';
@@ -236,10 +237,6 @@ function getAccessToken() {
   return token;
 }
 
-function normalizePhotoUrl(photoUrl: string) {
-  return photoUrl.startsWith('http') ? photoUrl : `${API_BASE_URL}${photoUrl}`;
-}
-
 function createRequestTimeout(ms: number) {
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -329,7 +326,7 @@ function normalizeSubmission(submission: ApiMissionSubmission): MissionSubmissio
       userId: String(comment.user_id ?? comment.user?.id ?? ''),
     })).filter((comment) => comment.content),
     id: String(submission.id ?? ''),
-    imageUrl: normalizePhotoUrl(submission.photo_url ?? ''),
+    imageUrl: resolveApiAssetUrl(submission.photo_url) ?? '',
     judgeReason: submission.judge_reason ?? null,
     judgeStatus: submission.judge_status ?? null,
     likeCount: Number(submission.like_count ?? submission.likes_count ?? 0),
@@ -491,7 +488,7 @@ function normalizeSession(data: ApiMissionSession): MissionSession {
       participationStatus: member.participation_status ?? null,
       nickname: member.user?.nickname,
       profileEmoji: member.user?.profile_emoji,
-      profileImageUrl: member.user?.profile_image_url ? normalizePhotoUrl(member.user.profile_image_url) : null,
+      profileImageUrl: resolveApiAssetUrl(member.user?.profile_image_url),
       readyAt: member.ready_at,
       uploadDeadlineAt: member.upload_deadline_at,
       userId: String(member.user_id ?? member.user?.id ?? ''),
@@ -511,16 +508,12 @@ function normalizeSession(data: ApiMissionSession): MissionSession {
 
 function getWebSocketUrl(sessionId: string) {
   const token = getAccessToken();
-  const wsBaseUrl = API_BASE_URL.replace(/^http/, 'ws');
-
-  return `${wsBaseUrl}/mission-sessions/${encodeURIComponent(sessionId)}/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
+  return `${WS_BASE_URL}/mission-sessions/${encodeURIComponent(sessionId)}/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
 }
 
 function getScheduleWebSocketUrl(scheduleId: string) {
   const token = getAccessToken();
-  const wsBaseUrl = API_BASE_URL.replace(/^http/, 'ws');
-
-  return `${wsBaseUrl}/schedules/${encodeURIComponent(scheduleId)}/mission-sessions/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
+  return `${WS_BASE_URL}/schedules/${encodeURIComponent(scheduleId)}/mission-sessions/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
 }
 
 export function connectMissionSessionSocket(

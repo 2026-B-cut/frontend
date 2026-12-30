@@ -1,4 +1,5 @@
-import { API_BASE_URL, fetchWithAuth } from '@/lib/auth-api';
+import { API_BASE_URL, resolveApiAssetUrl } from '@/lib/api-config';
+import { fetchWithAuth } from '@/lib/auth-api';
 import { getPersistentAuthItem, setPersistentAuthItem } from '@/lib/auth-storage';
 import { getCurrentLanguage, getLanguageHeaders, type AppLanguage } from '@/lib/language';
 
@@ -117,7 +118,8 @@ function getErrorMessage(data: unknown) {
 }
 
 function withCacheVersion(path: string, generationNumber: number) {
-  const url = path.startsWith('http://') || path.startsWith('https://') ? path : `${API_BASE_URL}${path}`;
+  const url = resolveApiAssetUrl(path);
+  if (!url) return '';
   const separator = url.includes('?') ? '&' : '?';
   return `${url}${separator}v=${encodeURIComponent(String(generationNumber))}`;
 }

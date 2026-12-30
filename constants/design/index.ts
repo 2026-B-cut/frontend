@@ -1,1 +1,15 @@
-export { Brand, brandRgba, type BrandShade } from './colors';
+// 브랜드 색상
+export {
+  Brand,
+  brandRgba,
+  type BrandShade,
+} from './colors';
+
+// 글꼴과 글자 스타일
+export {
+  FontFamily,
+  FontWeight,
+  LetterSpacing,
+  Typography,
+  type TypographyVariant,
+} from './typography';

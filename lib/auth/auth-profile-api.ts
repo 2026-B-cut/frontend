@@ -5,17 +5,7 @@ import { getAuthItem } from '@/lib/auth-storage';
 import { fetchWithAuth, patchJson, postMultipart, readAuthResponse } from './auth-client';
 import type { CurrentUserResponse, ProfileImageUploadInput, UserResponse } from './auth-types';
 
-export function getProfileImageUrl(profileImageUrl: string | null | undefined) {
-  if (!profileImageUrl) {
-    return null;
-  }
-
-  if (profileImageUrl.startsWith('http://') || profileImageUrl.startsWith('https://')) {
-    return profileImageUrl;
-  }
-
-  return `${API_BASE_URL}${profileImageUrl}`;
-}
+export { resolveApiAssetUrl as getProfileImageUrl } from '@/lib/api-config';
 
 export function updateProfileEmoji(profileEmoji: string) {
   return patchJson<UserResponse>('/auth/me/profile-emoji', { profile_emoji: profileEmoji });

@@ -1,7 +1,6 @@
+import { API_BASE_URL, resolveApiAssetUrl } from '@/lib/api-config';
 import { getAuthItem, setAuthItem } from '@/lib/auth-storage';
 import { getLanguageHeaders } from '@/lib/language';
-
-import { API_BASE_URL } from '@/lib/auth-api';
 
 type MissionApiItem = Record<string, unknown>;
 
@@ -94,8 +93,8 @@ function toMissionItem(item: MissionApiItem, index: number): MissionItem {
     title: getString(item, ['title', 'name', 'mission_name', 'missionName']) || '미션명',
     location: location || '부산',
     description: getString(item, ['description', 'content', 'guide', 'summary']) || '미션 설명이 아직 없습니다.',
-    emojiUrl: normalizePhotoUrl(emojiUrl),
-    photoUrl: normalizePhotoUrl(photoUrl) || (code ? getMissionPhotoUrl(code) : null),
+    emojiUrl: resolveApiAssetUrl(emojiUrl),
+    photoUrl: resolveApiAssetUrl(photoUrl) || (code ? getMissionPhotoUrl(code) : null),
     rewardItemIcon: getString(item, ['reward_item_icon', 'rewardItemIcon']) || null,
     theme: getString(item, ['theme']) || null,
     type: getString(item, ['type', 'mission_type', 'missionType']) || null,
@@ -114,14 +113,6 @@ async function readMissionResponse<T>(res: Response): Promise<T> {
   return data;
 }
 
-function normalizePhotoUrl(photoUrl: string) {
-  if (!photoUrl) {
-    return null;
-  }
-
-  return photoUrl.startsWith('http') ? photoUrl : `${API_BASE_URL}${photoUrl}`;
-}
-
 export function getMissionPhotoUrl(missionCode: string) {
   return `${API_BASE_URL}/missions/${encodeURIComponent(missionCode)}/photo`;
 }
@@ -135,7 +126,14 @@ export function getCachedMissions() {
 
   try {
     const parsed = JSON.parse(raw) as MissionItem[];
-    return Array.isArray(parsed) ? parsed.filter((mission) => mission.id && mission.title && !isDemoMission(mission)) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((mission) => mission.id && mission.title && !isDemoMission(mission))
+      .map((mission) => ({
+        ...mission,
+        emojiUrl: resolveApiAssetUrl(mission.emojiUrl),
+        photoUrl: resolveApiAssetUrl(mission.photoUrl),
+      }));
   } catch {
     return [];
   }
