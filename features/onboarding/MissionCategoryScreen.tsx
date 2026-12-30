@@ -4,8 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
-import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { AuthApiError, completeOnboarding, fetchAuthBootstrap } from '@/lib/auth-api';
@@ -203,9 +207,9 @@ export default function MissionCategoryScreen() {
           },
         ]}>
         <View style={styles.copy}>
-          <Text style={styles.stepLabel}>step{stepIndex + 1}</Text>
-          <Text style={styles.title}>{currentStep.title}</Text>
-          <Text style={styles.subtitle}>{currentStep.description}</Text>
+          <AppText variant="label" style={styles.stepLabel}>step{stepIndex + 1}</AppText>
+          <AppText variant="heading" style={styles.title}>{currentStep.title}</AppText>
+          <AppText variant="body" style={styles.subtitle}>{currentStep.description}</AppText>
         </View>
 
         <Image
@@ -226,9 +230,9 @@ export default function MissionCategoryScreen() {
         <View style={styles.spacer} />
 
         <ScalePressable accessibilityRole="button" onPress={handleNext} pressGuard={false} style={styles.button}>
-          <Text style={styles.buttonText}>{isLastStep ? '여행 시작하기' : '다음'}</Text>
+          <AppText variant="button" style={styles.buttonText}>{isLastStep ? '여행 시작하기' : '다음'}</AppText>
         </ScalePressable>
-        {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
+        {errorMessage ? <AppText variant="message" style={styles.errorText}>{errorMessage}</AppText> : null}
       </View>
     </View>
   );
@@ -252,22 +256,16 @@ const styles = StyleSheet.create({
   },
   stepLabel: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 17,
+    lineHeight: LineHeight.caption,
     marginBottom: 6,
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 34,
+    lineHeight: LineHeight.onboardingTitle,
   },
   subtitle: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    fontWeight: FontWeight.medium,
     marginTop: 21,
   },
   image: {
@@ -302,12 +300,9 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   errorText: {
     color: '#D26A6A',
-    fontSize: 13,
     marginTop: 12,
     textAlign: 'center',
   },

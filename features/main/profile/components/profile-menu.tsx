@@ -2,7 +2,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { styles } from '../styles';
@@ -65,7 +65,7 @@ export function ProfileMenu({
             style={styles.menuRow}>
             <View style={styles.menuLeft}>
               <MaterialCommunityIcons color="#10161F" name={item.icon} size={25} />
-              <Text style={styles.menuText}>{item.label}</Text>
+              <AppText variant="listLabel" style={styles.menuText}>{item.label}</AppText>
             </View>
             <MaterialCommunityIcons color="#10161F" name="chevron-right" size={30} />
           </ScalePressable>
@@ -74,21 +74,21 @@ export function ProfileMenu({
         <ScalePressable accessibilityRole="button" disabled={isAccountActionInProgress} onPress={onPasswordReset} pressedScale={0.98} style={styles.menuRow}>
           <View style={styles.menuLeft}>
             <MaterialCommunityIcons color="#10161F" name="lock-reset" size={25} />
-            <Text style={styles.menuText}>비밀번호 변경</Text>
+            <AppText variant="listLabel" style={styles.menuText}>비밀번호 변경</AppText>
           </View>
           <MaterialCommunityIcons color="#10161F" name="chevron-right" size={30} />
         </ScalePressable>
         <ScalePressable accessibilityRole="button" disabled={isAccountActionInProgress} onPress={onLogout} pressedScale={0.98} style={styles.menuRow}>
           <View style={styles.menuLeft}>
             <MaterialCommunityIcons color="#10161F" name="logout-variant" size={25} />
-            <Text style={styles.menuText}>로그아웃</Text>
+            <AppText variant="listLabel" style={styles.menuText}>로그아웃</AppText>
           </View>
           <MaterialCommunityIcons color="#10161F" name="chevron-right" size={30} />
         </ScalePressable>
         <ScalePressable accessibilityRole="button" disabled={isAccountActionInProgress} onPress={onDeleteAccount} pressedScale={0.98} style={styles.menuRow}>
           <View style={styles.menuLeft}>
             <MaterialCommunityIcons color="#C74444" name="account-remove-outline" size={25} />
-            <Text style={styles.deleteAccountText}>계정 탈퇴</Text>
+            <AppText variant="listLabel" style={styles.deleteAccountText}>계정 탈퇴</AppText>
           </View>
           <MaterialCommunityIcons color="#C74444" name="chevron-right" size={30} />
         </ScalePressable>

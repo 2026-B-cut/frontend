@@ -2,7 +2,7 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 
@@ -42,7 +42,7 @@ export function MapCategorySelector({ onSelectCategory, selectedCategory }: MapC
                 style={styles.categoryIcon}
                 transition={0}
               />
-              <Text style={[styles.categoryLabel, isSelected && styles.selectedCategoryLabel]}>{item.label}</Text>
+              <AppText variant="label" style={[styles.categoryLabel, isSelected && styles.selectedCategoryLabel]}>{item.label}</AppText>
             </ScalePressable>
           </View>
         );

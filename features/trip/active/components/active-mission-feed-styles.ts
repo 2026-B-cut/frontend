@@ -1,6 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  LineHeight,
+} from '@/constants/design';
 
 // active 여행 화면의 미션 사진 피드 스타일입니다.
 export const styles = StyleSheet.create({
@@ -23,8 +26,6 @@ export const styles = StyleSheet.create({
     borderBottomColor: '#E7EAEB',
     borderBottomWidth: 1,
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginHorizontal: -24,
     marginBottom: 28,
     paddingBottom: 14,
@@ -52,13 +53,9 @@ export const styles = StyleSheet.create({
   },
   feedTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
   },
   feedLocation: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 4,
   },
   feedPhotoRow: {
@@ -79,8 +76,7 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#8A9194',
-    fontSize: 13,
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     textAlign: 'center',
   },
   emptyBox: {
@@ -89,13 +85,10 @@ export const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: '#2D3C43',
-    fontSize: 16,
-    fontWeight: '600',
   },
   emptyText: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 4,
     textAlign: 'center',
   },

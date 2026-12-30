@@ -11,8 +11,11 @@ import {
   View,
 } from 'react-native';
 
-import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Brand,
+  Typography,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -176,12 +179,12 @@ export default function PrivacySecurityScreen() {
           <TopBar onBack={() => router.back()} title="개인정보 / 보안" />
 
           <View style={styles.body}>
-            <Text style={styles.sectionTitle}>약관 및 정책</Text>
+            <AppText variant="sectionLabel" style={styles.sectionTitle}>약관 및 정책</AppText>
             <View style={styles.settingCard}>
             {isLoadingDocuments ? (
-              <Text style={styles.helperText}>약관을 불러오는 중입니다.</Text>
+              <AppText variant="helper" style={styles.helperText}>약관을 불러오는 중입니다.</AppText>
             ) : documentsError ? (
-              <Text style={styles.helperText}>{documentsError}</Text>
+              <AppText variant="helper" style={styles.helperText}>{documentsError}</AppText>
             ) : (
               documents.map((document) => (
                 <PolicyRow
@@ -193,7 +196,7 @@ export default function PrivacySecurityScreen() {
             )}
             </View>
 
-            <Text style={styles.sectionTitle}>앱 권한</Text>
+            <AppText variant="sectionLabel" style={styles.sectionTitle}>앱 권한</AppText>
             <View style={styles.settingCard}>
               {permissionItems.map((item) => (
                 <PermissionRow
@@ -209,7 +212,7 @@ export default function PrivacySecurityScreen() {
             </View>
 
             {/*
-            <Text style={styles.sectionTitle}>내 데이터 관리</Text>
+            <AppText variant="sectionLabel" style={styles.sectionTitle}>내 데이터 관리</AppText>
             <View style={styles.settingCard}>
               {dataItems.map((item) => (
                 <ActionRow
@@ -235,7 +238,7 @@ function PolicyRow({ document, onPress }: { document: LegalDocument; onPress: ()
         <MaterialCommunityIcons color="#10161F" name="file-document-outline" size={25} />
       </View>
       <View style={styles.settingTextGroup}>
-        <Text style={styles.settingLabel}>{policyTitles[document.type]}</Text>
+        <AppText variant="listLabel" style={styles.settingLabel}>{policyTitles[document.type]}</AppText>
       </View>
       <MaterialCommunityIcons color="#8A9194" name="chevron-right" size={26} />
     </ScalePressable>
@@ -263,8 +266,8 @@ function PermissionRow({
         <MaterialCommunityIcons color="#10161F" name={icon} size={25} />
       </View>
       <View style={styles.settingTextGroup}>
-        <Text style={styles.settingLabel}>{label}</Text>
-        <Text style={styles.settingDescription}>{reason}</Text>
+        <AppText variant="listLabel" style={styles.settingLabel}>{label}</AppText>
+        <AppText variant="helper" style={styles.settingDescription}>{reason}</AppText>
       </View>
       <PermissionToggle disabled={isLoading} onToggle={() => onToggle(!isGranted)} value={isGranted} />
     </View>
@@ -279,7 +282,7 @@ function ActionRow({ icon, label, onPress }: { icon: keyof typeof MaterialCommun
         <MaterialCommunityIcons color="#10161F" name={icon} size={25} />
       </View>
       <View style={styles.settingTextGroup}>
-        <Text style={styles.settingLabel}>{label}</Text>
+        <AppText variant="listLabel" style={styles.settingLabel}>{label}</AppText>
       </View>
       <MaterialCommunityIcons color="#8A9194" name="chevron-right" size={26} />
     </ScalePressable>
@@ -293,7 +296,7 @@ function PermissionToggle({ disabled = false, onToggle, value }: { disabled?: bo
       <View style={[styles.toggle, value ? styles.toggleOn : styles.toggleOff]}>
         <View style={[styles.toggleThumb, value ? styles.toggleThumbOn : styles.toggleThumbOff]} />
       </View>
-      <Text style={[styles.toggleState, value ? styles.toggleStateOn : styles.toggleStateOff]}>{value ? '켜짐' : '꺼짐'}</Text>
+      <AppText variant="badge" style={[styles.toggleState, value ? styles.toggleStateOn : styles.toggleStateOff]}>{value ? '켜짐' : '꺼짐'}</AppText>
     </View>
   );
 
@@ -349,16 +352,13 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
+    ...Typography.header,
   },
   headerSpacer: {
     width: 44,
   },
   sectionTitle: {
     color: '#53666D',
-    fontSize: 13,
-    fontWeight: '700',
     marginBottom: 9,
     marginTop: 26,
   },
@@ -386,13 +386,9 @@ const styles = StyleSheet.create({
   settingLabel: {
     color: '#10161F',
     flexShrink: 1,
-    fontSize: 16,
-    fontWeight: '500',
   },
   settingDescription: {
     color: '#8A9194',
-    fontSize: 11,
-    lineHeight: 16,
     marginTop: 4,
   },
   rowDivider: {
@@ -401,8 +397,6 @@ const styles = StyleSheet.create({
   },
   helperText: {
     color: '#8A9194',
-    fontSize: 11,
-    lineHeight: 16,
     paddingVertical: 14,
   },
   toggleGroup: {
@@ -439,8 +433,6 @@ const styles = StyleSheet.create({
     left: 3,
   },
   toggleState: {
-    fontSize: 10,
-    fontWeight: '700',
     marginTop: 3,
   },
   toggleStateOn: {

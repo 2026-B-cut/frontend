@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { Animated, PanResponderInstance, StyleSheet, View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { MissionCard } from '@/components/mission-card';
 import { ScalePressable } from '@/components/scale-pressable';
 import { formatRemainingTime } from '@/features/trip/capture/mission-capture-data';
@@ -85,7 +85,7 @@ export function MissionCaptureCameraView({
         </ScalePressable>
         <View style={styles.timerControl}>
           <Image contentFit="contain" source={cameraTimerIcon} style={styles.timerIcon} />
-          {shootingRemainingMs !== null ? <Text style={[styles.cameraTimerText, isShootingExpired && styles.cameraTimerDanger]}>{formatRemainingTime(shootingRemainingMs)}</Text> : null}
+          {shootingRemainingMs !== null ? <AppText variant="date" style={[styles.cameraTimerText, isShootingExpired && styles.cameraTimerDanger]}>{formatRemainingTime(shootingRemainingMs)}</AppText> : null}
         </View>
       </View>
 

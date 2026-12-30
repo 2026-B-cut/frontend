@@ -1,6 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  TextSymbol,
+} from '@/constants/design';
 
 // active 여행 화면의 미션 가로 목록 타일 스타일입니다.
 export const styles = StyleSheet.create({
@@ -12,8 +16,6 @@ export const styles = StyleSheet.create({
   },
   sectionLabel: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
   },
   routeLink: {
     alignItems: 'center',
@@ -24,13 +26,11 @@ export const styles = StyleSheet.create({
   },
   routeLinkText: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   routeLinkArrow: {
     color: Brand[500],
-    fontSize: 24,
-    lineHeight: 20,
+    ...TextSymbol.routeArrow,
   },
   photoStrip: {
     alignItems: 'center',
@@ -57,8 +57,7 @@ export const styles = StyleSheet.create({
   },
   addTileText: {
     color: '#8A9194',
-    fontSize: 10,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
     marginTop: 8,
   },
   photoTile: {

@@ -4,7 +4,7 @@ import { ActivityIndicator, Modal, StyleSheet, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { type TripInvite } from '@/lib/trip-invite-api';
 
@@ -26,22 +26,22 @@ export function TripInviteSheet({ bottomSafeInset, invite, isSharing, message, o
     <Modal animationType="fade" transparent visible={visible && Boolean(invite)} onRequestClose={onClose}>
       <Pressable accessibilityLabel="초대 닫기" onPress={onClose} style={styles.backdrop}>
         <Pressable style={[styles.panel, { marginBottom: bottomSafeInset + 8, paddingBottom: 22 }]}>
-          <Text style={styles.title}>동행자 추가하기</Text>
+          <AppText variant="header" style={styles.title}>동행자 추가하기</AppText>
           <View style={styles.titleDivider} />
           <View style={styles.optionsRow}>
             <Pressable accessibilityRole="button" accessibilityLabel="카카오톡으로 초대하기" disabled={isSharing} onPress={onShare} style={styles.option}>
               <View style={[styles.kakaoAvatar, isSharing && styles.disabled]}>
                 {isSharing ? <ActivityIndicator color="#3A2D00" /> : <Image contentFit="contain" source={kakaoTalkIcon} style={styles.kakaoIcon} />}
               </View>
-              <Text style={styles.optionText}>카카오톡</Text>
+              <AppText variant="meta" style={styles.optionText}>카카오톡</AppText>
             </Pressable>
           </View>
           <View style={styles.divider} />
           <Pressable accessibilityRole="button" accessibilityLabel="초대 링크 복사하기" onPress={onCopy} style={styles.copyButton}>
-            <Text style={styles.copyText}>링크 복사하기</Text>
+            <AppText variant="meta" style={styles.copyText}>링크 복사하기</AppText>
             <Ionicons color="#54676F" name="copy-outline" size={20} />
           </Pressable>
-          {message ? <Text style={styles.message}>{message}</Text> : null}
+          {message ? <AppText variant="caption" style={styles.message}>{message}</AppText> : null}
         </Pressable>
       </Pressable>
     </Modal>
@@ -65,8 +65,6 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#000000',
-    fontSize: 16,
-    fontWeight: '600',
     paddingHorizontal: 32,
   },
   titleDivider: {
@@ -99,8 +97,6 @@ const styles = StyleSheet.create({
   },
   optionText: {
     color: '#54676F',
-    fontSize: 12,
-    fontWeight: '400',
   },
   divider: {
     backgroundColor: '#E7ECEE',
@@ -121,13 +117,9 @@ const styles = StyleSheet.create({
   },
   copyText: {
     color: '#54676F',
-    fontSize: 12,
-    fontWeight: '400',
   },
   message: {
     color: Brand[500],
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 10,
     paddingHorizontal: 32,
   },

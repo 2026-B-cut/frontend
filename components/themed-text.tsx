@@ -1,6 +1,10 @@
 import { StyleSheet, type TextProps } from 'react-native';
-import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+  Typography,
+} from '@/constants/design';
 
 import { useThemeColor } from '@/hooks/use-theme-color';
 
@@ -20,7 +24,8 @@ export function ThemedText({
   const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
 
   return (
-    <Text
+    <AppText
+      variant="inherit"
       style={[
         { color },
         type === 'default' ? styles.default : undefined,
@@ -36,27 +41,18 @@ export function ThemedText({
 }
 
 const styles = StyleSheet.create({
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
+  default: Typography.bodyLarge,
   defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
+    ...Typography.bodyLarge,
+    fontWeight: FontWeight.semiBold,
   },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
-  },
+  title: Typography.pageTitle,
   subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    ...Typography.title,
+    fontWeight: FontWeight.bold,
   },
   link: {
-    lineHeight: 30,
-    fontSize: 16,
+    ...Typography.link,
     color: Brand[600],
   },
 });

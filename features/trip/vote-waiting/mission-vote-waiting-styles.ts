@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  FontWeight,
+} from '@/constants/design';
+
 // 투표 대기 화면의 결과 안내와 장식 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -9,8 +13,6 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
     marginTop: 100,
     textAlign: 'center',
   },
@@ -46,9 +48,7 @@ export const styles = StyleSheet.create({
   },
   description: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    fontWeight: FontWeight.medium,
     textAlign: 'center',
   },
 });

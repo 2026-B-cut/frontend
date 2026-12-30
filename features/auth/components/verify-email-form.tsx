@@ -1,5 +1,5 @@
 // 회원가입 후 이메일 인증 코드를 입력하는 폼입니다.
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { AuthInput } from './auth-input';
 import { styles } from '../styles';
@@ -13,7 +13,7 @@ type VerifyEmailFormProps = {
 export function VerifyEmailForm({ isSubmitting, onChange, value }: VerifyEmailFormProps) {
   return (
     <>
-      <Text style={styles.verifyDescription}>이메일로 받은 인증 코드를 입력해주세요.</Text>
+      <AppText variant="text" style={styles.verifyDescription}>이메일로 받은 인증 코드를 입력해주세요.</AppText>
       <AuthInput
         editable={!isSubmitting}
         keyboardType="number-pad"

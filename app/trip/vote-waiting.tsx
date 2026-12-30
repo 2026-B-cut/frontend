@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { getParamValue } from '@/features/trip/trip-data';
 import { useMissionVoteWaiting } from '@/features/trip/vote-waiting/hooks/use-mission-vote-waiting';
 import { styles } from '@/features/trip/vote-waiting/mission-vote-waiting-styles';
@@ -21,7 +21,7 @@ export default function VoteWaitingScreen() {
   const { resultCountdown } = useMissionVoteWaiting({ scheduleId, sessionId });
 
   return <View style={[styles.container, { paddingTop: topSafeInset }]}>
-    <Text style={styles.title}>이번 미션의 주인공은?</Text>
+    <AppText variant="heading" style={styles.title}>이번 미션의 주인공은?</AppText>
     <View pointerEvents="none" style={styles.effects}>
       <Image contentFit="contain" source={pinkEffect} style={styles.pinkEffect} />
       <Image contentFit="contain" source={yellowEffect} style={styles.yellowEffect} />
@@ -29,9 +29,9 @@ export default function VoteWaitingScreen() {
     </View>
     <View style={styles.copy}>
       {resultCountdown === null ? <>
-        <Text style={styles.description}>친구들의 선택이 모였어요.</Text>
-        <Text style={styles.description}>가장 많은 선택을 받은 사진을 공개할게요.</Text>
-      </> : <Text style={styles.description}>{resultCountdown}초 뒤 결과를 보여드릴게요.</Text>}
+        <AppText variant="body" style={styles.description}>친구들의 선택이 모였어요.</AppText>
+        <AppText variant="body" style={styles.description}>가장 많은 선택을 받은 사진을 공개할게요.</AppText>
+      </> : <AppText variant="body" style={styles.description}>{resultCountdown}초 뒤 결과를 보여드릴게요.</AppText>}
     </View>
   </View>;
 }

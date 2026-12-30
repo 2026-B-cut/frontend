@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
 import { ScalePressable } from '@/components/scale-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { fetchAuthBootstrap } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
@@ -95,8 +99,8 @@ export default function WelcomeScreen() {
 
       <View style={[styles.content, { paddingBottom: bottomSafeInset + 28, paddingTop: Math.max(topSafeInset + 52, height * 0.145) }]}>
         <View style={styles.copy}>
-          <Text style={styles.title}>찌그까와{`\n`}여행을 시작해요</Text>
-          <Text style={styles.subtitle}>AI 미션을 따라 숨은 로컬을 발견하고{`\n`}여행을 매거진으로 남길 수 있어요</Text>
+          <AppText variant="heading" style={styles.title}>찌그까와{`\n`}여행을 시작해요</AppText>
+          <AppText variant="body" style={styles.subtitle}>AI 미션을 따라 숨은 로컬을 발견하고{`\n`}여행을 매거진으로 남길 수 있어요</AppText>
         </View>
 
         <Image
@@ -111,7 +115,7 @@ export default function WelcomeScreen() {
         <View style={styles.spacer} />
 
         <ScalePressable accessibilityRole="button" disabled={isStarting} onPress={startJourney} style={styles.button}>
-          <Text style={styles.buttonText}>다음</Text>
+          <AppText variant="button" style={styles.buttonText}>다음</AppText>
         </ScalePressable>
       </View>
     </View>
@@ -132,15 +136,11 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 34,
+    lineHeight: LineHeight.onboardingTitle,
   },
   subtitle: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    fontWeight: FontWeight.medium,
     marginTop: 31,
   },
   image: {
@@ -159,7 +159,5 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
 });

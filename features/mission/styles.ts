@@ -2,7 +2,12 @@
 
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -24,13 +29,10 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#111111',
-    fontSize: 46,
-    lineHeight: 48,
+    ...TextSymbol.backExtraLarge,
   },
   title: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
     marginBottom: 18,
     marginTop: 20,
   },
@@ -59,17 +61,14 @@ export const styles = StyleSheet.create({
   },
   themeLabel: {
     color: '#000000',
-    fontSize: 12,
-    fontWeight: '400',
   },
   selectedThemeLabel: {
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   actionMessage: {
     color: Brand[500],
-    fontSize: 13,
-    fontWeight: '600',
-    lineHeight: 18,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.captionRelaxed,
     marginBottom: 14,
   },
   stateBox: {
@@ -82,8 +81,7 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#676D70',
-    fontSize: 14,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   missionList: {
@@ -109,14 +107,10 @@ export const styles = StyleSheet.create({
   },
   missionTitle: {
     color: '#000000',
-    fontSize: 17,
-    fontWeight: '500',
     marginBottom: 7,
   },
   locationText: {
     color: '#AEAEAE',
-    fontSize: 13,
-    fontWeight: '400',
   },
   copyAddressButton: {
     alignItems: 'center',
@@ -128,8 +122,7 @@ export const styles = StyleSheet.create({
   },
   copyAddressButtonText: {
     color: Brand[500],
-    fontSize: 11,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   addMissionButton: {
     alignItems: 'center',
@@ -151,17 +144,13 @@ export const styles = StyleSheet.create({
   },
   addMissionButtonText: {
     color: '#ffffff',
-    fontSize: 13,
-    fontWeight: '700',
   },
   disabledButton: {
     opacity: 0.6,
   },
   descriptionText: {
     color: '#AEAEAE',
-    fontSize: 14,
-    fontWeight: '400',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginBottom: 24,
   },
   missionPhoto: {
@@ -209,13 +198,6 @@ export const styles = StyleSheet.create({
   },
   schedulePanelTitle: {
     color: '#10161F',
-    fontSize: 17,
-    fontWeight: '700',
-    marginBottom: 16,
-  },
-  dateSchedulePanelTitle: {
-    fontSize: 20,
-    fontWeight: '600',
     marginBottom: 24,
   },
   scheduleList: {
@@ -228,13 +210,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 22,
   },
-  selectedScheduleName: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
   selectedScheduleDate: {
-    fontSize: 12,
-    fontWeight: '400',
     marginTop: 4,
   },
   dateGrid: {
@@ -258,18 +234,15 @@ export const styles = StyleSheet.create({
   },
   dateOptionText: {
     color: '#8A9194',
-    fontSize: 17,
-    fontWeight: '500',
   },
   selectedDateOptionText: {
     color: '#10161F',
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   dateEmptyText: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 18,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.captionRelaxed,
   },
   confirmDateButton: {
     alignItems: 'center',
@@ -282,8 +255,6 @@ export const styles = StyleSheet.create({
   },
   confirmDateButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   scheduleItem: {
     alignItems: 'center',
@@ -303,18 +274,13 @@ export const styles = StyleSheet.create({
   },
   scheduleName: {
     color: '#10161F',
-    fontSize: 15,
-    fontWeight: '700',
   },
   scheduleDate: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 5,
   },
   scheduleMissionCount: {
     color: Brand[500],
-    fontSize: 13,
-    fontWeight: '700',
     marginLeft: 12,
   },
   panelLoader: {

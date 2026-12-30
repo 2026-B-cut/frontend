@@ -1,6 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+  Typography,
+} from '@/constants/design';
 
 // 일정 목록 화면과 일정 카드에서 공유하는 스타일입니다.
 export const styles = StyleSheet.create({
@@ -28,15 +34,13 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#10161F',
-    fontSize: 42,
-    lineHeight: 42,
+    ...TextSymbol.back,
   },
   topTitle: {
     color: '#10161F',
     flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 24,
+    ...Typography.header,
+    lineHeight: LineHeight.bodyLarge,
     textAlign: 'center',
   },
   topSpacer: {
@@ -66,15 +70,11 @@ export const styles = StyleSheet.create({
   },
   createTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
   },
   createSubtitle: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '400',
-    lineHeight: 16,
+    lineHeight: LineHeight.helper,
     marginTop: 10,
   },
   createButton: {
@@ -87,8 +87,7 @@ export const styles = StyleSheet.create({
   },
   createButtonText: {
     color: '#ffffff',
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   sectionHeader: {
     alignItems: 'center',
@@ -99,9 +98,7 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#000000',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 30,
+    lineHeight: LineHeight.heading,
   },
   sectionActions: {
     alignItems: 'center',
@@ -118,18 +115,15 @@ export const styles = StyleSheet.create({
   },
   moreIcon: {
     color: '#8A9194',
-    fontSize: 13,
-    fontWeight: '900',
-    letterSpacing: 0,
-    lineHeight: 13,
+    ...TextSymbol.more,
     textAlign: 'center',
     textAlignVertical: 'center',
   },
   doneText: {
     color: Brand[500],
-    fontSize: 14,
-    fontWeight: '800',
-    lineHeight: 20,
+    ...Typography.buttonSmall,
+    fontWeight: FontWeight.extraBold,
+    lineHeight: LineHeight.bodySmall,
   },
   scheduleList: {
     gap: 12,
@@ -183,8 +177,6 @@ export const styles = StyleSheet.create({
   },
   scheduleThumbText: {
     color: Brand[600],
-    fontSize: 16,
-    fontWeight: '600',
   },
   scheduleInfo: {
     flex: 1,
@@ -199,23 +191,17 @@ export const styles = StyleSheet.create({
   scheduleTitle: {
     color: '#000000',
     flexShrink: 1,
-    fontSize: 16,
-    fontWeight: '500',
-    lineHeight: 22,
+    lineHeight: LineHeight.header,
     minWidth: 0,
   },
   scheduleDate: {
     color: '#7A909A',
-    fontSize: 12,
-    fontWeight: '400',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 4,
   },
   chevron: {
     color: '#8A9194',
-    fontSize: 44,
-    fontWeight: '300',
-    lineHeight: 44,
+    ...TextSymbol.scheduleChevron,
     marginLeft: 16,
   },
   galleryIcon: {
@@ -240,8 +226,7 @@ export const styles = StyleSheet.create({
   },
   deletePillText: {
     color: '#D06958',
-    fontSize: 13,
-    fontWeight: '800',
+    fontWeight: FontWeight.extraBold,
   },
   dragHandleBox: {
     alignItems: 'center',
@@ -251,14 +236,11 @@ export const styles = StyleSheet.create({
   },
   dragHandle: {
     color: '#9AA1A5',
-    fontSize: 24,
-    fontWeight: '800',
-    lineHeight: 26,
+    ...TextSymbol.drag,
   },
   pinnedLabel: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
     marginLeft: 12,
   },
   emptyBox: {
@@ -271,22 +253,17 @@ export const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
   },
   emptyDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 2,
     textAlign: 'center',
   },
   messageText: {
     color: '#D06958',
-    fontSize: 12,
-    fontWeight: '600',
-    lineHeight: 18,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 14,
   },
 });

@@ -1,11 +1,15 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
-import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+  LetterSpacing,
+  TextSymbol,
+} from '@/constants/design';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import {
   AuthApiError,
@@ -16,7 +20,6 @@ import {
 } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
 import { getRequestErrorMessage } from '@/lib/auth-error';
-
 
 const checkIcon = require('@/assets/svg/terms/check.svg');
 const nonCheckIcon = require('@/assets/svg/terms/non_check.svg');
@@ -126,7 +129,7 @@ export default function TermsAgreementScreen() {
   if (errorMessage && documents.length === 0) {
     return (
       <View style={styles.errorScreen}>
-        <TextBlock style={styles.errorText}>{errorMessage}</TextBlock>
+        <AppText localize={false} variant="body" style={styles.errorText}>{errorMessage}</AppText>
       </View>
     );
   }
@@ -137,16 +140,16 @@ export default function TermsAgreementScreen() {
         <View style={[styles.sheetContent, { paddingHorizontal: horizontalPadding }]}>
           <View style={styles.headingRow}>
               <View style={styles.sheetTitleLine}>
-                <TextBlock style={styles.sheetTitle}>약관에 동의해 주세요</TextBlock>
+                <AppText localize={false} variant="title" style={styles.sheetTitle}>약관에 동의해 주세요</AppText>
             </View>
           </View>
 
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: allSelected }} onPress={toggleAll} style={styles.selectAllButton}>
             <Image source={allSelected ? checkIcon : nonCheckIcon} style={styles.checkIcon} />
-            <TextBlock style={[styles.selectAllText, allSelected && styles.selectAllTextSelected]}>필수 항목 모두 체크하기</TextBlock>
+            <AppText localize={false} variant="sectionTitle" style={[styles.selectAllText, allSelected && styles.selectAllTextSelected]}>필수 항목 모두 체크하기</AppText>
           </Pressable>
 
-          <TextBlock style={styles.groupLabel}>찌그까 서비스 약관</TextBlock>
+          <AppText localize={false} variant="label" style={styles.groupLabel}>찌그까 서비스 약관</AppText>
 
           <View style={styles.termList}>
             {requiredDocuments.map((document) => {
@@ -160,10 +163,10 @@ export default function TermsAgreementScreen() {
                     onPress={() => toggleTerm(document.type)}
                     style={styles.termCheckButton}>
                     <Image source={isSelected ? checkIcon : nonCheckIcon} style={styles.rowCheck} />
-                    <TextBlock style={styles.termLabel}>{`[필수] ${document.title}`}</TextBlock>
+                    <AppText localize={false} variant="text" style={styles.termLabel}>{`[필수] ${document.title}`}</AppText>
                   </Pressable>
                   <Pressable accessibilityLabel={`${document.title} 상세 보기`} onPress={() => router.push({ pathname: '/terms-detail', params: { document: document.type } })} style={styles.detailButton}>
-                    <Text style={styles.detailChevron}>›</Text>
+                    <AppText localize={false} variant="inherit" style={styles.detailChevron}>›</AppText>
                   </Pressable>
                 </View>
               );
@@ -178,19 +181,14 @@ export default function TermsAgreementScreen() {
             {isCompleting ? (
               <ActivityIndicator color={allSelected ? '#FFFFFF' : Brand[500]} />
             ) : (
-              <TextBlock style={[styles.completeButtonText, allSelected && styles.completeButtonTextSelected]}>완료</TextBlock>
+              <AppText localize={false} variant="button" style={[styles.completeButtonText, allSelected && styles.completeButtonTextSelected]}>완료</AppText>
             )}
           </Pressable>
-          {errorMessage ? <TextBlock style={styles.errorText}>{errorMessage}</TextBlock> : null}
+          {errorMessage ? <AppText localize={false} variant="body" style={styles.errorText}>{errorMessage}</AppText> : null}
         </View>
       </View>
     </View>
   );
-}
-
-function TextBlock({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
-  // 약관 화면은 번역 대상이 아니므로 원문을 그대로 노출합니다.
-  return <Text style={style}>{children}</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -212,8 +210,6 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: '#8A9194',
-    fontSize: 14,
-    lineHeight: 21,
     textAlign: 'center',
   },
   sheet: {
@@ -234,9 +230,7 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.7,
+    letterSpacing: LetterSpacing.tight,
   },
   selectAllButton: {
     alignItems: 'center',
@@ -252,8 +246,6 @@ const styles = StyleSheet.create({
   },
   selectAllText: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '600',
     marginLeft: 14,
   },
   selectAllTextSelected: {
@@ -261,8 +253,6 @@ const styles = StyleSheet.create({
   },
   groupLabel: {
     color: '#6F7376',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 38,
     marginBottom: 13,
   },
@@ -287,8 +277,7 @@ const styles = StyleSheet.create({
   termLabel: {
     color: '#6F7376',
     flex: 1,
-    fontSize: 14,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
     marginLeft: 11,
   },
   detailButton: {
@@ -299,9 +288,7 @@ const styles = StyleSheet.create({
   },
   detailChevron: {
     color: '#8A9194',
-    fontSize: 35,
-    fontWeight: '400',
-    lineHeight: 31,
+    ...TextSymbol.chevron,
   },
   completeButton: {
     alignItems: 'center',
@@ -316,8 +303,6 @@ const styles = StyleSheet.create({
   },
   completeButtonText: {
     color: Brand[500],
-    fontSize: 16,
-    fontWeight: '500',
   },
   completeButtonTextSelected: {
     color: '#FFFFFF',

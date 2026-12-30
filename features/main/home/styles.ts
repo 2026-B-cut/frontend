@@ -1,7 +1,10 @@
 // main 홈과 매거진 카드에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  LineHeight,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -130,15 +133,12 @@ export const styles = StyleSheet.create({
   },
   emptyMagazineTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   emptyMagazineDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 4,
     textAlign: 'center',
   },

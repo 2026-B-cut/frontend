@@ -4,9 +4,13 @@ import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { getAuthItem, MISSION_COMPLETION_PENDING_KEY, setAuthItem } from '@/lib/auth-storage';
@@ -167,17 +171,17 @@ export function MissionCompletionAlert() {
           <View style={styles.badge}>
             <Ionicons color="#FFFFFF" name="checkmark" size={22} />
           </View>
-          <Text style={styles.title}>사진 찍기 미션 완료!</Text>
-          <Text style={styles.description}>이제 서로의 사진을 감상하고 댓글을 남겨보세요.</Text>
+          <AppText variant="subtitle" style={styles.title}>사진 찍기 미션 완료!</AppText>
+          <AppText variant="caption" style={styles.description}>이제 서로의 사진을 감상하고 댓글을 남겨보세요.</AppText>
           <View style={styles.missionCard}>
             {alert?.mission.emojiUrl ? <Image source={{ uri: alert.mission.emojiUrl }} style={styles.missionIcon} contentFit="contain" /> : <Ionicons color={Brand[400]} name="camera-outline" size={38} />}
             <View style={styles.missionCopy}>
-              <Text numberOfLines={1} style={styles.missionTitle}>{alert?.mission.title ?? alert?.session.missionTitle ?? '미션'}</Text>
-              <Text style={styles.missionMeta}>사진 {alert?.session.submissions.length ?? 0}장 제출 완료</Text>
+              <AppText variant="cardTitle" numberOfLines={1} style={styles.missionTitle}>{alert?.mission.title ?? alert?.session.missionTitle ?? '미션'}</AppText>
+              <AppText variant="meta" style={styles.missionMeta}>사진 {alert?.session.submissions.length ?? 0}장 제출 완료</AppText>
             </View>
           </View>
           <ScalePressable onPress={openReview} pressedScale={0.97} style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>확인하러 가기</Text>
+            <AppText variant="buttonMedium" style={styles.primaryButtonText}>확인하러 가기</AppText>
             <Ionicons color="#FFFFFF" name="arrow-forward" size={18} />
           </ScalePressable>
         </View>
@@ -228,16 +232,14 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#20292E',
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 28,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.dialogTitle,
     marginTop: 18,
     textAlign: 'center',
   },
   description: {
     color: '#7D878C',
-    fontSize: 12,
-    lineHeight: 19,
+    lineHeight: LineHeight.description,
     marginTop: 7,
     textAlign: 'center',
   },
@@ -264,12 +266,9 @@ const styles = StyleSheet.create({
   },
   missionTitle: {
     color: '#26343A',
-    fontSize: 15,
-    fontWeight: '700',
   },
   missionMeta: {
     color: '#7D9BA7',
-    fontSize: 12,
     marginTop: 5,
   },
   primaryButton: {
@@ -285,7 +284,5 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
   },
 });

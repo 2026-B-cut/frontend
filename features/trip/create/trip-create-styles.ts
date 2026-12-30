@@ -2,7 +2,11 @@
 
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  TextSymbol,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -14,18 +18,13 @@ export const styles = StyleSheet.create({
   },
   stepText: {
     color: Brand[500],
-    fontSize: 16,
-    fontWeight: '600',
     marginBottom: 8,
   },
   heading: {
     color: '#10161F',
-    fontWeight: '600',
-    lineHeight: 30,
   },
   description: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 2,
   },
   calendarSection: {
@@ -38,8 +37,6 @@ export const styles = StyleSheet.create({
   },
   monthTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
   },
   monthButtons: {
     flexDirection: 'row',
@@ -53,8 +50,7 @@ export const styles = StyleSheet.create({
   },
   monthButtonText: {
     color: '#10161F',
-    fontSize: 38,
-    lineHeight: 28,
+    ...TextSymbol.calendarArrow,
   },
   disabledMonthButtonText: {
     color: '#DDE3E6',
@@ -66,7 +62,6 @@ export const styles = StyleSheet.create({
   weekdayText: {
     color: '#10161F',
     flex: 1,
-    fontSize: 12,
     textAlign: 'center',
   },
   calendarGrid: {
@@ -90,8 +85,6 @@ export const styles = StyleSheet.create({
   },
   dayText: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '400',
     zIndex: 1,
   },
   outsideMonthText: {
@@ -102,14 +95,13 @@ export const styles = StyleSheet.create({
   },
   selectedDayText: {
     color: '#10161F',
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   tripSetupSection: {
     marginTop: 58,
   },
   formLabel: {
     color: '#8A9194',
-    fontSize: 12,
     marginBottom: 4,
   },
   inputLine: {
@@ -122,11 +114,9 @@ export const styles = StyleSheet.create({
   scheduleInput: {
     color: '#10161F',
     flex: 1,
-    fontSize: 24,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
     height: 42,
     includeFontPadding: false,
-    lineHeight: 30,
     padding: 0,
     textAlignVertical: 'center',
   },
@@ -138,14 +128,10 @@ export const styles = StyleSheet.create({
   },
   clearButtonText: {
     color: '#CECECE',
-    fontSize: 32,
-    fontWeight: '300',
-    lineHeight: 42,
+    ...TextSymbol.clear,
   },
   messageText: {
     color: '#D06958',
-    fontSize: 12,
-    lineHeight: 17,
     marginBottom: 10,
     textAlign: 'center',
   },
@@ -168,8 +154,6 @@ export const styles = StyleSheet.create({
   },
   nextButtonText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
   },
   startTripButtonText: {
     color: Brand[500],
@@ -192,8 +176,6 @@ export const styles = StyleSheet.create({
   },
   invitePanelTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '500',
     paddingHorizontal: 32,
   },
   inviteTopDivider: {
@@ -227,8 +209,7 @@ export const styles = StyleSheet.create({
   },
   kakaoTalkText: {
     color: '#3A2D00',
-    fontSize: 9,
-    fontWeight: '800',
+    ...TextSymbol.kakaoSmall,
   },
   inviteContactAvatar: {
     borderRadius: 999,
@@ -251,13 +232,10 @@ export const styles = StyleSheet.create({
   },
   contactKakaoText: {
     color: '#3A2D00',
-    fontSize: 5,
-    fontWeight: '800',
+    ...TextSymbol.kakaoContact,
   },
   inviteOptionText: {
     color: '#54676F',
-    fontSize: 12,
-    fontWeight: '400',
   },
   copyInviteButton: {
     alignItems: 'center',
@@ -273,8 +251,6 @@ export const styles = StyleSheet.create({
   },
   copyInviteText: {
     color: '#54676F',
-    fontSize: 12,
-    fontWeight: '400',
   },
   copyIcon: {
     height: 25,
@@ -304,8 +280,6 @@ export const styles = StyleSheet.create({
   },
   inviteMessageText: {
     color: Brand[500],
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 10,
     paddingHorizontal: 32,
   },

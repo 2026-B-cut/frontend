@@ -1,8 +1,13 @@
 import { Image, type ImageSource } from 'expo-image';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 const missionLevelFrames = [
   require('@/assets/svg/mission_level/standard_frame.svg'),
@@ -56,36 +61,36 @@ export function MissionCard({ blurContent = false, emptyMessage = '표시할 미
         {isLoading ? (
           <View style={styles.stateBox}>
             <ActivityIndicator color={missionLevel.titleColor} />
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>미션을 불러오는 중</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>미션을 불러오는 중</AppText>
           </View>
         ) : errorMessage ? (
           <View style={styles.stateBox}>
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>{errorMessage}</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>{errorMessage}</AppText>
           </View>
         ) : mission ? (
           <>
             <View style={[styles.typeBadge, { borderColor: missionLevel.accentColor }]}>
-              <Text style={[styles.typeText, { color: missionLevel.accentColor }]}>{missionLevel.label}</Text>
+              <AppText variant="badge" style={[styles.typeText, { color: missionLevel.accentColor }]}>{missionLevel.label}</AppText>
             </View>
-            <Text style={[styles.title, blurContent && styles.blurredContent, { color: missionLevel.titleColor }]} numberOfLines={2}>
+            <AppText variant="subtitle" style={[styles.title, blurContent && styles.blurredContent, { color: missionLevel.titleColor }]} numberOfLines={2}>
               {mission.title ?? '미션명'}
-            </Text>
+            </AppText>
             <View style={[styles.iconBox, blurContent && styles.blurredIcon]}>
               {mission.iconUrl ? (
                 <Image blurRadius={blurContent ? 3 : 0} source={{ uri: mission.iconUrl }} style={styles.iconImage} cachePolicy="memory-disk" contentFit="contain" />
               ) : mission.iconText ? (
-                <Text style={styles.rewardIcon}>{mission.iconText}</Text>
+                <AppText variant="inherit" style={styles.rewardIcon}>{mission.iconText}</AppText>
               ) : (
                 <View style={styles.photoPlaceholder} />
               )}
             </View>
-            <Text style={[styles.description, blurContent && styles.blurredContent, { color: missionLevel.accentColor }]} numberOfLines={2}>
+            <AppText variant="label" style={[styles.description, blurContent && styles.blurredContent, { color: missionLevel.accentColor }]} numberOfLines={2}>
               {mission.description ?? '미션 설명이 아직 없습니다.'}
-            </Text>
+            </AppText>
           </>
         ) : (
           <View style={styles.stateBox}>
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>{emptyMessage}</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>{emptyMessage}</AppText>
           </View>
         )}
       </View>
@@ -129,13 +134,10 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   typeText: {
-    fontSize: 10,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
-    lineHeight: 22,
+    lineHeight: LineHeight.header,
     marginBottom: 8,
     minHeight: 22,
     textAlign: 'center',
@@ -152,8 +154,7 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   rewardIcon: {
-    fontSize: 64,
-    lineHeight: 72,
+    ...TextSymbol.reward,
     textAlign: 'center',
   },
   photoPlaceholder: {
@@ -164,9 +165,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   description: {
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 15,
+    lineHeight: LineHeight.captionTight,
     marginTop: 7,
     textAlign: 'center',
     width: '80%',
@@ -179,8 +178,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
   },
   stateText: {
-    fontSize: 12,
-    fontWeight: '500',
     textAlign: 'center',
   },
 });

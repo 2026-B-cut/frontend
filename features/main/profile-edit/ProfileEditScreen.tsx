@@ -4,7 +4,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { ProfileEditForm } from './components/profile-edit-form';
@@ -52,7 +52,7 @@ export default function ProfileEditScreen() {
           onPress={profile.handleSave}
           pressedScale={0.98}
           style={[styles.saveButton, !profile.canSave && styles.saveButtonDisabled]}>
-          {profile.isSaving ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.saveButtonText}>저장하기</Text>}
+          {profile.isSaving ? <ActivityIndicator color="#ffffff" /> : <AppText variant="button" style={styles.saveButtonText}>저장하기</AppText>}
         </ScalePressable>
       </View>
 

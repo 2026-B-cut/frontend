@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native';
 import { Rect, Svg } from 'react-native-svg';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
@@ -41,11 +41,11 @@ export function ActiveMissionStrip({
   return (
     <>
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionLabel}>미션 리스트</Text>
+        <AppText variant="label" style={styles.sectionLabel}>미션 리스트</AppText>
         <View onLayout={routeTarget.onLayout} ref={routeTarget.ref}>
           <ScalePressable accessibilityLabel="날짜별 경로 추천 열기" disabled={!hasSchedule} onPress={onOpenRouteRecommendation} pressedScale={0.9} style={styles.routeLink}>
-            <Text style={styles.routeLinkText}>날짜별 경로</Text>
-            <Text style={styles.routeLinkArrow}>›</Text>
+            <AppText variant="label" style={styles.routeLinkText}>날짜별 경로</AppText>
+            <AppText variant="inherit" style={styles.routeLinkArrow}>›</AppText>
           </ScalePressable>
         </View>
       </View>
@@ -62,7 +62,7 @@ export function ActiveMissionStrip({
             <View onLayout={addMissionTarget.onLayout} ref={addMissionTarget.ref}>
               <ScalePressable accessibilityRole="button" accessibilityLabel="미션 상세 리스트 열기" disabled={!hasSchedule} onPress={onOpenMissionDetail} pressedScale={0.96} style={styles.inviteTile}>
                 <Image source={activeAddIcon} style={styles.addTileIcon} contentFit="contain" />
-                <Text style={styles.addTileText}>미션추가</Text>
+                <AppText variant="badge" style={styles.addTileText}>미션추가</AppText>
               </ScalePressable>
             </View>
           ) : null}

@@ -1,6 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+  Typography,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -23,16 +29,14 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#202124',
-    fontSize: 44,
-    lineHeight: 44,
+    ...TextSymbol.backLarge,
   },
   headerSpacer: {
     width: 48,
   },
   title: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '500',
+    ...Typography.listLabel,
     textAlign: 'center',
   },
   categoryRow: {
@@ -71,12 +75,10 @@ export const styles = StyleSheet.create({
   },
   categoryLabel: {
     color: Brand[900],
-    fontSize: 12,
-    fontWeight: '500',
   },
   selectedCategoryLabel: {
     color: '#ffffff',
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   mapArea: {
     alignItems: 'center',
@@ -91,9 +93,7 @@ export const styles = StyleSheet.create({
   },
   mapGuideText: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     paddingHorizontal: 8,
     textAlign: 'center',
   },
@@ -131,8 +131,6 @@ export const styles = StyleSheet.create({
   },
   districtTouchDebugText: {
     color: Brand[800],
-    fontSize: 9,
-    fontWeight: '700',
     textAlign: 'center',
   },
   */
@@ -157,8 +155,7 @@ export const styles = StyleSheet.create({
   },
   mapStatusText: {
     color: '#5e686d',
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
     textAlign: 'center',
   },
   overlay: {
@@ -175,8 +172,6 @@ export const styles = StyleSheet.create({
   },
   overlayTitle: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '400',
     marginBottom: 20,
   },
   frameDeck: {
@@ -237,7 +232,5 @@ export const styles = StyleSheet.create({
   },
   overlayButtonText: {
     color: '#5e686d',
-    fontSize: 16,
-    fontWeight: '500',
   },
 });

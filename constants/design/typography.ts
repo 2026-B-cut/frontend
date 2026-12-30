@@ -22,6 +22,43 @@ export const LetterSpacing = {
   compact: -0.8,
 } as const;
 
+// 줄 높이
+export const LineHeight = {
+  captionTight: 15,
+  helper: 16,
+  caption: 17,
+  captionRelaxed: 18,
+  description: 19,
+  bodySmall: 20,
+  body: 21,
+  header: 22,
+  resultTitle: 23,
+  bodyLarge: 24,
+  article: 25,
+  sheetTitle: 27,
+  dialogTitle: 28,
+  missionCardTitle: 29,
+  heading: 30,
+  detailTitle: 31,
+  pageTitle: 32,
+  onboardingTitle: 34,
+  termsTitle: 35,
+  chip: 36,
+  tripTitle: 37,
+} as const;
+
+// 여행 생성과 초대 제목
+export const TripHeadingSize = {
+  create: {
+    compact: 21,
+    regular: 23,
+  },
+  invite: {
+    compact: 23,
+    regular: 25,
+  },
+} as const;
+
 // 공통 글자 스타일
 const base = {
   fontFamily: FontFamily,
@@ -40,7 +77,7 @@ export const Typography = {
     ...base,
     fontSize: 24,
     fontWeight: FontWeight.semiBold,
-    lineHeight: 30,
+    lineHeight: LineHeight.heading,
   },
   title: {
     ...base,
@@ -56,8 +93,20 @@ export const Typography = {
     ...base,
     fontSize: 16,
     fontWeight: FontWeight.semiBold,
-    lineHeight: 22,
+    lineHeight: LineHeight.header,
   },
+  dialogTitle: {
+    ...base,
+    fontSize: 21,
+    fontWeight: FontWeight.bold,
+  },
+  previewTitle: {
+    ...base,
+    fontSize: 23,
+    fontWeight: FontWeight.extraBold,
+  },
+
+  // 목록
   cardTitle: {
     ...base,
     fontSize: 15,
@@ -68,25 +117,51 @@ export const Typography = {
     fontSize: 14,
     fontWeight: FontWeight.semiBold,
   },
+  sectionLabel: {
+    ...base,
+    fontSize: 13,
+    fontWeight: FontWeight.bold,
+  },
+  listTitle: {
+    ...base,
+    fontSize: 16,
+    fontWeight: FontWeight.semiBold,
+  },
+  listLabel: {
+    ...base,
+    fontSize: 16,
+    fontWeight: FontWeight.medium,
+  },
+  missionName: {
+    ...base,
+    fontSize: 17,
+    fontWeight: FontWeight.medium,
+  },
 
   // 본문
   bodyLarge: {
     ...base,
     fontSize: 16,
     fontWeight: FontWeight.regular,
-    lineHeight: 24,
+    lineHeight: LineHeight.bodyLarge,
+  },
+  bodyMedium: {
+    ...base,
+    fontSize: 15,
+    fontWeight: FontWeight.regular,
+    lineHeight: LineHeight.article,
   },
   body: {
     ...base,
     fontSize: 14,
     fontWeight: FontWeight.regular,
-    lineHeight: 21,
+    lineHeight: LineHeight.body,
   },
   bodySmall: {
     ...base,
     fontSize: 13,
     fontWeight: FontWeight.regular,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
   },
 
   // 보조 문구
@@ -94,13 +169,45 @@ export const Typography = {
     ...base,
     fontSize: 12,
     fontWeight: FontWeight.regular,
-    lineHeight: 17,
+    lineHeight: LineHeight.caption,
   },
   helper: {
     ...base,
     fontSize: 11,
     fontWeight: FontWeight.regular,
-    lineHeight: 16,
+    lineHeight: LineHeight.helper,
+  },
+
+  // 한 줄 문구
+  textLarge: {
+    ...base,
+    fontSize: 16,
+    fontWeight: FontWeight.regular,
+  },
+  textMedium: {
+    ...base,
+    fontSize: 15,
+    fontWeight: FontWeight.regular,
+  },
+  text: {
+    ...base,
+    fontSize: 14,
+    fontWeight: FontWeight.regular,
+  },
+  message: {
+    ...base,
+    fontSize: 13,
+    fontWeight: FontWeight.regular,
+  },
+  meta: {
+    ...base,
+    fontSize: 12,
+    fontWeight: FontWeight.regular,
+  },
+  date: {
+    ...base,
+    fontSize: 11,
+    fontWeight: FontWeight.regular,
   },
 
   // 버튼
@@ -108,6 +215,11 @@ export const Typography = {
     ...base,
     fontSize: 16,
     fontWeight: FontWeight.medium,
+  },
+  buttonMedium: {
+    ...base,
+    fontSize: 15,
+    fontWeight: FontWeight.bold,
   },
   buttonSmall: {
     ...base,
@@ -128,11 +240,138 @@ export const Typography = {
     fontSize: 12,
     fontWeight: FontWeight.medium,
   },
+  status: {
+    ...base,
+    fontSize: 11,
+    fontWeight: FontWeight.bold,
+  },
   badge: {
     ...base,
     fontSize: 10,
     fontWeight: FontWeight.bold,
   },
+
+  // 테마 텍스트
+  pageTitle: {
+    ...base,
+    fontSize: 32,
+    fontWeight: FontWeight.bold,
+    lineHeight: LineHeight.pageTitle,
+  },
+  link: {
+    ...base,
+    fontSize: 16,
+    fontWeight: FontWeight.regular,
+    lineHeight: LineHeight.heading,
+  },
 } as const satisfies Record<string, TextStyle>;
 
 export type TypographyVariant = keyof typeof Typography;
+
+// 기호와 이모지는 시스템 글꼴 유지
+export const TextSymbol = {
+  back: {
+    fontSize: 42,
+    lineHeight: 42,
+  },
+  backLarge: {
+    fontSize: 44,
+    lineHeight: 44,
+  },
+  backExtraLarge: {
+    fontSize: 46,
+    lineHeight: 48,
+  },
+  swipe: {
+    fontSize: 36,
+    fontWeight: FontWeight.medium,
+    lineHeight: 40,
+  },
+  monthArrow: {
+    fontSize: 34,
+    lineHeight: 28,
+  },
+  calendarArrow: {
+    fontSize: 38,
+    lineHeight: 28,
+  },
+  chevron: {
+    fontSize: 35,
+    fontWeight: FontWeight.regular,
+    lineHeight: 31,
+  },
+  scheduleChevron: {
+    fontSize: 44,
+    fontWeight: FontWeight.light,
+    lineHeight: 44,
+  },
+  missionChevron: {
+    fontSize: 30,
+  },
+  routeArrow: {
+    fontSize: 24,
+    lineHeight: 20,
+  },
+  clear: {
+    fontSize: 32,
+    fontWeight: FontWeight.light,
+    lineHeight: 42,
+  },
+  clearSmall: {
+    fontSize: 19,
+    lineHeight: 22,
+  },
+  add: {
+    fontSize: 27,
+    fontWeight: FontWeight.regular,
+    lineHeight: 40,
+  },
+  plus: {
+    fontSize: 20,
+    fontWeight: FontWeight.medium,
+  },
+  remove: {
+    fontSize: 21,
+    lineHeight: 24,
+  },
+  delete: {
+    fontSize: 20,
+  },
+  more: {
+    fontSize: 13,
+    fontWeight: FontWeight.black,
+    lineHeight: 13,
+  },
+  drag: {
+    fontSize: 24,
+    fontWeight: FontWeight.extraBold,
+    lineHeight: 26,
+  },
+  kakao: {
+    fontSize: 10,
+    fontWeight: FontWeight.extraBold,
+  },
+  kakaoSmall: {
+    fontSize: 9,
+    fontWeight: FontWeight.extraBold,
+  },
+  kakaoContact: {
+    fontSize: 5,
+    fontWeight: FontWeight.extraBold,
+  },
+  reward: {
+    fontSize: 64,
+    lineHeight: 72,
+  },
+  wave: {
+    fontSize: 28,
+    lineHeight: 32,
+  },
+  avatar: {
+    lineHeight: 62,
+  },
+} as const satisfies Record<string, TextStyle>;
+
+export function avatarEmojiSize(size: number) {
+  return size * 0.5;
+}

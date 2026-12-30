@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
 import { styles } from '@/features/trip/participation/mission-participation-styles';
@@ -63,38 +63,38 @@ export function MissionParticipationView({
       {isLoading || (session?.members.length === 1 && !message) ? (
         <View style={styles.centerState}>
           <ActivityIndicator color={Brand[500]} />
-          {session?.members.length === 1 ? <Text style={styles.stateText}>촬영 화면을 준비하고 있어요.</Text> : null}
+          {session?.members.length === 1 ? <AppText variant="message" style={styles.stateText}>촬영 화면을 준비하고 있어요.</AppText> : null}
         </View>
       ) : (
         <>
           <ScrollView contentContainerStyle={[styles.content, { paddingHorizontal: horizontalPadding }]} showsVerticalScrollIndicator={false}>
-            <Text style={styles.title}>{session?.missionTitle ?? '미션'}</Text>
-            <Text style={styles.description}>시작 버튼을 누르면 모두 동시에 미션이 시작돼요</Text>
+            <AppText variant="heading" style={styles.title}>{session?.missionTitle ?? '미션'}</AppText>
+            <AppText variant="label" style={styles.description}>시작 버튼을 누르면 모두 동시에 미션이 시작돼요</AppText>
 
             {missionLeader ? (
               <View style={styles.leaderCard}>
                 <ProfileAvatar profileEmoji={missionLeader.profileEmoji} profileImageUrl={missionLeader.profileImageUrl} size={35} />
-                <Text numberOfLines={1} style={styles.leaderName}>{missionLeader.nickname?.trim() || '미션장'}</Text>
+                <AppText variant="label" numberOfLines={1} style={styles.leaderName}>{missionLeader.nickname?.trim() || '미션장'}</AppText>
                 <View style={styles.leaderBadge}>
-                  <Text style={styles.leaderBadgeText}>방장</Text>
+                  <AppText variant="label" style={styles.leaderBadgeText}>방장</AppText>
                 </View>
               </View>
             ) : null}
 
             <View style={styles.participantCard}>
-              <Text style={styles.participantLabel}>참가자</Text>
+              <AppText variant="text" style={styles.participantLabel}>참가자</AppText>
               {participatingMembers.map((member, index) => {
                 const mine = member.userId === currentUserId;
                 return (
                   <View key={member.userId || String(index)} style={[styles.memberRow, index === participatingMembers.length - 1 && styles.lastMemberRow]}>
                     <ProfileAvatar profileEmoji={member.profileEmoji} profileImageUrl={member.profileImageUrl} size={35} />
-                    <Text numberOfLines={1} style={styles.memberName}>{member.nickname?.trim() || `멤버 ${index + 1}`}{mine ? ' (나)' : ''}</Text>
+                    <AppText variant="label" numberOfLines={1} style={styles.memberName}>{member.nickname?.trim() || `멤버 ${index + 1}`}{mine ? ' (나)' : ''}</AppText>
                   </View>
                 );
               })}
             </View>
 
-            {message ? <Text style={styles.message}>{message}</Text> : null}
+            {message ? <AppText variant="message" style={styles.message}>{message}</AppText> : null}
           </ScrollView>
 
           {isMissionLeader ? (
@@ -104,7 +104,7 @@ export function MissionParticipationView({
                 onPress={() => void handleStart()}
                 pressedScale={0.97}
                 style={[styles.startButton, participantCount > 0 ? styles.enabledStartButton : styles.disabledStartButton]}>
-                {isSubmitting ? <ActivityIndicator color={participantCount > 0 ? '#FFFFFF' : Brand[500]} /> : <Text style={[styles.startButtonText, participantCount === 0 && styles.disabledStartButtonText]}>미션 시작</Text>}
+                {isSubmitting ? <ActivityIndicator color={participantCount > 0 ? '#FFFFFF' : Brand[500]} /> : <AppText variant="button" style={[styles.startButtonText, participantCount === 0 && styles.disabledStartButtonText]}>미션 시작</AppText>}
               </ScalePressable>
             </View>
           ) : canChangeParticipation ? (
@@ -117,9 +117,9 @@ export function MissionParticipationView({
                 {isSubmitting ? (
                   <ActivityIndicator color={isMyParticipationActive ? Brand[500] : '#FFFFFF'} />
                 ) : (
-                  <Text style={[styles.participationButtonText, isMyParticipationActive && styles.passButtonText]}>
+                  <AppText variant="button" style={[styles.participationButtonText, isMyParticipationActive && styles.passButtonText]}>
                     {isMyParticipationActive ? '패스하기' : '참여하기'}
-                  </Text>
+                  </AppText>
                 )}
               </ScalePressable>
             </View>

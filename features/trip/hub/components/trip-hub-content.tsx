@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 import { useTutorialTarget } from '@/components/tutorial-provider';
@@ -73,23 +73,23 @@ export function TripHubContent({
           <View style={styles.createTopRow}>
             <Image source={birdIcon} style={styles.birdIcon} contentFit="contain" />
             <View style={styles.createCopy}>
-              <Text style={styles.createTitle}>여행을 떠나볼까요?</Text>
-              <Text style={styles.createSubtitle}>여행 날짜와 동행자를 설정해요</Text>
+              <AppText variant="header" style={styles.createTitle}>여행을 떠나볼까요?</AppText>
+              <AppText variant="caption" style={styles.createSubtitle}>여행 날짜와 동행자를 설정해요</AppText>
             </View>
           </View>
           <View onLayout={createTarget.onLayout} ref={createTarget.ref}>
             <ScalePressable accessibilityRole="button" onPress={onCreateTrip} pressedScale={0.98} style={styles.createButton}>
-              <Text style={styles.createButtonText}>새 일정 만들기</Text>
+              <AppText variant="label" style={styles.createButtonText}>새 일정 만들기</AppText>
             </ScalePressable>
           </View>
         </View>
 
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>여행 목록</Text>
+          <AppText variant="header" style={styles.sectionTitle}>여행 목록</AppText>
           <View style={styles.sectionActions}>
             {isLoading || isSavingOrder ? <ActivityIndicator color={Brand[500]} /> : null}
             <Pressable accessibilityLabel={isEditing ? '여행 목록 편집 완료' : '여행 목록 편집'} onPress={() => { setActiveDrag(null); setIsEditing(!isEditing); }} style={styles.moreButton}>
-              <Text style={[styles.moreIcon, isEditing && styles.doneText]}>{isEditing ? '완료' : '•••'}</Text>
+              <AppText variant="inherit" style={[styles.moreIcon, isEditing && styles.doneText]}>{isEditing ? '완료' : '•••'}</AppText>
             </Pressable>
           </View>
         </View>
@@ -118,13 +118,13 @@ export function TripHubContent({
             </View>
           ) : (
             <View style={styles.emptyBox}>
-              <Text style={styles.emptyTitle}>아직 만든 일정이 없어요</Text>
-              <Text style={styles.emptyDescription}>새 일정 만들기로 여행을 시작해보세요.</Text>
+              <AppText variant="sectionTitle" style={styles.emptyTitle}>아직 만든 일정이 없어요</AppText>
+              <AppText variant="label" style={styles.emptyDescription}>새 일정 만들기로 여행을 시작해보세요.</AppText>
             </View>
           )}
         </View>
 
-        {message ? <Text style={styles.messageText}>{message}</Text> : null}
+        {message ? <AppText variant="label" style={styles.messageText}>{message}</AppText> : null}
       </ScrollView>
     </View>
   );

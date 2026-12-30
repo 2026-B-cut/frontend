@@ -4,9 +4,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { TopBar } from '@/components/top-bar';
 
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -152,7 +155,7 @@ export default function MagazineDetailScreen() {
         {isLoading || isCreating ? (
           <View style={styles.centerState}>
             <ActivityIndicator color={Brand[500]} />
-            <Text style={styles.message}>{isCreating ? '매거진을 만들고 있어요.' : '매거진을 불러오는 중이에요.'}</Text>
+            <AppText variant="textMedium" style={styles.message}>{isCreating ? '매거진을 만들고 있어요.' : '매거진을 불러오는 중이에요.'}</AppText>
           </View>
         ) : imageUrls.length > 0 ? (
           imageUrls.map((imageUrl, index) => (
@@ -165,8 +168,8 @@ export default function MagazineDetailScreen() {
           ))
         ) : candidates.length > 0 && selectionRequired ? (
           <View style={[styles.selectionContent, { paddingBottom: bottomSafeInset + 32, paddingHorizontal: horizontalPadding }]}>
-            <Text style={styles.selectionTitle}>매거진에 넣을 미션을 선택해주세요</Text>
-            <Text style={styles.selectionSubtitle}>최대 {maxSelectable}개까지 선택할 수 있어요.</Text>
+            <AppText variant="listTitle" style={styles.selectionTitle}>매거진에 넣을 미션을 선택해주세요</AppText>
+            <AppText variant="meta" style={styles.selectionSubtitle}>최대 {maxSelectable}개까지 선택할 수 있어요.</AppText>
             {candidates.map((candidate) => {
               const isSelected = selectedMissionIds.includes(candidate.scheduleMissionId);
 
@@ -177,11 +180,11 @@ export default function MagazineDetailScreen() {
                   style={[styles.candidateCard, isSelected && styles.selectedCandidateCard]}>
                   {candidate.photoUrl ? <Image contentFit="cover" source={{ uri: candidate.photoUrl }} style={styles.candidatePhoto} /> : null}
                   <View style={styles.candidateCopy}>
-                    <Text style={styles.candidateTitle}>{candidate.title}</Text>
-                    {candidate.placeLabel ? <Text style={styles.candidateMeta}>{candidate.placeLabel}</Text> : null}
+                    <AppText variant="cardTitle" style={styles.candidateTitle}>{candidate.title}</AppText>
+                    {candidate.placeLabel ? <AppText variant="meta" style={styles.candidateMeta}>{candidate.placeLabel}</AppText> : null}
                   </View>
                   <View style={[styles.check, isSelected && styles.selectedCheck]}>
-                    {isSelected ? <Text style={styles.checkText}>✓</Text> : null}
+                    {isSelected ? <AppText variant="sectionTitle" style={styles.checkText}>✓</AppText> : null}
                   </View>
                 </Pressable>
               );
@@ -190,12 +193,12 @@ export default function MagazineDetailScreen() {
               disabled={selectedMissionIds.length === 0}
               onPress={handleCreateSelectedMagazine}
               style={[styles.createButton, selectedMissionIds.length === 0 && styles.disabledCreateButton]}>
-              <Text style={styles.createButtonText}>{selectedMissionIds.length}개 미션으로 매거진 만들기</Text>
+              <AppText variant="buttonSmall" style={styles.createButtonText}>{selectedMissionIds.length}개 미션으로 매거진 만들기</AppText>
             </Pressable>
           </View>
         ) : (
           <View style={styles.centerState}>
-            <Text style={styles.message}>{message}</Text>
+            <AppText variant="textMedium" style={styles.message}>{message}</AppText>
           </View>
         )}
       </ScrollView>
@@ -217,7 +220,6 @@ const styles = StyleSheet.create({
   },
   message: {
     color: '#6E767B',
-    fontSize: 15,
     textAlign: 'center',
   },
   magazineImage: {
@@ -229,12 +231,9 @@ const styles = StyleSheet.create({
   },
   selectionTitle: {
     color: '#252B30',
-    fontSize: 16,
-    fontWeight: '600',
   },
   selectionSubtitle: {
     color: '#6E767B',
-    fontSize: 12,
     marginBottom: 16,
     marginTop: 6,
   },
@@ -263,12 +262,10 @@ const styles = StyleSheet.create({
   },
   candidateTitle: {
     color: '#252B30',
-    fontSize: 15,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   candidateMeta: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 4,
   },
   check: {
@@ -286,8 +283,7 @@ const styles = StyleSheet.create({
   },
   checkText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   createButton: {
     alignItems: 'center',
@@ -301,7 +297,6 @@ const styles = StyleSheet.create({
   },
   createButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
 });

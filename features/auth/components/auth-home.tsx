@@ -2,7 +2,7 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import type { AuthMode } from '../types';
@@ -41,7 +41,7 @@ export function AuthHome({
       ]}>
       <View style={styles.homeHero}>
         <Image contentFit="contain" source={splashText} style={styles.homeLogoText} />
-        <Text style={styles.homeSubtitle}>반가워요! 여행을 시작할까요?</Text>
+        <AppText variant="label" style={styles.homeSubtitle}>반가워요! 여행을 시작할까요?</AppText>
         <Image contentFit="contain" source={splashMap} style={styles.homeLogoMap} />
       </View>
 
@@ -52,20 +52,20 @@ export function AuthHome({
           onPress={onKakaoLogin}
           style={styles.homeKakaoButton}>
           <Image source={kakaoTalk} style={styles.homeKakaoIcon} />
-          <Text style={styles.homeKakaoText}>카카오로 계속하기</Text>
+          <AppText variant="button" style={styles.homeKakaoText}>카카오로 계속하기</AppText>
         </ScalePressable>
 
         <View style={styles.homeLinkRow}>
           <ScalePressable disabled={isSubmitting} onPress={() => onOpenMode('register')} pressedScale={0.95}>
-            <Text style={styles.homeLinkText}>회원가입</Text>
+            <AppText variant="label" style={styles.homeLinkText}>회원가입</AppText>
           </ScalePressable>
           <View style={styles.homeDivider} />
           <ScalePressable disabled={isSubmitting} onPress={() => onOpenMode('login')} pressedScale={0.95}>
-            <Text style={styles.homeLinkText}>이메일 로그인</Text>
+            <AppText variant="label" style={styles.homeLinkText}>이메일 로그인</AppText>
           </ScalePressable>
           <View style={styles.homeDivider} />
           <ScalePressable disabled={isSubmitting} onPress={() => onOpenMode('resetRequest')} pressedScale={0.95}>
-            <Text style={styles.homeLinkText}>비밀번호 변경</Text>
+            <AppText variant="label" style={styles.homeLinkText}>비밀번호 변경</AppText>
           </ScalePressable>
         </View>
       </View>

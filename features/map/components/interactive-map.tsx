@@ -5,7 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { districtTouchPolygons, getPolygonBounds, mapPieceTargets } from '../map-data';
 import { styles } from '../styles';
@@ -42,7 +42,7 @@ export function InteractiveMap({
   return (
     <View style={styles.mapArea}>
       <View style={[styles.mapContent, { width: mapWidth }]}>
-        <Text style={styles.mapGuideText}>테마별 미션을 확인해보세요</Text>
+        <AppText variant="label" style={styles.mapGuideText}>테마별 미션을 확인해보세요</AppText>
 
         <View style={{ height: mapHeight, width: mapWidth }}>
           <View style={styles.mapPieceStage}>
@@ -82,7 +82,7 @@ export function InteractiveMap({
                       {/*
                       {SHOW_DISTRICT_TOUCH_DEBUG && isActive ? (
                         <View pointerEvents="none" style={styles.districtTouchDebugOverlay}>
-                          <Text style={styles.districtTouchDebugText}>{target.district}</Text>
+                          <AppText variant="badge" style={styles.districtTouchDebugText}>{target.district}</AppText>
                         </View>
                       ) : null}
                       */}
@@ -94,13 +94,13 @@ export function InteractiveMap({
             {!isMissionDeckOpen && isThemeDistrictLoading ? <ActivityIndicator color="#202124" size="small" style={styles.mapLoadingIndicator} /> : null}
             {!isMissionDeckOpen && !isThemeDistrictLoading && themeDistrictError ? (
               <View style={styles.mapStatusBox}>
-                <Text style={styles.mapStatusText}>{themeDistrictError}</Text>
+                <AppText variant="label" style={styles.mapStatusText}>{themeDistrictError}</AppText>
               </View>
             ) : null}
           </View>
         </View>
 
-        <Text style={styles.mapGuideText}>부산은 산과 바다, 도심이 아우러진{`\n`}15개 구와 1개 군으로 구성되어 있습니다.</Text>
+        <AppText variant="label" style={styles.mapGuideText}>부산은 산과 바다, 도심이 아우러진{`\n`}15개 구와 1개 군으로 구성되어 있습니다.</AppText>
       </View>
     </View>
   );

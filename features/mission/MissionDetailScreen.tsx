@@ -2,7 +2,7 @@
 
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -75,24 +75,24 @@ export default function MissionDetailScreen() {
         showsVerticalScrollIndicator={false}>
         <View style={[styles.inner, { maxWidth: contentMaxWidth }]}>
           <TopBar onBack={() => router.back()} title="" />
-          <Text style={styles.title}>미션 상세 리스트</Text>
+          <AppText variant="header" style={styles.title}>미션 상세 리스트</AppText>
 
           <MissionThemeSelector selectedTheme={selectedTheme} onSelectTheme={setSelectedTheme} />
 
-          {actionMessage ? <Text style={styles.actionMessage}>{actionMessage}</Text> : null}
+          {actionMessage ? <AppText variant="bodySmall" style={styles.actionMessage}>{actionMessage}</AppText> : null}
 
           {isLoading ? (
             <View style={styles.stateBox}>
               <ActivityIndicator color="#2B2F33" />
-              <Text style={styles.stateText}>미션 정보를 불러오는 중입니다.</Text>
+              <AppText variant="body" style={styles.stateText}>미션 정보를 불러오는 중입니다.</AppText>
             </View>
           ) : errorMessage ? (
             <View style={styles.stateBox}>
-              <Text style={styles.stateText}>{errorMessage}</Text>
+              <AppText variant="body" style={styles.stateText}>{errorMessage}</AppText>
             </View>
           ) : missions.length === 0 ? (
             <View style={styles.stateBox}>
-              <Text style={styles.stateText}>표시할 미션이 없습니다.</Text>
+              <AppText variant="body" style={styles.stateText}>표시할 미션이 없습니다.</AppText>
             </View>
           ) : (
             <MissionList

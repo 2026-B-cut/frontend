@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, Modal, View } from 'react-native';
 
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import type { ProfileIconKey } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -63,7 +63,7 @@ export function ProfileImageSheet({
               transform: [{ translateY: sheetTranslateY }],
             },
           ]}>
-          <Text style={styles.sheetTitle}>{displayNickname}님{`\n`}프로필이미지를 골라보세요</Text>
+          <AppText variant="title" style={styles.sheetTitle}>{displayNickname}님{`\n`}프로필이미지를 골라보세요</AppText>
           <View style={styles.sheetPreviewWrap}>
             <ProfileAvatar profileImageUrl={pendingProfileImageUrl} profileEmoji={pendingProfileEmoji} size={110} />
           </View>
@@ -86,17 +86,17 @@ export function ProfileImageSheet({
               );
             })}
           </View>
-          {sheetMessage ? <Text style={styles.sheetMessageText}>{sheetMessage}</Text> : null}
+          {sheetMessage ? <AppText variant="caption" style={styles.sheetMessageText}>{sheetMessage}</AppText> : null}
           <View style={styles.sheetActionRow}>
             <ScalePressable onPress={onClearPendingProfile} pressedScale={0.98} style={styles.sheetDeleteButton}>
-              <Text style={styles.sheetDeleteText}>지우기</Text>
+              <AppText variant="button" style={styles.sheetDeleteText}>지우기</AppText>
             </ScalePressable>
             <ScalePressable
               disabled={!canSaveProfile}
               onPress={onSaveProfileIcon}
               pressedScale={0.98}
               style={[styles.sheetSaveButton, !canSaveProfile && styles.sheetSaveButtonDisabled]}>
-              {isSavingProfile ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.sheetSaveText}>저장하기</Text>}
+              {isSavingProfile ? <ActivityIndicator color="#ffffff" /> : <AppText variant="button" style={styles.sheetSaveText}>저장하기</AppText>}
             </ScalePressable>
           </View>
         </Animated.View>

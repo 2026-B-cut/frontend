@@ -1,6 +1,7 @@
 // 관광지 검색 화면의 검색 전, 입력 중, 검색 후 상태를 조립합니다.
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import {
@@ -43,24 +44,24 @@ function TourismResultCard({ place, onPress }: { place: TourismPlaceSearchItem; 
     <Pressable onPress={() => onPress(place)} style={styles.resultCard}>
       <View style={styles.resultHeader}>
         <View style={styles.resultHeading}>
-          <Text style={styles.resultTitle}>{place.title}</Text>
-          <Text style={styles.resultLocation}>{getLocation(place)}</Text>
+          <AppText variant="header" style={styles.resultTitle}>{place.title}</AppText>
+          <AppText variant="sectionTitle" style={styles.resultLocation}>{getLocation(place)}</AppText>
         </View>
         {imageUrl ? <Image cachePolicy="memory-disk" contentFit="cover" source={{ uri: imageUrl }} style={styles.resultImage} /> : <View style={styles.resultImagePlaceholder} />}
       </View>
 
-      <Text style={styles.resultDescription}>
+      <AppText variant="label" style={styles.resultDescription}>
         {place.detail_address || '부산 지역의 관광 정보를 확인해보세요.'}
-      </Text>
+      </AppText>
 
       <View style={styles.resultTags}>
         <View style={styles.resultTag}>
           <MaterialCommunityIcons color={Brand[500]} name="map-marker-outline" size={15} />
-          <Text style={styles.resultTagText}>부산 관광지</Text>
+          <AppText variant="label" style={styles.resultTagText}>부산 관광지</AppText>
         </View>
         <View style={styles.resultTag}>
           <MaterialCommunityIcons color={Brand[500]} name="paw" size={15} />
-          <Text style={styles.resultTagText}>상세 정보</Text>
+          <AppText variant="label" style={styles.resultTagText}>상세 정보</AppText>
         </View>
         <Feather color={Brand[600]} name="arrow-right" size={18} />
       </View>
@@ -222,11 +223,11 @@ export default function SearchScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: topSafeInset + 48 }]}>
-      <Text style={styles.title}>관광지 검색</Text>
+      <AppText variant="header" style={styles.title}>관광지 검색</AppText>
 
       <View style={styles.searchField}>
         <Feather color="#8A9194" name="search" size={24} />
-        <TextInput
+        <AppTextInput
           ref={inputRef}
           maxLength={100}
           onChangeText={setQuery}
@@ -249,7 +250,7 @@ export default function SearchScreen() {
           contentContainerStyle={styles.resultsContent}
           data={results}
           keyExtractor={(item) => item.content_id}
-          ListEmptyComponent={errorMessage ? <Text style={styles.searchMessage}>{errorMessage}</Text> : <Text style={styles.searchMessage}>검색 결과가 없습니다.</Text>}
+          ListEmptyComponent={errorMessage ? <AppText variant="label" style={styles.searchMessage}>{errorMessage}</AppText> : <AppText variant="label" style={styles.searchMessage}>검색 결과가 없습니다.</AppText>}
           ListFooterComponent={isLoadingMore ? <ActivityIndicator color={Brand[400]} style={styles.loadingMore} /> : null}
           onEndReached={loadMoreResults}
           onEndReachedThreshold={0.6}
@@ -262,7 +263,7 @@ export default function SearchScreen() {
         </View>
       ) : hasQuery && hasSearched && errorMessage ? (
         <View style={styles.errorState}>
-          <Text style={styles.searchMessage}>{errorMessage}</Text>
+          <AppText variant="label" style={styles.searchMessage}>{errorMessage}</AppText>
         </View>
       ) : (
         <FlatList
@@ -272,10 +273,10 @@ export default function SearchScreen() {
           ListHeaderComponent={(
             <>
               <View style={styles.recentHeader}>
-                <Text style={styles.sectionTitle}>최근 검색어</Text>
+                <AppText variant="sectionTitle" style={styles.sectionTitle}>최근 검색어</AppText>
                 {recentSearches.length > 0 ? (
                   <Pressable onPress={clearRecentSearches}>
-                    <Text style={styles.deleteAll}>전체 삭제</Text>
+                    <AppText variant="label" style={styles.deleteAll}>전체 삭제</AppText>
                   </Pressable>
                 ) : null}
               </View>
@@ -285,7 +286,7 @@ export default function SearchScreen() {
                   {recentSearches.map((item) => (
                     <View key={item} style={styles.recentChip}>
                       <Pressable onPress={() => selectSearch(item)} style={styles.recentChipPressable}>
-                        <Text style={styles.recentChipText}>{item}</Text>
+                        <AppText variant="label" style={styles.recentChipText}>{item}</AppText>
                       </Pressable>
                       <Pressable accessibilityLabel={translateText(`${item} 검색어 삭제`)} hitSlop={8} onPress={() => removeRecentSearch(item)}>
                         <Feather color="#8A9194" name="x" size={14} />
@@ -294,14 +295,14 @@ export default function SearchScreen() {
                   ))}
                 </View>
               ) : (
-                <Text style={styles.emptyRecent}>최근 검색어가 없습니다</Text>
+                <AppText variant="label" style={styles.emptyRecent}>최근 검색어가 없습니다</AppText>
               )}
 
-              <Text style={[styles.sectionTitle, styles.recommendedTitle]}>추천 검색어</Text>
+              <AppText variant="sectionTitle" style={[styles.sectionTitle, styles.recommendedTitle]}>추천 검색어</AppText>
               <View style={styles.chipList}>
                 {recommendedSearches.map((item) => (
                   <Pressable key={item} onPress={() => selectSearch(item)} style={styles.recommendedChip}>
-                    <Text style={styles.recommendedChipText}>{item}</Text>
+                    <AppText variant="label" style={styles.recommendedChipText}>{item}</AppText>
                   </Pressable>
                 ))}
               </View>

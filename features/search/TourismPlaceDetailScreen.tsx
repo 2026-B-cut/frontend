@@ -1,6 +1,6 @@
 // 검색 결과에서 선택한 관광지 상세 화면입니다.
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { MissionCard } from '@/components/mission-card';
 import { TopBar } from '@/components/top-bar';
 import { MISSION_FRAME_ASPECT_RATIO } from '@/features/map/map-data';
@@ -60,7 +60,7 @@ function EventInfoRow({
   return (
     <View style={styles.eventInfoRow}>
       <MaterialCommunityIcons color="#B7C0C4" name={icon} size={19} />
-      <Text style={styles.eventInfoText}>{children}</Text>
+      <AppText variant="body" style={styles.eventInfoText}>{children}</AppText>
     </View>
   );
 }
@@ -71,12 +71,12 @@ function TourismEventCard({ event }: { event: TourismPlaceSearchItem }) {
   return (
     <View style={styles.eventCard}>
       <View style={styles.eventCardHeader}>
-        <Text style={styles.eventTitle}>{event.title}</Text>
+        <AppText variant="header" style={styles.eventTitle}>{event.title}</AppText>
         {imageUrl ? <Image cachePolicy="memory-disk" contentFit="cover" source={{ uri: imageUrl }} style={styles.eventImage} /> : null}
       </View>
       <EventInfoRow icon="map-marker-outline">{getLocation(event)}</EventInfoRow>
       {event.phone ? <EventInfoRow icon="phone-outline">{event.phone}</EventInfoRow> : null}
-      {event.detail_address ? <Text style={styles.eventDescription}>{event.detail_address}</Text> : null}
+      {event.detail_address ? <AppText variant="body" style={styles.eventDescription}>{event.detail_address}</AppText> : null}
     </View>
   );
 }
@@ -158,38 +158,38 @@ function PlaceDetailPager({
       showsVerticalScrollIndicator={false}>
       <View onLayout={(event) => setSectionHeight(0, event)} style={[styles.detailSection, styles.introSection]}>
         {imageUrl ? <Image cachePolicy="memory-disk" contentFit="cover" source={{ uri: imageUrl }} style={styles.introImage} /> : <View style={styles.introImagePlaceholder} />}
-        <Text style={styles.introTitle}>{detail.title} 소개</Text>
-        <Text style={styles.introOverview}>{detail.overview || '이 관광지에 대한 상세 설명이 아직 준비되지 않았어요.'}</Text>
+        <AppText variant="header" style={styles.introTitle}>{detail.title} 소개</AppText>
+        <AppText variant="body" style={styles.introOverview}>{detail.overview || '이 관광지에 대한 상세 설명이 아직 준비되지 않았어요.'}</AppText>
 
         {tags.length > 0 ? (
           <View style={styles.tagList}>
-            {tags.map((tag) => <View key={tag} style={styles.placeTag}><Text style={styles.placeTagText}>{tag}</Text></View>)}
+            {tags.map((tag) => <View key={tag} style={styles.placeTag}><AppText variant="label" style={styles.placeTagText}>{tag}</AppText></View>)}
           </View>
         ) : null}
 
         {detail.pet ? (
           <View style={styles.petSummary}>
-            <Text style={styles.petSummaryTitle}>반려동물과 함께하기 좋은 곳</Text>
-            <Text style={styles.petSummaryText}>{detail.pet.allowed_companions || detail.pet.accompaniment_type || '반려동물 동반 정보를 확인해보세요.'}</Text>
+            <AppText variant="sectionTitle" style={styles.petSummaryTitle}>반려동물과 함께하기 좋은 곳</AppText>
+            <AppText variant="caption" style={styles.petSummaryText}>{detail.pet.allowed_companions || detail.pet.accompaniment_type || '반려동물 동반 정보를 확인해보세요.'}</AppText>
           </View>
         ) : null}
       </View>
 
       <View onLayout={(event) => setSectionHeight(1, event)} style={[styles.detailSection, styles.eventSection]}>
-        <Text style={styles.pagerSectionTitle}>같이 보면 좋은 <Text style={styles.sectionTitleAccent}>주변 행사</Text></Text>
+        <AppText variant="header" style={styles.pagerSectionTitle}>같이 보면 좋은 <AppText variant="inherit" style={styles.sectionTitleAccent}>주변 행사</AppText></AppText>
         {events.length > 0 ? (
           <View style={styles.eventList}>
             {events.map((event) => <TourismEventCard event={event} key={event.content_id} />)}
           </View>
         ) : (
           <View style={styles.emptySection}>
-            <Text style={styles.emptySectionText}>현재 등록된 주변 행사가 없어요.</Text>
+            <AppText variant="body" style={styles.emptySectionText}>현재 등록된 주변 행사가 없어요.</AppText>
           </View>
         )}
       </View>
 
       <View onLayout={(event) => setSectionHeight(2, event)} style={[styles.detailSection, styles.missionSection]}>
-        <Text style={styles.pagerSectionTitle}>이곳에 어울리는 <Text style={styles.sectionTitleAccent}>미션</Text></Text>
+        <AppText variant="header" style={styles.pagerSectionTitle}>이곳에 어울리는 <AppText variant="inherit" style={styles.sectionTitleAccent}>미션</AppText></AppText>
         {missionsToShow.length > 0 ? (
           <ScrollView contentContainerStyle={styles.missionCardList} horizontal showsHorizontalScrollIndicator={false} style={styles.missionCardScroller}>
             {missionsToShow.map((mission, index) => (
@@ -201,7 +201,7 @@ function PlaceDetailPager({
               />
             ))}
           </ScrollView>
-        ) : <Text style={styles.emptySectionText}>이 장소에 어울리는 미션이 아직 없어요.</Text>}
+        ) : <AppText variant="body" style={styles.emptySectionText}>이 장소에 어울리는 미션이 아직 없어요.</AppText>}
       </View>
     </ScrollView>
   );
@@ -370,8 +370,8 @@ export default function TourismPlaceDetailScreen() {
         <View style={[styles.detailPageHeader, { paddingTop: topInset }]}>
           <TopBar onBack={() => router.back()} title="" />
           <View style={styles.detailHeading}>
-            <Text numberOfLines={1} style={styles.detailPageHeaderTitle}>{detail?.title || initialTitle || '관광지 상세'}</Text>
-            {detail || initialAddress ? <Text style={styles.detailHeaderAddress}>{getPlaceDistrict(detail?.address || detail?.detail_address || initialAddress)}</Text> : null}
+            <AppText variant="heading" numberOfLines={1} style={styles.detailPageHeaderTitle}>{detail?.title || initialTitle || '관광지 상세'}</AppText>
+            {detail || initialAddress ? <AppText variant="body" style={styles.detailHeaderAddress}>{getPlaceDistrict(detail?.address || detail?.detail_address || initialAddress)}</AppText> : null}
           </View>
         </View>
 
@@ -379,7 +379,7 @@ export default function TourismPlaceDetailScreen() {
           <View style={styles.tabBar}>
             {['소개', '행사', '미션'].map((label, index) => (
               <Pressable accessibilityRole="tab" accessibilityState={{ selected: activeSection === index }} key={label} onPress={() => scrollToSection(index)} style={styles.tab}>
-                <Text style={[styles.tabText, activeSection === index && styles.tabTextActive]}>{label}</Text>
+                <AppText variant="text" style={[styles.tabText, activeSection === index && styles.tabTextActive]}>{label}</AppText>
                 {activeSection === index ? <View style={styles.tabIndicator} /> : null}
               </Pressable>
             ))}
@@ -400,7 +400,7 @@ export default function TourismPlaceDetailScreen() {
         />
       ) : errorMessage ? (
         <View style={styles.detailMessageState}>
-          <Text style={styles.searchMessage}>{errorMessage}</Text>
+          <AppText variant="label" style={styles.searchMessage}>{errorMessage}</AppText>
         </View>
       ) : (
         <View style={styles.detailLoadingState}>

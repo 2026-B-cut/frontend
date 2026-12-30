@@ -1,5 +1,10 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
+
 // active 여행 화면의 미션 시작 팝업 스타일입니다.
 export const styles = StyleSheet.create({
   missionStartOverlay: {
@@ -39,24 +44,18 @@ export const styles = StyleSheet.create({
     width: 150,
   },
   missionStartQuestion: {
-    fontSize: 20,
-    fontWeight: '600',
-    lineHeight: 36,
+    lineHeight: LineHeight.chip,
     textAlign: 'center',
   },
   missionStartDescription: {
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    fontWeight: FontWeight.medium,
     marginTop: 8,
     maxWidth: 320,
     textAlign: 'center',
   },
   missionStartMessage: {
     color: '#C94435',
-    fontSize: 13,
-    fontWeight: '700',
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     marginTop: 14,
     textAlign: 'center',
   },
@@ -70,7 +69,6 @@ export const styles = StyleSheet.create({
   },
   missionStartButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
 });

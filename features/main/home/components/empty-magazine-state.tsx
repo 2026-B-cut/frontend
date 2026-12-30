@@ -2,7 +2,7 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 
 import { styles } from '../styles';
@@ -22,8 +22,8 @@ export function EmptyMagazineState({ centerContentOffset }: EmptyMagazineStatePr
         <Image source={emptyMagazineImage} style={styles.emptyMagazineImage} contentFit="contain" />
       </View>
       <View style={styles.emptyMagazineCopy}>
-        <Text style={styles.emptyMagazineTitle}>첫 번째 매거진을 기다리고 있어요</Text>
-        <Text style={styles.emptyMagazineDescription}>여행을 완료하면 이곳에서 매거진을 확인할 수 있어요.</Text>
+        <AppText variant="sectionTitle" style={styles.emptyMagazineTitle}>첫 번째 매거진을 기다리고 있어요</AppText>
+        <AppText variant="caption" style={styles.emptyMagazineDescription}>여행을 완료하면 이곳에서 매거진을 확인할 수 있어요.</AppText>
       </View>
     </View>
   );

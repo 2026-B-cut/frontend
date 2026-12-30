@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { useMissionResult } from '@/features/trip/result/hooks/use-mission-result';
@@ -69,28 +69,28 @@ export default function MissionResultScreen() {
       ) : winnerSubmission ? (
         <View style={[styles.resultContent, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]}>
           <View style={styles.resultHeading}>
-            <Text style={styles.title}>친구들이{`\n`}가장 많이 선택한 사진</Text>
+            <AppText variant="heading" style={styles.title}>친구들이{`\n`}가장 많이 선택한 사진</AppText>
             <View pointerEvents="none" style={styles.effects}>
               <Image contentFit="contain" source={pinkEffect} style={styles.pinkEffect} />
               <Image contentFit="contain" source={yellowEffect} style={styles.yellowEffect} />
               <Image contentFit="contain" source={blueEffect} style={styles.blueEffect} />
             </View>
-            <Text style={styles.subtitle}>{winnerSubmission.nickname ? `${winnerSubmission.nickname}님이 담았어요` : '친구가 담은 사진이에요'}</Text>
+            <AppText variant="meta" style={styles.subtitle}>{winnerSubmission.nickname ? `${winnerSubmission.nickname}님이 담았어요` : '친구가 담은 사진이에요'}</AppText>
           </View>
 
           <Image source={{ uri: winnerSubmission.imageUrl }} style={styles.photo} contentFit="cover" />
 
           <View style={styles.footer}>
-            <Text style={styles.savedText}>이 사진이 매거진에 담겨요</Text>
+            <AppText variant="meta" style={styles.savedText}>이 사진이 매거진에 담겨요</AppText>
             <ScalePressable onPress={goTrip} pressGuard={false} pressedScale={0.97} style={styles.tripButton}>
-              <Text style={styles.tripButtonText}>{currentResultIndex < resultSessions.length - 1 ? '다음' : '목록으로 돌아가기'}</Text>
+              <AppText variant="button" style={styles.tripButtonText}>{currentResultIndex < resultSessions.length - 1 ? '다음' : '목록으로 돌아가기'}</AppText>
             </ScalePressable>
           </View>
         </View>
       ) : (
         <View style={styles.emptyContent} />
       )}
-      {message ? <Text style={[styles.toast, { bottom: bottomSafeInset + 24 }]}>{message}</Text> : null}
+      {message ? <AppText variant="message" style={[styles.toast, { bottom: bottomSafeInset + 24 }]}>{message}</AppText> : null}
     </View>
   );
 }

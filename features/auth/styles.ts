@@ -1,7 +1,11 @@
 // 인증 화면 전체에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
 
 export const MATCH_COLOR = Brand[500];
 export const MISMATCH_COLOR = '#B74040';
@@ -23,8 +27,6 @@ export const styles = StyleSheet.create({
   },
   homeSubtitle: {
     color: '#70777B',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 20,
   },
   homeLogoMap: {
@@ -54,8 +56,7 @@ export const styles = StyleSheet.create({
   },
   homeKakaoText: {
     color: '#000000',
-    fontSize: 16,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   homeLinkRow: {
     alignItems: 'center',
@@ -70,8 +71,6 @@ export const styles = StyleSheet.create({
   },
   homeLinkText: {
     color: '#676D70',
-    fontSize: 12,
-    fontWeight: '500',
   },
   screen: {
     backgroundColor: '#FFFFFF',
@@ -91,8 +90,6 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
     marginBottom: 32,
   },
   input: {
@@ -101,13 +98,11 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1.5,
     color: '#151A20',
-    fontSize: 14,
     minHeight: 49,
     paddingHorizontal: 16,
   },
   passwordLabel: {
     color: '#8A9194',
-    fontSize: 12,
     marginLeft: 6,
     marginTop: 8,
   },
@@ -118,19 +113,16 @@ export const styles = StyleSheet.create({
     borderColor: MISMATCH_COLOR,
   },
   passwordMessage: {
-    fontSize: 12,
     marginLeft: 6,
     marginTop: 6,
   },
   verifyDescription: {
     color: '#8A9194',
-    fontSize: 14,
     marginBottom: 3,
   },
   messageText: {
     color: MISMATCH_COLOR,
-    fontSize: 13,
-    lineHeight: 19,
+    lineHeight: LineHeight.description,
     marginHorizontal: 6,
   },
   autoLoginRow: {
@@ -155,7 +147,6 @@ export const styles = StyleSheet.create({
   },
   autoLoginText: {
     color: '#8A9194',
-    fontSize: 14,
   },
   primaryButton: {
     alignItems: 'center',
@@ -170,8 +161,6 @@ export const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: Brand[500],
-    fontSize: 16,
-    fontWeight: '500',
   },
   signupPrompt: {
     alignItems: 'center',
@@ -181,12 +170,9 @@ export const styles = StyleSheet.create({
   },
   promptText: {
     color: '#8A9194',
-    fontSize: 12,
   },
   signupLink: {
     color: '#10161F',
-    fontSize: 12,
-    fontWeight: '500',
   },
   easyLoginArea: {
     alignItems: 'center',
@@ -195,8 +181,6 @@ export const styles = StyleSheet.create({
   },
   easyLoginText: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
   },
   kakaoButton: {
     alignItems: 'center',

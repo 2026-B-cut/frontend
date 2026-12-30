@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -57,20 +57,20 @@ export default function AnnouncementDetailScreen() {
 
       {announcement ? (
         <ScrollView contentContainerStyle={[styles.detailContent, { paddingHorizontal: horizontalPadding }]} showsVerticalScrollIndicator={false} style={styles.detailScroll}>
-          <Text style={styles.detailTitle}>{announcement.title}</Text>
-          <Text style={styles.detailDate}>{formatDate(announcement.publishedAt)}</Text>
+          <AppText variant="heading" style={styles.detailTitle}>{announcement.title}</AppText>
+          <AppText variant="meta" style={styles.detailDate}>{formatDate(announcement.publishedAt)}</AppText>
           {normalizeAnnouncementAssetUrl(announcement.imageUrl) ? (
             <Image contentFit="cover" source={{ uri: normalizeAnnouncementAssetUrl(announcement.imageUrl) ?? undefined }} style={styles.detailImage} />
           ) : null}
-          <Text style={styles.detailBody}>{announcement.content}</Text>
+          <AppText variant="bodyMedium" style={styles.detailBody}>{announcement.content}</AppText>
           {announcement.linkUrl ? (
             <ScalePressable onPress={() => void Linking.openURL(announcement.linkUrl as string)} pressedScale={0.98} style={styles.linkButton}>
-              <Text style={styles.linkText}>관련 링크 열기</Text>
+              <AppText variant="buttonSmall" style={styles.linkText}>관련 링크 열기</AppText>
             </ScalePressable>
           ) : null}
         </ScrollView>
       ) : errorMessage ? (
-        <Text style={styles.message}>{errorMessage}</Text>
+        <AppText variant="text" style={styles.message}>{errorMessage}</AppText>
       ) : (
         <ActivityIndicator color={Brand[400]} style={styles.message} />
       )}

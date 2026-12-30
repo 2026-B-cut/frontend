@@ -25,14 +25,10 @@ export const styles = StyleSheet.create({
   },
   dayTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
     marginLeft: 23,
   },
   dayDate: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginLeft: 12,
   },
   routeButton: {
@@ -44,8 +40,6 @@ export const styles = StyleSheet.create({
   },
   routeButtonText: {
     color: Brand[600],
-    fontSize: 12,
-    fontWeight: '500',
   },
   disabledButton: {
     opacity: 0.45,
@@ -68,13 +62,9 @@ export const styles = StyleSheet.create({
   },
   missionTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
   },
   missionLocation: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 5,
   },
 });

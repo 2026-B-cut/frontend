@@ -4,7 +4,7 @@ import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
 
@@ -42,16 +42,18 @@ export function SchedulePickerModal({
     <Modal animationType="slide" transparent visible={visible} onRequestClose={onClose}>
       <Pressable accessibilityLabel="일정 선택 닫기" onPress={onClose} style={[styles.modalBackdrop, styles.dateModalBackdrop]}>
         <Pressable style={[styles.schedulePanel, styles.dateSchedulePanel, { paddingBottom: bottomSafeInset + 22 }]}>
-          <Text style={[styles.schedulePanelTitle, styles.dateSchedulePanelTitle]}>{selectedScheduleForDate ? '담을 날짜를 선택해 주세요' : '담을 일정을 선택해 주세요'}</Text>
+          <AppText variant="title" style={styles.schedulePanelTitle}>
+            {selectedScheduleForDate ? '담을 날짜를 선택해 주세요' : '담을 일정을 선택해 주세요'}
+          </AppText>
           {selectedScheduleForDate ? (
             <>
               <View style={styles.selectedScheduleBox}>
-                <Text style={[styles.scheduleName, styles.selectedScheduleName]}>{selectedScheduleForDate.roomName}</Text>
-                <Text style={[styles.scheduleDate, styles.selectedScheduleDate]}>{formatScheduleDate(selectedScheduleForDate)}</Text>
+                <AppText variant="listLabel" style={styles.scheduleName}>{selectedScheduleForDate.roomName}</AppText>
+                <AppText variant="meta" style={[styles.scheduleDate, styles.selectedScheduleDate]}>{formatScheduleDate(selectedScheduleForDate)}</AppText>
               </View>
               <ScrollView contentContainerStyle={styles.dateGrid} showsVerticalScrollIndicator={false} style={styles.dateGridScroll}>
                 {getScheduleDateOptions(selectedScheduleForDate).length === 0 ? (
-                  <Text style={styles.dateEmptyText}>선택할 수 있는 날짜가 없어요.</Text>
+                  <AppText variant="body" style={styles.dateEmptyText}>선택할 수 있는 날짜가 없어요.</AppText>
                 ) : getScheduleDateOptions(selectedScheduleForDate).map((date, index) => {
                   const isSelectedDate = selectedPlannedDate === date;
                   const isDateDisabled = isPastDate(date);
@@ -64,7 +66,7 @@ export function SchedulePickerModal({
                       onPress={() => onSelectPlannedDate(date)}
                       pressedScale={0.96}
                       style={[styles.dateOption, isSelectedDate && styles.selectedDateOption, (isAddingMission || isDateDisabled) && styles.disabledButton]}>
-                      <Text style={[styles.dateOptionText, isSelectedDate && styles.selectedDateOptionText]}>{index + 1}</Text>
+                      <AppText variant="missionName" style={[styles.dateOptionText, isSelectedDate && styles.selectedDateOptionText]}>{index + 1}</AppText>
                     </ScalePressable>
                   );
                 })}
@@ -77,9 +79,9 @@ export function SchedulePickerModal({
                 {isAddingMission ? (
                   <ActivityIndicator color="#FFFFFF" />
                 ) : (
-                  <Text style={styles.confirmDateButtonText}>
+                  <AppText variant="button" style={styles.confirmDateButtonText}>
                     {selectedPlannedDate ? `${getScheduleDateOptions(selectedScheduleForDate).indexOf(selectedPlannedDate) + 1}일차에 하기` : '일차를 선택해 주세요'}
-                  </Text>
+                  </AppText>
                 )}
               </ScalePressable>
             </>
@@ -97,10 +99,10 @@ export function SchedulePickerModal({
                     pressedScale={0.97}
                     style={[styles.scheduleItem, isAlreadyAdded && styles.disabledScheduleItem]}>
                     <View style={styles.scheduleTextGroup}>
-                      <Text style={styles.scheduleName}>{schedule.roomName}</Text>
-                      <Text style={styles.scheduleDate}>{formatScheduleDate(schedule)}</Text>
+                      <AppText variant="cardTitle" style={styles.scheduleName}>{schedule.roomName}</AppText>
+                      <AppText variant="meta" style={styles.scheduleDate}>{formatScheduleDate(schedule)}</AppText>
                     </View>
-                    <Text style={styles.scheduleMissionCount}>{isAlreadyAdded ? '담김' : `${schedule.missions.length}개`}</Text>
+                    <AppText variant="sectionLabel" style={styles.scheduleMissionCount}>{isAlreadyAdded ? '담김' : `${schedule.missions.length}개`}</AppText>
                   </ScalePressable>
                 );
               })}

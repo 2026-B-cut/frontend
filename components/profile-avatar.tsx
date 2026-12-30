@@ -1,6 +1,10 @@
 import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  TextSymbol,
+  avatarEmojiSize,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 import { getProfileImageUrl } from '@/lib/auth-api';
 
@@ -53,7 +57,7 @@ export function ProfileAvatar({ profileEmoji, profileImageUrl, size = 110 }: Pro
     <View style={[styles.avatar, { borderRadius, height: size, width: size }]}>
       {imageUrl ? <Image source={{ uri: imageUrl }} style={styles.fill} contentFit="cover" /> : null}
       {!imageUrl && iconSource ? <Image source={iconSource} style={styles.fill} contentFit="cover" /> : null}
-      {!imageUrl && !iconSource && profileEmoji ? <Text style={[styles.emoji, { fontSize: size * 0.5 }]}>{profileEmoji}</Text> : null}
+      {!imageUrl && !iconSource && profileEmoji ? <AppText variant="inherit" style={[styles.emoji, { fontSize: avatarEmojiSize(size) }]}>{profileEmoji}</AppText> : null}
     </View>
   );
 }
@@ -66,7 +70,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   emoji: {
-    lineHeight: 62,
+    ...TextSymbol.avatar,
   },
   fill: {
     height: '100%',

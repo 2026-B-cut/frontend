@@ -4,7 +4,7 @@ import { Modal, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { styles } from '../styles';
@@ -54,26 +54,26 @@ export function ProfileDeleteAccountModal({
             </Pressable>
           </View>
 
-          <Text style={styles.deleteAccountModalTitle}>정말 탈퇴하시겠어요?</Text>
-          <Text style={styles.deleteAccountModalDescription}>
+          <AppText variant="dialogTitle" style={styles.deleteAccountModalTitle}>정말 탈퇴하시겠어요?</AppText>
+          <AppText variant="bodySmall" style={styles.deleteAccountModalDescription}>
             계정을 탈퇴하면 아래 데이터가 영구적으로 삭제되며,{"\n"}
             삭제된 데이터는 복구할 수 없습니다.
-          </Text>
+          </AppText>
 
           <View style={styles.deletedDataCard}>
-            <Text style={styles.deletedDataTitle}>삭제되는 데이터</Text>
+            <AppText variant="label" style={styles.deletedDataTitle}>삭제되는 데이터</AppText>
             {deletedDataItems.map((item) => (
               <View key={item} style={styles.deletedDataItem}>
                 <View style={styles.deletedDataBullet} />
-                <Text style={styles.deletedDataText}>{item}</Text>
+                <AppText variant="bodySmall" style={styles.deletedDataText}>{item}</AppText>
               </View>
             ))}
           </View>
 
-          <Text style={styles.deleteAccountNotice}>
+          <AppText variant="helper" style={styles.deleteAccountNotice}>
             단, 관련 법령에 따라 보존이 필요한 정보는{"\n"}
             일정 기간 보관될 수 있습니다.
-          </Text>
+          </AppText>
 
           <Pressable
             accessibilityRole="checkbox"
@@ -86,7 +86,7 @@ export function ProfileDeleteAccountModal({
               name={hasAgreed ? 'checkbox-marked' : 'checkbox-blank-outline'}
               size={23}
             />
-            <Text style={styles.agreementText}>위 내용을 확인했으며, 탈퇴에 동의합니다.</Text>
+            <AppText variant="caption" style={styles.agreementText}>위 내용을 확인했으며, 탈퇴에 동의합니다.</AppText>
           </Pressable>
 
           <View style={styles.deleteAccountButtonRow}>
@@ -96,7 +96,7 @@ export function ProfileDeleteAccountModal({
               onPress={onClose}
               pressedScale={0.97}
               style={styles.cancelDeleteButton}>
-              <Text style={styles.cancelDeleteButtonText}>취소</Text>
+              <AppText variant="buttonSmall" style={styles.cancelDeleteButtonText}>취소</AppText>
             </ScalePressable>
             <ScalePressable
               accessibilityRole="button"
@@ -105,7 +105,7 @@ export function ProfileDeleteAccountModal({
               onPress={onConfirm}
               pressedScale={0.97}
               style={[styles.confirmDeleteButton, (!hasAgreed || isSubmitting) && styles.disabledDeleteButton]}>
-              <Text style={styles.confirmDeleteButtonText}>{isSubmitting ? '처리 중' : '탈퇴하기'}</Text>
+              <AppText variant="buttonSmall" style={styles.confirmDeleteButtonText}>{isSubmitting ? '처리 중' : '탈퇴하기'}</AppText>
             </ScalePressable>
           </View>
         </Pressable>

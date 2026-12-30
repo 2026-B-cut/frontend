@@ -1,5 +1,5 @@
 // 비밀번호 재설정 요청용 이메일 입력 폼입니다.
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { AuthInput } from './auth-input';
 import { styles } from '../styles';
@@ -19,7 +19,7 @@ export function PasswordResetRequestForm({
 }: PasswordResetRequestFormProps) {
   return (
     <>
-      <Text style={styles.verifyDescription}>비밀번호를 변경하려면 이메일 인증이 필요해요.</Text>
+      <AppText variant="text" style={styles.verifyDescription}>비밀번호를 변경하려면 이메일 인증이 필요해요.</AppText>
       <AuthInput
         autoCapitalize="none"
         autoCorrect={false}

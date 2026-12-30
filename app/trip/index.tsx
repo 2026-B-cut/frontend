@@ -2,7 +2,10 @@
 
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  TripHeadingSize,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 import { TripCreateCalendar } from '@/features/trip/create/components/trip-create-calendar';
 import { TripCreateNameForm } from '@/features/trip/create/components/trip-create-name-form';
@@ -23,7 +26,7 @@ export default function TripCreateScreen() {
   const nextButtonPadding = isTallScreen ? 18 : 15;
   const bottomButtonInset = Math.max(bottomActionInset - 8, 0);
   const nextButtonOffset = 32;
-  const titleSize = isCompactWidth ? 21 : 23;
+  const titleSize = isCompactWidth ? TripHeadingSize.create.compact : TripHeadingSize.create.regular;
   const {
     calendarDays,
     calendarMonth,
@@ -78,9 +81,9 @@ export default function TripCreateScreen() {
         {step === 'date' ? (
           <>
             <View>
-              <Text style={styles.stepText}>1/2</Text>
-              <Text style={[styles.heading, { fontSize: titleSize }]}>여행 기간을 알려주세요</Text>
-              <Text style={styles.description}>여행 기간에 맞춰 미션이 부여돼요.</Text>
+              <AppText variant="listTitle" style={styles.stepText}>1/2</AppText>
+              <AppText variant="heading" style={[styles.heading, { fontSize: titleSize }]}>여행 기간을 알려주세요</AppText>
+              <AppText variant="meta" style={styles.description}>여행 기간에 맞춰 미션이 부여돼요.</AppText>
             </View>
             <TripCreateCalendar
               calendarDays={calendarDays}
@@ -97,15 +100,15 @@ export default function TripCreateScreen() {
         ) : (
           <>
             <View>
-              <Text style={styles.stepText}>2/2</Text>
-              <Text style={[styles.heading, { fontSize: titleSize }]}>어떤 여행인가요?</Text>
-              <Text style={styles.description}>일정 이름을 작성해주세요</Text>
+              <AppText variant="listTitle" style={styles.stepText}>2/2</AppText>
+              <AppText variant="heading" style={[styles.heading, { fontSize: titleSize }]}>어떤 여행인가요?</AppText>
+              <AppText variant="meta" style={styles.description}>일정 이름을 작성해주세요</AppText>
             </View>
             <TripCreateNameForm onChangeName={handleScheduleNameChange} onClearName={() => setScheduleName('')} scheduleName={scheduleName} />
           </>
         )}
 
-        {message ? <Text style={styles.messageText}>{message}</Text> : null}
+        {message ? <AppText variant="caption" style={styles.messageText}>{message}</AppText> : null}
       </View>
 
       <View style={{ transform: [{ translateY: nextButtonOffset }] }}>
@@ -114,7 +117,7 @@ export default function TripCreateScreen() {
           onPress={step === 'date' ? handleDateStepNext : handleNext}
           pressedScale={0.97}
           style={[styles.nextButton, { paddingVertical: nextButtonPadding }, step === 'people' && styles.startTripButton, isBottomButtonDisabled && styles.disabledButton]}>
-          {isCreatingSchedule ? <ActivityIndicator color="#ffffff" /> : <Text style={[styles.nextButtonText, step === 'people' && styles.startTripButtonText]}>{step === 'date' ? '다음' : '여행 시작'}</Text>}
+          {isCreatingSchedule ? <ActivityIndicator color="#ffffff" /> : <AppText variant="button" style={[styles.nextButtonText, step === 'people' && styles.startTripButtonText]}>{step === 'date' ? '다음' : '여행 시작'}</AppText>}
         </ScalePressable>
       </View>
 

@@ -2,6 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback } from 'react';
 import { View } from 'react-native';
 
+import {
+  TripHeadingSize,
+} from '@/constants/design';
 import { FlowButton, FlowScreen } from '@/components/flow-screen';
 import { TopBar } from '@/components/top-bar';
 import { TripInviteCreate } from '@/features/trip/invite/components/trip-invite-create';
@@ -36,7 +39,7 @@ export default function TripInviteScreen() {
   const contentTopGap = isTallScreen ? 38 : 22;
   const companionsTopGap = isTallScreen ? 28 : 20;
   const startButtonPadding = isTallScreen ? 18 : 15;
-  const titleSize = isCompactWidth ? 23 : 25;
+  const titleSize = isCompactWidth ? TripHeadingSize.invite.compact : TripHeadingSize.invite.regular;
   const openTripHub = useCallback(() => router.replace('/trip/hub'), []);
   const {
     closeInviteSheet,

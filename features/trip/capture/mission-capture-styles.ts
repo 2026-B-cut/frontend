@@ -1,6 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand, brandRgba } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  Typography,
+  brandRgba,
+} from '@/constants/design';
 import { MISSION_CARD_HEIGHT, MISSION_CARD_WIDTH } from './mission-capture-data';
 
 // capture 화면의 카메라·미리보기·판정 상태 스타일입니다.
@@ -25,9 +31,6 @@ export const styles = StyleSheet.create({
   },
   waitingTitle: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 30,
     textAlign: 'center',
   },
   waitingIllustrationArea: {
@@ -57,23 +60,20 @@ export const styles = StyleSheet.create({
   },
   waitingSubtitle: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 20,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   waitingDescription: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 20,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   waitingHint: {
     color: Brand[500],
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 20,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.bodySmall,
     marginTop: 42,
     textAlign: 'center',
   },
@@ -88,14 +88,10 @@ export const styles = StyleSheet.create({
   },
   failureTitle: {
     color: '#252B30',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 30,
     textAlign: 'center',
   },
   failureSubtitle: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 7,
     textAlign: 'center',
   },
@@ -125,9 +121,7 @@ export const styles = StyleSheet.create({
   },
   failureMissionDescription: {
     color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 21,
+    lineHeight: LineHeight.body,
     marginTop: 3,
     textAlign: 'center',
     textShadowColor: 'rgba(0, 0, 0, 0.45)',
@@ -145,8 +139,7 @@ export const styles = StyleSheet.create({
   },
   failureRetakeButtonText: {
     color: '#5D686C',
-    fontSize: 18,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   reviewHeader: {
     alignItems: 'center',
@@ -157,34 +150,28 @@ export const styles = StyleSheet.create({
   },
   previewTitle: {
     color: '#252B30',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 30,
     textAlign: 'center',
   },
   previewDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 7,
     textAlign: 'center',
   },
   completeTitle: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
+    ...Typography.heading,
   },
   uploadMessage: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '700',
+    ...Typography.label,
+    fontWeight: FontWeight.bold,
     marginTop: 6,
     textAlign: 'center',
   },
   retakePromptMessage: {
     color: '#2D3C43',
-    fontSize: 20,
-    fontWeight: '900',
+    ...Typography.title,
+    fontWeight: FontWeight.black,
     marginTop: 10,
   },
   judgementLoader: {
@@ -192,8 +179,8 @@ export const styles = StyleSheet.create({
   },
   timeAttackText: {
     color: '#D86C59',
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.cardTitle,
+    fontWeight: FontWeight.extraBold,
     textAlign: 'center',
   },
   timeAttackDanger: {
@@ -214,13 +201,13 @@ export const styles = StyleSheet.create({
   },
   timeAttackBadgeText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '900',
+    ...Typography.listTitle,
+    fontWeight: FontWeight.black,
   },
   countdownText: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '700',
+    ...Typography.label,
+    fontWeight: FontWeight.bold,
     marginTop: 5,
     textAlign: 'center',
   },
@@ -263,10 +250,6 @@ export const styles = StyleSheet.create({
   },
   completeButton: {
     backgroundColor: Brand[500],
-  },
-  reviewButtonText: {
-    fontSize: 16,
-    fontWeight: '500',
   },
   retakeButtonText: {
     color: Brand[500],
@@ -311,8 +294,7 @@ export const styles = StyleSheet.create({
   },
   cameraTimerText: {
     color: '#ffffff',
-    fontSize: 11,
-    fontWeight: '800',
+    fontWeight: FontWeight.extraBold,
     position: 'absolute',
     top: 34,
   },
@@ -449,14 +431,11 @@ export const styles = StyleSheet.create({
   },
   permissionTitle: {
     color: '#ffffff',
-    fontSize: 21,
-    fontWeight: '700',
     marginBottom: 10,
   },
   permissionText: {
     color: '#b9c2c9',
-    fontSize: 14,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     marginBottom: 26,
     textAlign: 'center',
   },
@@ -470,7 +449,5 @@ export const styles = StyleSheet.create({
   },
   permissionButtonText: {
     color: '#10161f',
-    fontSize: 15,
-    fontWeight: '700',
   },
 });

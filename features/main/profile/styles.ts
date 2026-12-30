@@ -1,7 +1,13 @@
 // 프로필 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LetterSpacing,
+  LineHeight,
+  Typography,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -38,9 +44,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: 0,
+    ...Typography.header,
   },
   profileInfo: {
     alignItems: 'center',
@@ -64,9 +68,6 @@ export const styles = StyleSheet.create({
   },
   username: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: 0,
     marginTop: 15,
   },
   accountSummarySection: {
@@ -80,7 +81,6 @@ export const styles = StyleSheet.create({
   },
   accountLoadingText: {
     color: '#8A9194',
-    fontSize: 13,
     marginTop: 12,
   },
   accountSection: {
@@ -93,8 +93,6 @@ export const styles = StyleSheet.create({
   },
   accountSectionTitle: {
     color: '#53666D',
-    fontSize: 13,
-    fontWeight: '700',
     marginBottom: 9,
   },
   accountDetailRow: {
@@ -107,14 +105,10 @@ export const styles = StyleSheet.create({
   accountRowLabel: {
     color: '#10161F',
     flexShrink: 1,
-    fontSize: 16,
-    fontWeight: '500',
   },
   accountRowValue: {
     color: '#10161F',
     flexShrink: 1,
-    fontSize: 14,
-    fontWeight: '600',
     marginLeft: 10,
     maxWidth: '58%',
     textAlign: 'right',
@@ -143,9 +137,6 @@ export const styles = StyleSheet.create({
   },
   menuText: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '500',
-    letterSpacing: 0,
   },
   menuDivider: {
     backgroundColor: '#E7ECEE',
@@ -154,9 +145,6 @@ export const styles = StyleSheet.create({
   },
   deleteAccountText: {
     color: '#C74444',
-    fontSize: 16,
-    fontWeight: '500',
-    letterSpacing: 0,
   },
   modalBackdrop: {
     alignItems: 'center',
@@ -193,15 +181,11 @@ export const styles = StyleSheet.create({
   },
   deleteAccountModalTitle: {
     color: '#10161F',
-    fontSize: 21,
-    fontWeight: '700',
-    letterSpacing: -0.3,
+    letterSpacing: LetterSpacing.snug,
     marginTop: 17,
   },
   deleteAccountModalDescription: {
     color: '#59666B',
-    fontSize: 13,
-    lineHeight: 20,
     marginTop: 8,
   },
   deletedDataCard: {
@@ -213,8 +197,7 @@ export const styles = StyleSheet.create({
   },
   deletedDataTitle: {
     color: '#53666D',
-    fontSize: 12,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
     marginBottom: 7,
   },
   deletedDataItem: {
@@ -232,13 +215,11 @@ export const styles = StyleSheet.create({
   deletedDataText: {
     color: '#252B30',
     flex: 1,
-    fontSize: 13,
-    lineHeight: 19,
+    lineHeight: LineHeight.description,
   },
   deleteAccountNotice: {
     color: '#8A9194',
-    fontSize: 11,
-    lineHeight: 17,
+    lineHeight: LineHeight.caption,
     marginTop: 12,
   },
   agreementRow: {
@@ -250,8 +231,7 @@ export const styles = StyleSheet.create({
   agreementText: {
     color: '#3E494D',
     flex: 1,
-    fontSize: 12,
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginLeft: 8,
   },
   deleteAccountButtonRow: {
@@ -269,8 +249,6 @@ export const styles = StyleSheet.create({
   },
   cancelDeleteButtonText: {
     color: '#53666D',
-    fontSize: 14,
-    fontWeight: '700',
   },
   confirmDeleteButton: {
     alignItems: 'center',
@@ -285,8 +263,6 @@ export const styles = StyleSheet.create({
   },
   confirmDeleteButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
   },
   modalHeader: {
     alignItems: 'center',
@@ -295,8 +271,7 @@ export const styles = StyleSheet.create({
   },
   modalTitle: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   modalCloseButton: {
     alignItems: 'center',
@@ -306,8 +281,7 @@ export const styles = StyleSheet.create({
   },
   modalDescription: {
     color: '#6E767B',
-    fontSize: 14,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     marginBottom: 16,
     marginTop: 8,
   },
@@ -328,11 +302,9 @@ export const styles = StyleSheet.create({
   },
   languageOptionText: {
     color: '#252B30',
-    fontSize: 16,
-    fontWeight: '500',
   },
   selectedLanguageOptionText: {
     color: Brand[600],
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
 });

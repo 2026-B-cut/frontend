@@ -18,14 +18,10 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
     textAlign: 'center',
   },
   description: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 8,
     textAlign: 'center',
   },
@@ -66,7 +62,6 @@ export const styles = StyleSheet.create({
   },
   message: {
     color: '#D06958',
-    fontSize: 13,
     marginTop: 18,
     textAlign: 'center',
   },
@@ -87,8 +82,6 @@ export const styles = StyleSheet.create({
   },
   voteButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   disabledButton: {
     opacity: 0.42,

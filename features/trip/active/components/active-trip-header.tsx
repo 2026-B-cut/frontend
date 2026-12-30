@@ -1,7 +1,7 @@
 import { ActivityIndicator, View } from 'react-native';
 import { Image } from 'expo-image';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
@@ -37,10 +37,10 @@ export function ActiveTripHeader({
     <View style={styles.tripHeader}>
       <View style={styles.tripTitleBlock}>
         <View style={styles.tripTitleRow}>
-          <Text numberOfLines={2} style={styles.tripTitle}>{schedule?.roomName ?? '여행 일정'}</Text>
+          <AppText variant="heading" numberOfLines={2} style={styles.tripTitle}>{schedule?.roomName ?? '여행 일정'}</AppText>
           {isScheduleCreator ? <Image contentFit="contain" source={crownIcon} style={styles.creatorCrown} /> : null}
         </View>
-        <Text style={styles.companionsText}>{getParticipantText(schedule)}</Text>
+        <AppText variant="label" style={styles.companionsText}>{getParticipantText(schedule)}</AppText>
       </View>
       <View style={styles.headerActions}>
         {canInviteCompanion ? (

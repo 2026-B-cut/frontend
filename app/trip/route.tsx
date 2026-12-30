@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { TopBar } from '@/components/top-bar';
 import { ActiveRouteRecommendation, type ActiveRouteMissionGroup } from '@/features/trip/active/components/active-route-recommendation';
 import { getScheduleDateOptions, hasSavedRouteRecommendation, saveRouteRecommendationSignature, sortMissionsByVisitOrder } from '@/features/trip/active/active-data';
@@ -119,21 +119,21 @@ export default function RouteRecommendationScreen() {
         showsVerticalScrollIndicator={false}>
         <TopBar title="날짜별 경로" />
         <View style={styles.intro}>
-          <Text numberOfLines={1} style={styles.tripName}>{schedule?.roomName ?? '우정여행🐷🐷'}</Text>
-          <Text style={styles.introDescription}>미션 순서를 추천받아 보세요</Text>
+          <AppText variant="header" numberOfLines={1} style={styles.tripName}>{schedule?.roomName ?? '우정여행🐷🐷'}</AppText>
+          <AppText variant="label" style={styles.introDescription}>미션 순서를 추천받아 보세요</AppText>
         </View>
         {isLoading ? (
           <View style={styles.stateBox}>
             <ActivityIndicator color={Brand[500]} />
-            <Text style={styles.stateText}>일정을 불러오는 중이에요.</Text>
+            <AppText variant="message" style={styles.stateText}>일정을 불러오는 중이에요.</AppText>
           </View>
         ) : message ? (
           <View style={styles.stateBox}>
-            <Text style={styles.stateText}>{message}</Text>
+            <AppText variant="message" style={styles.stateText}>{message}</AppText>
           </View>
         ) : schedule ? (
           <>
-            {!isScheduleCreator ? <Text style={styles.permissionHint}>일정 생성자만 경로를 추천할 수 있어요.</Text> : null}
+            {!isScheduleCreator ? <AppText variant="meta" style={styles.permissionHint}>일정 생성자만 경로를 추천할 수 있어요.</AppText> : null}
             <ActiveRouteRecommendation
               canRecommendRoute={isScheduleCreator}
               missionDateGroups={missionDateGroups}
@@ -143,7 +143,7 @@ export default function RouteRecommendationScreen() {
             />
             {missionDateGroups.every((group) => group.missions.length === 0) ? (
               <View style={styles.stateBox}>
-                <Text style={styles.stateText}>아직 담긴 미션이 없어요.</Text>
+                <AppText variant="message" style={styles.stateText}>아직 담긴 미션이 없어요.</AppText>
               </View>
             ) : null}
           </>

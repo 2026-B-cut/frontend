@@ -3,7 +3,8 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
 
@@ -44,9 +45,10 @@ export function ProfileEditForm({
       </View>
 
       <View style={styles.formArea}>
-        <Text style={styles.label}>닉네임</Text>
+        <AppText variant="listLabel" style={styles.label}>닉네임</AppText>
         <View style={styles.inputRow}>
-          <TextInput
+          <AppTextInput
+            variant="display"
             autoCapitalize="none"
             autoCorrect={false}
             editable={!isLoading && !isSaving}
@@ -62,7 +64,7 @@ export function ProfileEditForm({
             </ScalePressable>
           ) : null}
         </View>
-        {message ? <Text style={styles.messageText}>{message}</Text> : null}
+        {message ? <AppText variant="caption" style={styles.messageText}>{message}</AppText> : null}
       </View>
     </View>
   );

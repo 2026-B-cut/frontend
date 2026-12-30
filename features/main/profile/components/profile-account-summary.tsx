@@ -2,7 +2,7 @@
 import { ActivityIndicator, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { styles } from '../styles';
 
@@ -44,49 +44,49 @@ export function ProfileAccountSummary({
       {isLoading ? (
         <View style={styles.accountLoadingState}>
           <ActivityIndicator color={Brand[500]} />
-          <Text style={styles.accountLoadingText}>계정 정보를 불러오는 중이에요.</Text>
+          <AppText variant="message" style={styles.accountLoadingText}>계정 정보를 불러오는 중이에요.</AppText>
         </View>
       ) : null}
       {!isLoading ? (
         <>
           <View style={[styles.accountSection, { maxWidth: contentMaxWidth }]}>
-            <Text style={styles.accountSectionTitle}>로그인 정보</Text>
+            <AppText variant="sectionLabel" style={styles.accountSectionTitle}>로그인 정보</AppText>
             <View style={styles.accountCard}>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>로그인 방식</Text>
-                <Text style={styles.accountRowValue}>{loginType}</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>로그인 방식</AppText>
+                <AppText variant="sectionTitle" style={styles.accountRowValue}>{loginType}</AppText>
               </View>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>{isKakao ? '카카오 메일' : '이메일'}</Text>
-                <Text numberOfLines={1} style={styles.accountRowValue}>{account}</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>{isKakao ? '카카오 메일' : '이메일'}</AppText>
+                <AppText variant="sectionTitle" numberOfLines={1} style={styles.accountRowValue}>{account}</AppText>
               </View>
             </View>
           </View>
 
           <View style={[styles.accountSection, { maxWidth: contentMaxWidth }]}>
-            <Text style={styles.accountSectionTitle}>계정 정보</Text>
+            <AppText variant="sectionLabel" style={styles.accountSectionTitle}>계정 정보</AppText>
             <View style={styles.accountCard}>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>닉네임</Text>
-                <Text numberOfLines={1} style={styles.accountRowValue}>{nickname}</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>닉네임</AppText>
+                <AppText variant="sectionTitle" numberOfLines={1} style={styles.accountRowValue}>{nickname}</AppText>
               </View>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>가입일</Text>
-                <Text style={styles.accountRowValue}>{formatJoinDate(createdAt)}</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>가입일</AppText>
+                <AppText variant="sectionTitle" style={styles.accountRowValue}>{formatJoinDate(createdAt)}</AppText>
               </View>
             </View>
           </View>
 
           <View style={[styles.accountSection, { maxWidth: contentMaxWidth }]}>
-            <Text style={styles.accountSectionTitle}>내 활동</Text>
+            <AppText variant="sectionLabel" style={styles.accountSectionTitle}>내 활동</AppText>
             <View style={styles.accountCard}>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>완료 미션</Text>
-                <Text style={styles.accountRowValue}>{completedMissionCount}개</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>완료 미션</AppText>
+                <AppText variant="sectionTitle" style={styles.accountRowValue}>{completedMissionCount}개</AppText>
               </View>
               <View style={styles.accountDetailRow}>
-                <Text style={styles.accountRowLabel}>만든 매거진</Text>
-                <Text style={styles.accountRowValue}>{createdMagazineCount}개</Text>
+                <AppText variant="listLabel" style={styles.accountRowLabel}>만든 매거진</AppText>
+                <AppText variant="sectionTitle" style={styles.accountRowValue}>{createdMagazineCount}개</AppText>
               </View>
             </View>
           </View>

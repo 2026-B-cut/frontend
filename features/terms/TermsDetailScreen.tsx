@@ -1,10 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
-import type { ReactNode } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
-import { Brand } from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+  LetterSpacing,
+  LineHeight,
+} from '@/constants/design';
 import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -88,20 +93,20 @@ export default function TermsDetailScreen() {
         showsVerticalScrollIndicator={false}>
         <TopBar onBack={() => router.back()} title="" />
 
-        <TextBlock style={styles.title}>{pageTitle}</TextBlock>
+        <AppText localize={false} variant="heading" style={styles.title}>{pageTitle}</AppText>
 
         {isLoading ? (
           <View style={styles.loadingState}>
             <ActivityIndicator color={Brand[400]} />
-            <TextBlock style={styles.loadingText}>약관 내용을 불러오는 중입니다.</TextBlock>
+            <AppText localize={false} variant="text" style={styles.loadingText}>약관 내용을 불러오는 중입니다.</AppText>
           </View>
         ) : errorMessage && visibleDocuments.length === 0 ? (
-          <TextBlock style={styles.errorText}>{errorMessage}</TextBlock>
+          <AppText localize={false} variant="body" style={styles.errorText}>{errorMessage}</AppText>
         ) : (
           visibleDocuments.map((item, index) => (
             <View key={`${item.type}-${item.version}`} style={styles.documentSection}>
-              {!documentType ? <TextBlock style={styles.documentTitle}>{item.title}</TextBlock> : null}
-              <TextBlock style={styles.content}>{item.content}</TextBlock>
+              {!documentType ? <AppText localize={false} variant="subtitle" style={styles.documentTitle}>{item.title}</AppText> : null}
+              <AppText localize={false} variant="body" style={styles.content}>{item.content}</AppText>
               {!documentType && index < visibleDocuments.length - 1 ? <View style={styles.documentDivider} /> : null}
             </View>
           ))
@@ -111,10 +116,6 @@ export default function TermsDetailScreen() {
   );
 }
 
-function TextBlock({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
-  return <Text style={style}>{children}</Text>;
-}
-
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
@@ -122,17 +123,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    letterSpacing: -0.8,
-    lineHeight: 35,
+    lineHeight: LineHeight.termsTitle,
+    letterSpacing: LetterSpacing.compact,
     marginBottom: 20,
     marginTop: 39,
   },
   content: {
     color: '#9EA5A9',
-    fontSize: 14,
-    lineHeight: 21,
     marginTop: 16,
   },
   documentSection: {
@@ -140,9 +137,8 @@ const styles = StyleSheet.create({
   },
   documentTitle: {
     color: '#10161F',
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 27,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.sheetTitle,
     marginTop: 22,
   },
   documentDivider: {
@@ -156,13 +152,10 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: '#9EA5A9',
-    fontSize: 14,
     marginTop: 14,
   },
   errorText: {
     color: '#8A9194',
-    fontSize: 14,
-    lineHeight: 21,
     marginTop: 32,
   },
 });

@@ -3,7 +3,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -63,7 +63,7 @@ export function ProfileHeader({
             <MaterialCommunityIcons color="#4E5259" name="pencil" size={20} />
           </View>
         </Pressable>
-        <Text style={styles.username}>{nickname}</Text>
+        <AppText variant="title" style={styles.username}>{nickname}</AppText>
       </View>
     </View>
   );

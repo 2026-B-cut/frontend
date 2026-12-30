@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -69,7 +69,7 @@ export default function AnnouncementsScreen() {
           keyExtractor={(item) => String(item.id)}
           ListEmptyComponent={
             <View style={styles.emptyState}>
-              <Text style={styles.emptyMessage}>{errorMessage || '등록된 공지사항이 없어요.'}</Text>
+              <AppText variant="text" style={styles.emptyMessage}>{errorMessage || '등록된 공지사항이 없어요.'}</AppText>
             </View>
           }
           ListFooterComponent={isLoadingMore ? <ActivityIndicator color={Brand[400]} style={styles.loadingMore} /> : null}
@@ -84,11 +84,11 @@ export default function AnnouncementsScreen() {
             <ScalePressable onPress={() => openAnnouncement(item)} pressedScale={0.98} style={styles.item}>
               <View style={styles.itemHeader}>
                 {!item.isRead ? <View style={styles.unreadDot} /> : null}
-                <Text numberOfLines={2} style={styles.title}>{item.title}</Text>
-                {item.priority > 0 ? <Text style={styles.priority}>중요</Text> : null}
+                <AppText variant="header" numberOfLines={2} style={styles.title}>{item.title}</AppText>
+                {item.priority > 0 ? <AppText variant="badge" style={styles.priority}>중요</AppText> : null}
               </View>
-              <Text numberOfLines={2} style={styles.summary}>{item.summary}</Text>
-              <Text style={styles.date}>{formatDate(item.publishedAt)}</Text>
+              <AppText variant="bodySmall" numberOfLines={2} style={styles.summary}>{item.summary}</AppText>
+              <AppText variant="date" style={styles.date}>{formatDate(item.publishedAt)}</AppText>
             </ScalePressable>
           )}
           showsVerticalScrollIndicator={false}

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Animated, PanResponder, View } from 'react-native';
 
 import { MissionCard } from '@/components/mission-card';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { MissionItem } from '@/lib/mission-api';
@@ -73,7 +73,7 @@ export function MissionDeckOverlay({
 
   return (
     <View style={styles.overlay}>
-      <Text style={styles.overlayTitle}>넘겨서 다음 미션 보기</Text>
+      <AppText variant="textLarge" style={styles.overlayTitle}>넘겨서 다음 미션 보기</AppText>
       <View style={[styles.frameDeck, { height: frameHeight, width: frameWidth + 72 }]}>
         {shouldShowPreviousFrame && previousMission ? (
           <View style={[styles.backMissionCard, styles.backFrameLeft, { height: frameHeight, width: frameWidth }]}>
@@ -112,12 +112,12 @@ export function MissionDeckOverlay({
       <View style={[styles.overlayActions, { maxWidth: contentMaxWidth }]}>
         <View onLayout={detailTarget.onLayout} ref={detailTarget.ref} style={styles.overlayButtonTarget}>
           <ScalePressable accessibilityRole="button" accessibilityLabel="미션 상세 보기" onPress={onOpenMissionDetail} style={styles.overlayButton}>
-            <Text style={styles.overlayButtonText}>미션 상세 보기</Text>
+            <AppText variant="button" style={styles.overlayButtonText}>미션 상세 보기</AppText>
           </ScalePressable>
         </View>
         <View style={styles.overlayButtonTarget}>
           <ScalePressable accessibilityRole="button" accessibilityLabel="닫기" onPress={onClose} style={styles.overlayButton}>
-            <Text style={styles.overlayButtonText}>닫기</Text>
+            <AppText variant="button" style={styles.overlayButtonText}>닫기</AppText>
           </ScalePressable>
         </View>
       </View>

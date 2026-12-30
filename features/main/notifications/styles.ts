@@ -1,7 +1,10 @@
 // 알림 설정 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Typography,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -28,8 +31,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
+    ...Typography.header,
   },
   headerSpacer: {
     width: 44,
@@ -54,19 +56,13 @@ export const styles = StyleSheet.create({
   },
   masterLabel: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '500',
   },
   masterDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 5,
   },
   sectionTitle: {
     color: '#53666D',
-    fontSize: 13,
-    fontWeight: '700',
     marginBottom: 9,
     marginTop: 26,
   },
@@ -99,18 +95,12 @@ export const styles = StyleSheet.create({
   settingLabel: {
     color: '#10161F',
     flexShrink: 1,
-    fontSize: 16,
-    fontWeight: '500',
   },
   requiredLabel: {
     color: Brand[600],
-    fontSize: 11,
-    fontWeight: '700',
   },
   settingDescription: {
     color: '#8A9194',
-    fontSize: 11,
-    lineHeight: 16,
     marginTop: 4,
   },
   toggleGroup: {
@@ -147,8 +137,6 @@ export const styles = StyleSheet.create({
     left: 3,
   },
   toggleState: {
-    fontSize: 10,
-    fontWeight: '700',
     marginTop: 3,
   },
   toggleStateOn: {
@@ -166,8 +154,7 @@ export const styles = StyleSheet.create({
   },
   systemSettingStatus: {
     color: Brand[400],
-    fontSize: 11,
-    lineHeight: 16,
+    ...Typography.helper,
     marginTop: 4,
   },
 });

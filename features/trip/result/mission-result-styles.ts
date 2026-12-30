@@ -10,14 +10,10 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#252B30',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 30,
     textAlign: 'center',
   },
   subtitle: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 7,
     textAlign: 'center',
   },
@@ -36,7 +32,6 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(24, 31, 35, 0.9)',
     borderRadius: 999,
     color: '#FFFFFF',
-    fontSize: 13,
     left: 24,
     overflow: 'hidden',
     paddingHorizontal: 18,
@@ -96,7 +91,6 @@ export const styles = StyleSheet.create({
   },
   savedText: {
     color: '#8A9194',
-    fontSize: 12,
     marginBottom: 17,
   },
   tripButton: {
@@ -109,7 +103,5 @@ export const styles = StyleSheet.create({
   },
   tripButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
 });

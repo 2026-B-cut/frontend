@@ -1,7 +1,13 @@
-import { Modal, PanResponder, StyleSheet, Text, View } from 'react-native';
+import { Modal, PanResponder, StyleSheet, View } from 'react-native';
 import { Circle, Defs, Mask, Rect, Svg } from 'react-native-svg';
 import { useMemo, useState } from 'react';
 
+import {
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 
 export type TutorialTarget = {
@@ -185,24 +191,24 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
                   }
                 : null,
             ]}>
-            <Text style={styles.swipeHintText}>↔</Text>
+            <AppText localize={false} variant="inherit" style={styles.swipeHintText}>↔</AppText>
           </View>
         ) : null}
 
         {onSkip ? (
           <Pressable accessibilityRole="button" onPress={onSkip} style={[styles.skipButton, shouldPlaceSkipOnLeft ? styles.skipButtonLeft : styles.skipButtonRight]}>
-            <Text style={styles.skipButtonText}>건너뛰기</Text>
+            <AppText localize={false} variant="buttonSmall" style={styles.skipButtonText}>건너뛰기</AppText>
           </Pressable>
         ) : null}
 
         <View pointerEvents="box-none" style={[styles.messageContainer, { top: messageTop }]}>
-          {message ? <Text style={styles.message}>{message}</Text> : null}
+          {message ? <AppText localize={false} variant="listLabel" style={styles.message}>{message}</AppText> : null}
           {onPrev || onNext ? (
             <View style={[styles.navigationRow, !onPrev && styles.navigationRowNextOnly, startButton && styles.navigationRowCentered]}>
               {onPrev ? (
                 <Pressable accessibilityRole="button" onPress={onPrev} style={styles.prevButton}>
                   <View style={styles.prevButtonContent}>
-                    <Text style={styles.nextButtonText}>&lt; Prev</Text>
+                    <AppText localize={false} variant="buttonSmall" style={styles.nextButtonText}>&lt; Prev</AppText>
                     <View style={styles.nextButtonUnderline} />
                   </View>
                 </Pressable>
@@ -210,7 +216,7 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
               {onNext ? (
                 <Pressable accessibilityRole="button" onPress={onNext} style={[styles.nextButton, startButton && styles.startButton]}>
                   <View style={[styles.nextButtonContent, startButton && styles.startButtonContent]}>
-                    <Text style={[styles.nextButtonText, startButton && styles.startButtonText]}>{nextLabel ?? 'Next >'}</Text>
+                    <AppText localize={false} variant="buttonSmall" style={[styles.nextButtonText, startButton && styles.startButtonText]}>{nextLabel ?? 'Next >'}</AppText>
                     {!startButton ? <View style={styles.nextButtonUnderline} /> : null}
                   </View>
                 </Pressable>
@@ -258,14 +264,11 @@ const styles = StyleSheet.create({
   },
   skipButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '400',
+    fontWeight: FontWeight.regular,
   },
   message: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
-    lineHeight: 23,
+    lineHeight: LineHeight.resultTitle,
     textAlign: 'center',
   },
   navigationRow: {
@@ -307,12 +310,11 @@ const styles = StyleSheet.create({
   },
   nextButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '400',
+    fontWeight: FontWeight.regular,
   },
   startButtonText: {
     color: '#5E686D',
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   nextButtonUnderline: {
     backgroundColor: '#FFFFFF',
@@ -331,8 +333,6 @@ const styles = StyleSheet.create({
   },
   swipeHintText: {
     color: '#5E686D',
-    fontSize: 36,
-    fontWeight: '500',
-    lineHeight: 40,
+    ...TextSymbol.swipe,
   },
 });

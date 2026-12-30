@@ -2,8 +2,11 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import {
+  TextSymbol,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 type TopBarProps = {
   onBack?: () => void;
@@ -18,9 +21,9 @@ export function TopBar({ onBack, rightContent, title, titleNumberOfLines = 1 }: 
   return (
     <View style={styles.container}>
       <Pressable accessibilityLabel="뒤로 가기" onPress={handleBack} style={styles.backButton}>
-        <Text style={styles.backIcon}>‹</Text>
+        <AppText variant="inherit" style={styles.backIcon}>‹</AppText>
       </Pressable>
-      <Text numberOfLines={titleNumberOfLines} style={styles.title}>{title}</Text>
+      <AppText variant="header" numberOfLines={titleNumberOfLines} style={styles.title}>{title}</AppText>
       {rightContent ? <View style={styles.rightSlot}>{rightContent}</View> : <View style={styles.spacer} />}
     </View>
   );
@@ -42,15 +45,11 @@ const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#202124',
-    fontSize: 42,
-    lineHeight: 42,
+    ...TextSymbol.back,
   },
   title: {
     color: '#10161F',
     flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 22,
     textAlign: 'center',
   },
   spacer: {

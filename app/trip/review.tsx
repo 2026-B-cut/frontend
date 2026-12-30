@@ -3,7 +3,8 @@ import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -67,12 +68,12 @@ export default function MissionReviewScreen() {
       {isLoading && !session ? (
         <View style={styles.centerState}>
           <ActivityIndicator color={Brand[500]} />
-          <Text style={styles.stateText}>서버에서 세션을 불러오는 중이에요.</Text>
+          <AppText variant="text" style={styles.stateText}>서버에서 세션을 불러오는 중이에요.</AppText>
         </View>
       ) : isWaitingForReveal ? (
         <View style={styles.centerState}>
           <ActivityIndicator color={Brand[500]} />
-          <Text style={styles.stateText}>참여자들의 촬영이 끝나면 댓글 화면이 열려요.</Text>
+          <AppText variant="text" style={styles.stateText}>참여자들의 촬영이 끝나면 댓글 화면이 열려요.</AppText>
         </View>      ) : (
         <View style={styles.reviewStage}>
           <View style={styles.pageDots}>
@@ -86,14 +87,14 @@ export default function MissionReviewScreen() {
               {transitionSubmissionId === currentSubmission.id && transitionCountdown !== null ? (
                 <View style={styles.photoTransitionOverlay}>
                   <View style={styles.transitionCheck}><Ionicons color="#FFFFFF" name="checkmark" size={18} /></View>
-                  <Text style={styles.transitionTitle}>모두 댓글 작성을 완료했어요!</Text>
-                  <Text style={styles.transitionDescription}>{transitionCountdown}초 뒤 다음 사진으로 넘어가요!</Text>
+                  <AppText variant="label" style={styles.transitionTitle}>모두 댓글 작성을 완료했어요!</AppText>
+                  <AppText variant="label" style={styles.transitionDescription}>{transitionCountdown}초 뒤 다음 사진으로 넘어가요!</AppText>
                 </View>
               ) : null}
             </View>
           ) : (
             <View style={styles.centerState}>
-              <Text style={styles.stateText}>아직 공개된 사진이 없어요.</Text>
+              <AppText variant="text" style={styles.stateText}>아직 공개된 사진이 없어요.</AppText>
             </View>
           )}
 
@@ -102,15 +103,15 @@ export default function MissionReviewScreen() {
               <View key={`${comment.id}-${index}`} style={styles.commentBubble}>
                 <View style={styles.avatar}><Ionicons color="#FFFFFF" name="person" size={20} /></View>
                 <View style={styles.commentCopy}>
-                  <Text style={styles.commentAuthor}>{getUserLabel(index)}</Text>
-                  <Text style={styles.commentText}>{comment.content}</Text>
+                  <AppText variant="label" style={styles.commentAuthor}>{getUserLabel(index)}</AppText>
+                  <AppText variant="label" style={styles.commentText}>{comment.content}</AppText>
                 </View>
               </View>
-            )) : <View style={styles.emptyComments}><Text style={styles.emptyTitle}>아직 댓글이 없어요</Text><Text style={styles.emptyText}>익명으로 한마디 남겨보세요.</Text></View>}
+            )) : <View style={styles.emptyComments}><AppText variant="sectionTitle" style={styles.emptyTitle}>아직 댓글이 없어요</AppText><AppText variant="meta" style={styles.emptyText}>익명으로 한마디 남겨보세요.</AppText></View>}
           </View>
           </ScrollView>
           <View style={[styles.inputPanel, { paddingBottom: Math.max(14, bottomSafeInset + 8), transform: [{ translateY: keyboardHeight > 0 ? -(keyboardHeight) : -8 }] }]}>
-            <TextInput
+            <AppTextInput
               editable={!hasCommentedCurrentPhoto && !isSubmitting && !isCommentExpired && Boolean(currentSubmission)}
               onChangeText={setCommentText}
               onSubmitEditing={handleSubmitComment}
@@ -126,7 +127,7 @@ export default function MissionReviewScreen() {
         </View>
       )}
 
-      {message ? <Text style={[styles.message, { bottom: bottomSafeInset + 12 }]}>{message}</Text> : null}
+      {message ? <AppText variant="message" style={[styles.message, { bottom: bottomSafeInset + 12 }]}>{message}</AppText> : null}
     </KeyboardAvoidingView>
   );
 }

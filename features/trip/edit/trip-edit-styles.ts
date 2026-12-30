@@ -1,6 +1,11 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  TextSymbol,
+  Typography,
+} from '@/constants/design';
 
 // 여행 일정 수정 화면의 입력·동행자·미션 관리 스타일입니다.
 export const styles = StyleSheet.create({
@@ -16,8 +21,6 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
     marginTop: 28,
   },
   inputBox: {
@@ -32,22 +35,19 @@ export const styles = StyleSheet.create({
   input: {
     color: '#8A9194',
     flex: 1,
-    fontSize: 16,
   },
   clearText: {
     alignItems: 'center',
     backgroundColor: '#8A9194',
     borderRadius: 20,
     color: '#ffffff',
-    fontSize: 19,
+    ...TextSymbol.clearSmall,
     height: 22,
-    lineHeight: 22,
     textAlign: 'center',
     width: 22,
   },
   inputMessage: {
     color: '#D06958',
-    fontSize: 11,
     marginLeft: 12,
     marginTop: 6,
   },
@@ -78,8 +78,6 @@ export const styles = StyleSheet.create({
   },
   dateText: {
     color: '#8A9194',
-    fontSize: 16,
-    fontWeight: '500',
   },
   changedDateText: {
     color: '#10161F',
@@ -90,11 +88,9 @@ export const styles = StyleSheet.create({
   },
   wave: {
     color: '#10161F',
-    fontSize: 16,
   },
   durationText: {
     color: '#8A9194',
-    fontSize: 12,
     marginLeft: 12,
     marginTop: 10,
   },
@@ -120,8 +116,7 @@ export const styles = StyleSheet.create({
   },
   plus: {
     color: '#8A9194',
-    fontSize: 20,
-    fontWeight: '500',
+    ...TextSymbol.plus,
   },
   avatar: {
     alignItems: 'center',
@@ -157,12 +152,10 @@ export const styles = StyleSheet.create({
   },
   removePersonText: {
     color: '#ffffff',
-    fontSize: 21,
-    lineHeight: 24,
+    ...TextSymbol.remove,
   },
   personName: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 8,
     maxWidth: 82,
     textAlign: 'center',
@@ -175,17 +168,15 @@ export const styles = StyleSheet.create({
   },
   missionHeaderText: {
     color: '#10161F',
-    fontSize: 21,
-    fontWeight: '700',
+    ...Typography.dialogTitle,
   },
   missionChevron: {
     color: '#10161F',
-    fontSize: 30,
+    ...TextSymbol.missionChevron,
     marginTop: 4,
   },
   missionSubtitle: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 8,
   },
   missionList: {
@@ -212,12 +203,10 @@ export const styles = StyleSheet.create({
   },
   missionTitle: {
     color: '#26343B',
-    fontSize: 15,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   missionDate: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 4,
   },
   missionAction: {
@@ -232,11 +221,10 @@ export const styles = StyleSheet.create({
   },
   deleteText: {
     color: '#D06958',
-    fontSize: 20,
+    ...TextSymbol.delete,
   },
   message: {
     color: '#D06958',
-    fontSize: 13,
     marginTop: 18,
   },
   bottomBar: {
@@ -258,8 +246,7 @@ export const styles = StyleSheet.create({
   },
   saveText: {
     color: Brand[500],
-    fontSize: 16,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   activeSaveText: {
     color: '#FFFFFF',

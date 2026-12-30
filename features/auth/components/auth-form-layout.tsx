@@ -7,7 +7,7 @@ import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import type { ReactNode } from 'react';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { styles } from '../styles';
@@ -79,10 +79,10 @@ export function AuthFormLayout({
         </View>
 
         <View style={styles.formArea}>
-          <Text style={styles.title}>{title}</Text>
+          <AppText variant="heading" style={styles.title}>{title}</AppText>
           {children(keepFocusedInputVisible)}
 
-          {message ? <Text style={styles.messageText}>{message}</Text> : null}
+          {message ? <AppText variant="bodySmall" style={styles.messageText}>{message}</AppText> : null}
 
           {isLoginMode ? (
             <ScalePressable
@@ -94,7 +94,7 @@ export function AuthFormLayout({
               <View style={[styles.checkbox, autoLogin && styles.checkedBox]}>
                 {autoLogin ? <Ionicons color="#FFFFFF" name="checkmark" size={14} /> : null}
               </View>
-              <Text style={styles.autoLoginText}>자동 로그인</Text>
+              <AppText variant="text" style={styles.autoLoginText}>자동 로그인</AppText>
             </ScalePressable>
           ) : null}
 
@@ -103,14 +103,14 @@ export function AuthFormLayout({
             disabled={isSubmitting}
             onPress={onSubmit}
             style={[styles.primaryButton, isSubmitting && styles.disabledButton]}>
-            {isSubmitting ? <ActivityIndicator color={Brand[500]} /> : <Text style={styles.primaryButtonText}>{submitLabel}</Text>}
+            {isSubmitting ? <ActivityIndicator color={Brand[500]} /> : <AppText variant="button" style={styles.primaryButtonText}>{submitLabel}</AppText>}
           </ScalePressable>
 
           {isLoginMode ? (
             <View style={styles.signupPrompt}>
-              <Text style={styles.promptText}>처음이신가요?</Text>
+              <AppText variant="meta" style={styles.promptText}>처음이신가요?</AppText>
               <ScalePressable disabled={isSubmitting} onPress={onOpenRegister} pressedScale={0.95}>
-                <Text style={styles.signupLink}>회원가입하기</Text>
+                <AppText variant="label" style={styles.signupLink}>회원가입하기</AppText>
               </ScalePressable>
             </View>
           ) : null}
@@ -118,7 +118,7 @@ export function AuthFormLayout({
 
         {isLoginMode ? (
           <View style={styles.easyLoginArea}>
-            <Text style={styles.easyLoginText}>간편 로그인</Text>
+            <AppText variant="label" style={styles.easyLoginText}>간편 로그인</AppText>
             <ScalePressable
               accessibilityLabel="카카오 간편 로그인"
               disabled={isSubmitting}

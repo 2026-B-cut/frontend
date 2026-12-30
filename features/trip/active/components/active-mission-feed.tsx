@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { MissionSession } from '@/lib/mission-session-api';
@@ -68,25 +68,25 @@ export function ActiveMissionFeed({
 
   return (
     <View onLayout={feedTarget.onLayout} ref={feedTarget.ref} style={[styles.feedPanel, !hasSavedMissions && styles.emptyFeedPanel]}>
-      <Text style={styles.dayLabel}>{tripDayLabel}</Text>
+      <AppText variant="label" style={styles.dayLabel}>{tripDayLabel}</AppText>
       {isLoading && !hasSchedule ? (
         <View style={styles.stateBox}>
           <ActivityIndicator color={Brand[500]} />
-          <Text style={styles.stateText}>담긴 미션을 불러오는 중이에요.</Text>
+          <AppText variant="bodySmall" style={styles.stateText}>담긴 미션을 불러오는 중이에요.</AppText>
         </View>
       ) : message ? (
         <View style={styles.stateBox}>
-          <Text style={styles.stateText}>{message}</Text>
+          <AppText variant="bodySmall" style={styles.stateText}>{message}</AppText>
         </View>
       ) : missions.length === 0 ? (
         <View style={styles.emptyBox}>
-          <Text style={styles.emptyTitle}>아직 담긴 미션이 없어요</Text>
-          <Text style={styles.emptyText}>미션 상세 리스트에서 원하는 미션을 담아보세요.</Text>
+          <AppText variant="listTitle" style={styles.emptyTitle}>아직 담긴 미션이 없어요</AppText>
+          <AppText variant="caption" style={styles.emptyText}>미션 상세 리스트에서 원하는 미션을 담아보세요.</AppText>
         </View>
       ) : completedMissionFeeds.length === 0 ? (
         <View style={styles.emptyBox}>
-          <Text style={styles.emptyTitle}>아직 찍은 사진이 없어요</Text>
-          <Text style={styles.emptyText}>카메라로 미션 사진을 찍으면 여기에 보여요.</Text>
+          <AppText variant="listTitle" style={styles.emptyTitle}>아직 찍은 사진이 없어요</AppText>
+          <AppText variant="caption" style={styles.emptyText}>카메라로 미션 사진을 찍으면 여기에 보여요.</AppText>
         </View>
       ) : (
         completedMissionFeeds.map(({ mission, photos, session: feedSession }) => {
@@ -98,8 +98,8 @@ export function ActiveMissionFeed({
                 <Image source={activeAddIcon} style={styles.feedCameraIcon} contentFit="contain" />
               </View>
               <View style={styles.feedCopy}>
-                <Text style={styles.feedTitle}>{mission.title}</Text>
-                <Text style={styles.feedLocation}>{getMissionLocation(mission)}</Text>
+                <AppText variant="sectionTitle" style={styles.feedTitle}>{mission.title}</AppText>
+                <AppText variant="label" style={styles.feedLocation}>{getMissionLocation(mission)}</AppText>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.feedPhotoRow}>
                   {photos.map((photo) => (
                     <Image blurRadius={photo.isBlurred ? 18 : 0} key={`${mission.scheduleMissionId}-${photo.id}`} source={{ uri: photo.imageUrl }} style={styles.feedPhoto} contentFit="cover" />

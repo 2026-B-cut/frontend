@@ -1,7 +1,12 @@
 // 검색 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  Typography,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
@@ -11,9 +16,7 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 25,
+    lineHeight: LineHeight.article,
   },
   searchField: {
     alignItems: 'center',
@@ -27,9 +30,8 @@ export const styles = StyleSheet.create({
   input: {
     color: '#10161F',
     flex: 1,
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 22,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.header,
     marginLeft: 10,
     paddingVertical: 0,
   },
@@ -52,21 +54,15 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
-    lineHeight: 24,
+    lineHeight: LineHeight.bodyLarge,
   },
   deleteAll: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
   },
   emptyRecent: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 41,
     textAlign: 'center',
   },
@@ -93,8 +89,6 @@ export const styles = StyleSheet.create({
   },
   recentChipText: {
     color: '#10161F',
-    fontSize: 12,
-    fontWeight: '500',
   },
   recommendedTitle: {
     marginTop: 70,
@@ -108,9 +102,7 @@ export const styles = StyleSheet.create({
   },
   recommendedChipText: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 36,
+    lineHeight: LineHeight.chip,
   },
   resultsContent: {
     gap: 18,
@@ -134,15 +126,11 @@ export const styles = StyleSheet.create({
   },
   resultTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 23,
+    lineHeight: LineHeight.resultTitle,
   },
   resultLocation: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
-    lineHeight: 22,
+    lineHeight: LineHeight.header,
     marginTop: 1,
   },
   resultImage: {
@@ -159,9 +147,7 @@ export const styles = StyleSheet.create({
   },
   resultDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 23,
   },
   resultTags: {
@@ -181,14 +167,10 @@ export const styles = StyleSheet.create({
   },
   resultTagText: {
     color: Brand[600],
-    fontSize: 12,
-    fontWeight: '500',
   },
   searchMessage: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     paddingHorizontal: 12,
     paddingTop: 48,
     textAlign: 'center',
@@ -219,9 +201,8 @@ export const styles = StyleSheet.create({
   },
   placeDetailHeaderTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 24,
+    ...Typography.header,
+    lineHeight: LineHeight.bodyLarge,
   },
   detailHeaderSpacer: {
     height: 40,
@@ -245,37 +226,35 @@ export const styles = StyleSheet.create({
   },
   detailTitle: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 31,
+    ...Typography.heading,
+    lineHeight: LineHeight.detailTitle,
     marginTop: 22,
   },
   detailAddress: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 22,
+    ...Typography.body,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.header,
     marginTop: 3,
   },
   detailPhone: {
     color: Brand[500],
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 20,
+    ...Typography.bodySmall,
+    fontWeight: FontWeight.medium,
     marginTop: 5,
   },
   legacyDetailSectionTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '700',
-    lineHeight: 24,
+    ...Typography.header,
+    fontWeight: FontWeight.bold,
+    lineHeight: LineHeight.bodyLarge,
     marginTop: 32,
   },
   detailOverview: {
     color: '#596268',
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 21,
+    ...Typography.bodySmall,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.body,
     marginTop: 12,
   },
   petInfoCard: {
@@ -294,17 +273,16 @@ export const styles = StyleSheet.create({
   },
   petInfoLabel: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '600',
-    lineHeight: 19,
+    ...Typography.label,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.description,
     width: 88,
   },
   petInfoValue: {
     color: '#303941',
     flex: 1,
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 19,
+    ...Typography.label,
+    lineHeight: LineHeight.description,
   },
   missionRecommendationList: {
     gap: 14,
@@ -326,22 +304,22 @@ export const styles = StyleSheet.create({
   },
   missionRecommendationTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '700',
-    lineHeight: 23,
+    ...Typography.header,
+    fontWeight: FontWeight.bold,
+    lineHeight: LineHeight.resultTitle,
   },
   missionRecommendationPlace: {
     color: '#596268',
-    fontSize: 12,
-    fontWeight: '600',
-    lineHeight: 19,
+    ...Typography.label,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.description,
     marginTop: 3,
   },
   missionRecommendationDistance: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '600',
-    lineHeight: 19,
+    ...Typography.label,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.description,
     marginTop: 2,
   },
   missionRecommendationImage: {
@@ -358,9 +336,8 @@ export const styles = StyleSheet.create({
   },
   missionRecommendationDescription: {
     color: '#596268',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 19,
+    ...Typography.label,
+    lineHeight: LineHeight.description,
     marginTop: 16,
   },
   matchReasons: {
@@ -377,9 +354,8 @@ export const styles = StyleSheet.create({
   },
   matchReasonText: {
     color: Brand[500],
-    fontSize: 11,
-    fontWeight: '500',
-    lineHeight: 16,
+    ...Typography.helper,
+    fontWeight: FontWeight.medium,
   },
   detailLoadingState: {
     alignItems: 'center',
@@ -414,15 +390,12 @@ export const styles = StyleSheet.create({
   },
   detailPageHeaderTitle: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 37,
+    lineHeight: LineHeight.tripTitle,
   },
   detailHeaderAddress: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 22,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.header,
     marginTop: 1,
   },
   tabBar: {
@@ -440,11 +413,10 @@ export const styles = StyleSheet.create({
   },
   tabText: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   tabTextActive: {
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   tabIndicator: {
     backgroundColor: '#000000',
@@ -479,16 +451,12 @@ export const styles = StyleSheet.create({
   },
   introTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 27,
+    lineHeight: LineHeight.sheetTitle,
     marginTop: 22,
   },
   introOverview: {
     color: '#6D7477',
-    fontSize: 14,
-    fontWeight: '400',
-    lineHeight: 24,
+    lineHeight: LineHeight.bodyLarge,
     marginTop: 14,
   },
   tagList: {
@@ -505,8 +473,6 @@ export const styles = StyleSheet.create({
   },
   placeTagText: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '500',
   },
   petSummary: {
     backgroundColor: '#F7FAFC',
@@ -517,13 +483,10 @@ export const styles = StyleSheet.create({
   },
   petSummaryTitle: {
     color: '#10161F',
-    fontSize: 14,
-    fontWeight: '600',
   },
   petSummaryText: {
     color: '#596268',
-    fontSize: 12,
-    lineHeight: 19,
+    lineHeight: LineHeight.description,
     marginTop: 5,
   },
   eventSection: {
@@ -533,9 +496,7 @@ export const styles = StyleSheet.create({
   },
   pagerSectionTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 24,
+    lineHeight: LineHeight.bodyLarge,
   },
   sectionTitleAccent: {
     color: Brand[600],
@@ -559,9 +520,7 @@ export const styles = StyleSheet.create({
   eventTitle: {
     color: '#10161F',
     flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 24,
+    lineHeight: LineHeight.bodyLarge,
   },
   eventImage: {
     backgroundColor: Brand[100],
@@ -578,15 +537,11 @@ export const styles = StyleSheet.create({
   eventInfoText: {
     color: '#10161F',
     flex: 1,
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 20,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.bodySmall,
   },
   eventDescription: {
     color: '#6D7477',
-    fontSize: 14,
-    fontWeight: '400',
-    lineHeight: 21,
     marginTop: 14,
   },
   emptySection: {
@@ -599,9 +554,6 @@ export const styles = StyleSheet.create({
   },
   emptySectionText: {
     color: '#6D7477',
-    fontWeight: '400',
-    fontSize: 14,
-    lineHeight: 21,
     textAlign: 'center',
   },
   missionSection: {
@@ -644,14 +596,13 @@ export const styles = StyleSheet.create({
   },
   missionBadgeText: {
     color: Brand[700],
-    fontSize: 11,
-    lineHeight: 16,
+    ...Typography.helper,
   },
   missionCardTitle: {
     color: Brand[950],
-    fontSize: 20,
-    fontWeight: '700',
-    lineHeight: 29,
+    ...Typography.title,
+    fontWeight: FontWeight.bold,
+    lineHeight: LineHeight.missionCardTitle,
     marginTop: 14,
     textAlign: 'center',
   },
@@ -667,8 +618,8 @@ export const styles = StyleSheet.create({
   },
   missionCardDescription: {
     color: Brand[700],
-    fontSize: 12,
-    lineHeight: 19,
+    ...Typography.caption,
+    lineHeight: LineHeight.description,
     marginTop: 2,
     textAlign: 'center',
   },

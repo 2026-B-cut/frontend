@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  LineHeight,
+} from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
@@ -13,19 +17,14 @@ export const styles = StyleSheet.create({
   },
   tripName: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
   },
   introDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 4,
   },
   permissionHint: {
     color: '#8A9194',
-    fontSize: 12,
     marginTop: 18,
     textAlign: 'center',
   },
@@ -38,7 +37,6 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#6F7E84',
-    fontSize: 13,
     textAlign: 'center',
   },
 });

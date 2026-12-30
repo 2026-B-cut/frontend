@@ -4,7 +4,7 @@ import { Modal, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import type { AppLanguage } from '@/lib/language';
 
 import { styles } from '../styles';
@@ -34,12 +34,12 @@ export function ProfileLanguageModal({
       <Pressable onPress={onClose} style={styles.modalBackdrop}>
         <Pressable onPress={(event) => event.stopPropagation()} style={styles.languageModal}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>언어 설정</Text>
+            <AppText variant="title" style={styles.modalTitle}>언어 설정</AppText>
             <Pressable accessibilityLabel="언어 설정 닫기" onPress={onClose} style={styles.modalCloseButton}>
               <MaterialCommunityIcons color="#4E5259" name="close" size={24} />
             </Pressable>
           </View>
-          <Text style={styles.modalDescription}>매거진 생성 및 조회에 사용할 언어를 선택해주세요.</Text>
+          <AppText variant="body" style={styles.modalDescription}>매거진 생성 및 조회에 사용할 언어를 선택해주세요.</AppText>
           {languageOptions.map((option) => {
             const isSelected = language === option.key;
 
@@ -58,7 +58,7 @@ export function ProfileLanguageModal({
                   await onSelectLanguage(option.key);
                 }}
                 style={[styles.languageOption, isSelected && styles.selectedLanguageOption]}>
-                <Text style={[styles.languageOptionText, isSelected && styles.selectedLanguageOptionText]}>{option.label}</Text>
+                <AppText variant="listLabel" style={[styles.languageOptionText, isSelected && styles.selectedLanguageOptionText]}>{option.label}</AppText>
                 {isSelected ? <MaterialCommunityIcons color={Brand[500]} name="check" size={23} /> : null}
               </Pressable>
             );

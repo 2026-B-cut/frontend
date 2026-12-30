@@ -1,7 +1,12 @@
 // 프로필 편집 화면에서 사용하는 스타일 모음입니다.
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  Typography,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   keyboardView: {
@@ -28,9 +33,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: 0,
+    ...Typography.header,
   },
   content: {
     alignSelf: 'center',
@@ -62,9 +65,6 @@ export const styles = StyleSheet.create({
   },
   label: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '500',
-    letterSpacing: 0,
   },
   inputRow: {
     alignItems: 'center',
@@ -76,9 +76,6 @@ export const styles = StyleSheet.create({
   input: {
     color: '#10161F',
     flex: 1,
-    fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0,
     minHeight: 56,
     padding: 0,
   },
@@ -90,8 +87,6 @@ export const styles = StyleSheet.create({
   },
   messageText: {
     color: '#D35B4F',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 10,
   },
   saveButton: {
@@ -108,9 +103,7 @@ export const styles = StyleSheet.create({
   },
   saveButtonText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: 0,
+    fontWeight: FontWeight.semiBold,
   },
   modalRoot: {
     flex: 1,
@@ -132,10 +125,7 @@ export const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: 0,
-    lineHeight: 27,
+    lineHeight: LineHeight.sheetTitle,
   },
   sheetPreviewWrap: {
     alignItems: 'center',
@@ -173,8 +163,6 @@ export const styles = StyleSheet.create({
   },
   sheetMessageText: {
     color: '#D35B4F',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 12,
     textAlign: 'center',
   },
@@ -193,9 +181,6 @@ export const styles = StyleSheet.create({
   },
   sheetDeleteText: {
     color: Brand[500],
-    fontSize: 16,
-    fontWeight: '500',
-    letterSpacing: 0,
   },
   sheetSaveButton: {
     alignItems: 'center',
@@ -210,8 +195,5 @@ export const styles = StyleSheet.create({
   },
   sheetSaveText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
-    letterSpacing: 0,
   },
 });

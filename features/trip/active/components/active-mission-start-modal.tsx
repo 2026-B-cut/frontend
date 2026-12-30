@@ -5,7 +5,7 @@ import { ActivityIndicator, Modal, View } from 'react-native';
 import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { getMissionCardLevel } from '@/components/mission-card';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 import { styles } from './active-mission-start-modal-styles';
@@ -44,17 +44,17 @@ export function ActiveMissionStartModal({
         <Pressable style={[styles.missionStartDialog, { paddingBottom: bottomSafeInset + 22 }]}>
           <Image contentFit="fill" source={pendingMissionLevel.frame} style={styles.missionStartFrame} />
           <View style={styles.missionStartContent}>
-            <Text numberOfLines={2} style={[styles.missionStartQuestion, { color: pendingMissionLevel.titleColor }]}>{pendingMission?.title ?? '미션'}</Text>
+            <AppText variant="title" numberOfLines={2} style={[styles.missionStartQuestion, { color: pendingMissionLevel.titleColor }]}>{pendingMission?.title ?? '미션'}</AppText>
             {pendingMission?.emojiUrl ? <Image contentFit="contain" source={{ uri: pendingMission.emojiUrl }} style={styles.missionStartCardIcon} /> : <Ionicons color={pendingMissionLevel.titleColor} name="camera-outline" size={72} />}
 
-            <Text numberOfLines={3} style={[styles.missionStartDescription, { color: pendingMissionLevel.accentColor }]}>{pendingMission?.description ?? '미션 설명이 아직 없습니다.'}</Text>
-            {missionStartMessage ? <Text style={styles.missionStartMessage}>{missionStartMessage}</Text> : null}
+            <AppText variant="body" numberOfLines={3} style={[styles.missionStartDescription, { color: pendingMissionLevel.accentColor }]}>{pendingMission?.description ?? '미션 설명이 아직 없습니다.'}</AppText>
+            {missionStartMessage ? <AppText variant="sectionLabel" style={styles.missionStartMessage}>{missionStartMessage}</AppText> : null}
             <ScalePressable
               disabled={isSessionBusy}
               onPress={onStart}
               pressedScale={0.97}
               style={[styles.missionStartButton, { backgroundColor: Brand[400] }]}>
-              {isSessionBusy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.missionStartButtonText}>미션 시작하기</Text>}
+              {isSessionBusy ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="button" style={styles.missionStartButtonText}>미션 시작하기</AppText>}
             </ScalePressable>
           </View>
         </Pressable>

@@ -2,7 +2,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { TripInviteSheet } from '@/components/trip-invite-sheet';
 import { ActiveMissionFeed } from '@/features/trip/active/components/active-mission-feed';
@@ -172,7 +172,7 @@ export default function ActiveTripScreen() {
           }}
           onOpenMissionSession={actions.openMissionSession}
         />
-        {inviteMessage && !inviteSheetVisible ? <Text style={styles.inlineMessage}>{inviteMessage}</Text> : null}
+        {inviteMessage && !inviteSheetVisible ? <AppText variant="label" style={styles.inlineMessage}>{inviteMessage}</AppText> : null}
 
         <ActiveMissionFeed
           currentUserId={currentUserId}

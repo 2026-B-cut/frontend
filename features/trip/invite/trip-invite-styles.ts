@@ -1,6 +1,11 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  TextSymbol,
+} from '@/constants/design';
 
 // 여행 초대 화면의 레이아웃과 상태별 표현을 담당하는 스타일입니다.
 export const styles = StyleSheet.create({
@@ -21,12 +26,9 @@ export const styles = StyleSheet.create({
   },
   heading: {
     color: '#000000',
-    fontWeight: '600',
-    lineHeight: 30,
   },
   description: {
     color: '#AEAEAE',
-    fontSize: 12,
     marginTop: 8,
   },
   scheduleSummary: {
@@ -39,13 +41,10 @@ export const styles = StyleSheet.create({
   },
   scheduleName: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '800',
+    fontWeight: FontWeight.extraBold,
   },
   scheduleMeta: {
     color: '#6D7478',
-    fontSize: 12,
-    lineHeight: 17,
   },
   companions: {
     flexDirection: 'row',
@@ -63,25 +62,19 @@ export const styles = StyleSheet.create({
   },
   addIcon: {
     color: Brand[500],
-    fontSize: 27,
-    fontWeight: '400',
-    lineHeight: 40,
+    ...TextSymbol.add,
   },
   avatar: {
     borderRadius: 999,
   },
   activeLabel: {
     color: Brand[500],
-    fontSize: 12,
   },
   mutedLabel: {
     color: '#b2b2b2',
-    fontSize: 12,
   },
   inlineMessageText: {
     color: '#D06958',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 12,
   },
   startButton: {
@@ -96,8 +89,6 @@ export const styles = StyleSheet.create({
   },
   startButtonText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
   },
   modalBackdrop: {
     backgroundColor: 'rgba(0, 0, 0, 0.28)',
@@ -113,8 +104,6 @@ export const styles = StyleSheet.create({
   },
   invitePanelTitle: {
     color: '#10161F',
-    fontSize: 15,
-    fontWeight: '700',
     paddingHorizontal: 40,
   },
   inviteOptionsRow: {
@@ -138,8 +127,7 @@ export const styles = StyleSheet.create({
   },
   kakaoTalkText: {
     color: '#3A2D00',
-    fontSize: 10,
-    fontWeight: '800',
+    ...TextSymbol.kakao,
   },
   inviteContactAvatar: {
     borderRadius: 999,
@@ -162,13 +150,10 @@ export const styles = StyleSheet.create({
   },
   contactKakaoText: {
     color: '#3A2D00',
-    fontSize: 5,
-    fontWeight: '800',
+    ...TextSymbol.kakaoContact,
   },
   inviteOptionText: {
     color: '#72787D',
-    fontSize: 12,
-    fontWeight: '500',
   },
   inviteDivider: {
     backgroundColor: '#E8ECEF',
@@ -189,20 +174,15 @@ export const styles = StyleSheet.create({
   },
   copyInviteText: {
     color: '#626E75',
-    fontSize: 13,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   inviteMessageText: {
     color: Brand[500],
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 10,
     paddingHorizontal: 40,
   },
   previewTitle: {
     color: '#10161F',
-    fontSize: 23,
-    fontWeight: '800',
   },
   previewCard: {
     alignItems: 'center',
@@ -215,20 +195,17 @@ export const styles = StyleSheet.create({
   },
   roomName: {
     color: '#10161F',
-    fontSize: 18,
-    fontWeight: '800',
+    fontWeight: FontWeight.extraBold,
     textAlign: 'center',
   },
   previewText: {
     color: '#6D7478',
-    fontSize: 14,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   centerMessage: {
     color: '#6D7478',
-    fontSize: 14,
-    lineHeight: 20,
+    lineHeight: LineHeight.bodySmall,
     textAlign: 'center',
   },
   primaryButton: {
@@ -244,7 +221,5 @@ export const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#ffffff',
-    fontSize: 15,
-    fontWeight: '700',
   },
 });

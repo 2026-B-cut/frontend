@@ -3,7 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 import { getMissionDateLabel, getMissionLocation } from '../active-data';
@@ -56,8 +56,8 @@ export function ActiveRouteRecommendation({
             <View style={styles.dayHeader}>
               <ScalePressable accessibilityRole="button" accessibilityLabel={`${group.date} ${isExpanded ? '접기' : '펼치기'}`} onPress={() => setExpandedDate((currentDate) => currentDate === group.date ? null : group.date)} pressGuard={false} pressedScale={0.99} style={styles.dayToggle}>
                 <Ionicons color={Brand[600]} name={isExpanded ? 'chevron-down' : 'chevron-forward'} size={24} />
-                <Text style={styles.dayTitle}>{`${groupsWithMissions.indexOf(group) + 1}일차`}</Text>
-                <Text style={styles.dayDate}>{getMissionDateLabel(group.date)}</Text>
+                <AppText variant="sectionTitle" style={styles.dayTitle}>{`${groupsWithMissions.indexOf(group) + 1}일차`}</AppText>
+                <AppText variant="label" style={styles.dayDate}>{getMissionDateLabel(group.date)}</AppText>
               </ScalePressable>
               {canRecommend && isExpanded ? (
                 <ScalePressable
@@ -68,7 +68,7 @@ export function ActiveRouteRecommendation({
                   pressedScale={0.96}
                   style={[styles.routeButton, (isDisabled || isAlreadyRecommended) && !isRecommending && styles.disabledButton]}>
                   {isRecommending ? <ActivityIndicator color={Brand[600]} size="small" /> : null}
-                  <Text style={styles.routeButtonText}>{isRecommending ? '추천 중' : '순서 수정'}</Text>
+                  <AppText variant="label" style={styles.routeButtonText}>{isRecommending ? '추천 중' : '순서 수정'}</AppText>
                 </ScalePressable>
               ) : null}
             </View>
@@ -77,8 +77,8 @@ export function ActiveRouteRecommendation({
                 {group.missions.map((mission) => (
                   <View key={mission.scheduleMissionId} style={styles.missionRow}>
                     <View style={styles.missionCopy}>
-                      <Text numberOfLines={1} style={styles.missionTitle}>{mission.title}</Text>
-                      <Text numberOfLines={1} style={styles.missionLocation}>{getMissionLocation(mission)}</Text>
+                      <AppText variant="sectionTitle" numberOfLines={1} style={styles.missionTitle}>{mission.title}</AppText>
+                      <AppText variant="label" numberOfLines={1} style={styles.missionLocation}>{getMissionLocation(mission)}</AppText>
                     </View>
                   </View>
                 ))}

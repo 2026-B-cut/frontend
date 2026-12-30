@@ -1,6 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+} from '@/constants/design';
 
 // 미션 참여 화면의 참여자 목록과 하단 액션 스타일입니다.
 export const styles = StyleSheet.create({
@@ -24,7 +27,6 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#8A9194',
-    fontSize: 13,
     marginTop: 12,
   },
   content: {
@@ -34,14 +36,10 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
     textAlign: 'center',
   },
   description: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 10,
     textAlign: 'center',
   },
@@ -58,8 +56,6 @@ export const styles = StyleSheet.create({
   leaderName: {
     color: '#10161F',
     flexShrink: 1,
-    fontSize: 12,
-    fontWeight: '500',
   },
   leaderBadge: {
     backgroundColor: Brand[200],
@@ -69,8 +65,7 @@ export const styles = StyleSheet.create({
   },
   leaderBadgeText: {
     color: Brand[400],
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   participantCard: {
     backgroundColor: '#F6F9FB',
@@ -82,7 +77,6 @@ export const styles = StyleSheet.create({
   },
   participantLabel: {
     color: '#8A9194',
-    fontSize: 14,
     marginBottom: 8,
   },
   memberRow: {
@@ -97,8 +91,7 @@ export const styles = StyleSheet.create({
   memberName: {
     color: '#10161F',
     flex: 1,
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   bottomAction: {
     backgroundColor: '#FFFFFF',
@@ -118,8 +111,6 @@ export const styles = StyleSheet.create({
   },
   startButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   disabledStartButtonText: {
     color: Brand[500],
@@ -138,15 +129,12 @@ export const styles = StyleSheet.create({
   },
   participationButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   passButtonText: {
     color: Brand[500],
   },
   message: {
     color: '#D06958',
-    fontSize: 13,
     marginTop: 18,
     textAlign: 'center',
   },

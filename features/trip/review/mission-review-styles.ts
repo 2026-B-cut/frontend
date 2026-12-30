@@ -1,6 +1,11 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+  Typography,
+} from '@/constants/design';
 
 // review 화면의 댓글·사진·입력 영역 스타일입니다.
 export const styles = StyleSheet.create({
@@ -23,8 +28,7 @@ export const styles = StyleSheet.create({
   title: {
     color: '#111111',
     flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
+    ...Typography.header,
     textAlign: 'center',
   },
   doneButton: {
@@ -45,7 +49,6 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#7D868C',
-    fontSize: 14,
   },
   readyWrap: {
     flex: 1,
@@ -54,8 +57,7 @@ export const styles = StyleSheet.create({
   },
   readyTitle: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
+    ...Typography.heading,
     left: 0,
     position: 'absolute',
     right: 0,
@@ -81,13 +83,12 @@ export const styles = StyleSheet.create({
   },
   memberName: {
     color: '#111820',
-    fontSize: 15,
-    fontWeight: '700',
+    ...Typography.cardTitle,
   },
   memberStatus: {
     color: '#A1A9AE',
-    fontSize: 12,
-    fontWeight: '800',
+    ...Typography.label,
+    fontWeight: FontWeight.extraBold,
   },
   memberReady: {
     color: Brand[500],
@@ -100,16 +101,15 @@ export const styles = StyleSheet.create({
   },
   readyGuideText: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 18,
+    ...Typography.body,
+    fontWeight: FontWeight.medium,
+    lineHeight: LineHeight.captionRelaxed,
     textAlign: 'center',
   },
   readyAutoText: {
     color: Brand[500],
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    ...Typography.body,
+    fontWeight: FontWeight.medium,
     marginTop: 32,
     textAlign: 'center',
   },
@@ -144,13 +144,13 @@ export const styles = StyleSheet.create({
   },
   progressTitle: {
     color: '#111820',
-    fontSize: 16,
-    fontWeight: '800',
+    ...Typography.listTitle,
+    fontWeight: FontWeight.extraBold,
   },
   timerText: {
     color: '#D86C59',
-    fontSize: 18,
-    fontWeight: '900',
+    ...Typography.subtitle,
+    fontWeight: FontWeight.black,
     marginTop: 6,
   },
   timerDangerText: {
@@ -161,7 +161,7 @@ export const styles = StyleSheet.create({
   },
   progressText: {
     color: '#5C737D',
-    fontSize: 13,
+    ...Typography.message,
     marginTop: 4,
   },
   photoCard: {
@@ -192,14 +192,10 @@ export const styles = StyleSheet.create({
   },
   transitionTitle: {
     color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '500',
     textAlign: 'center',
   },
   transitionDescription: {
     color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '500',
     marginTop: 3,
     textAlign: 'center',
   },
@@ -214,7 +210,7 @@ export const styles = StyleSheet.create({
   },
   anonymousLabel: {
     color: '#7D868C',
-    fontSize: 14,
+    ...Typography.text,
     marginTop: 10,
   },
   commentPanel: {
@@ -223,8 +219,8 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#111820',
-    fontSize: 18,
-    fontWeight: '800',
+    ...Typography.subtitle,
+    fontWeight: FontWeight.extraBold,
   },
   commentBubble: {
     alignItems: 'center',
@@ -253,19 +249,15 @@ export const styles = StyleSheet.create({
   },
   commentAuthor: {
     color: '#30363A',
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
     marginBottom: 2,
   },
   commentText: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
   },
   emptyText: {
     color: '#8A9194',
-    fontSize: 12,
   },
   emptyComments: {
     alignItems: 'center',
@@ -273,8 +265,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center', minHeight: 140
   },
   emptyTitle: {
-    color: '#10161F', fontSize: 14,
-    fontWeight: '600', marginBottom: 8
+    color: '#10161F',
+    marginBottom: 8,
   },
   inputPanel: {
     alignItems: 'center',
@@ -289,7 +281,6 @@ export const styles = StyleSheet.create({
     borderRadius: 999,
     color: '#111820',
     flex: 1,
-    fontSize: 14,
     height: 58,
     paddingLeft: 22,
     paddingRight: 58,
@@ -318,8 +309,8 @@ export const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '800',
+    ...Typography.button,
+    fontWeight: FontWeight.extraBold,
   },
   disabledButton: {
     opacity: 0.45,
@@ -329,7 +320,6 @@ export const styles = StyleSheet.create({
     backgroundColor: '#111820',
     borderRadius: 999,
     color: '#ffffff',
-    fontSize: 13,
     maxWidth: '90%',
     overflow: 'hidden',
     paddingHorizontal: 14,

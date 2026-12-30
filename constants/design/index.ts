@@ -10,6 +10,10 @@ export {
   FontFamily,
   FontWeight,
   LetterSpacing,
+  LineHeight,
+  TextSymbol,
+  TripHeadingSize,
   Typography,
+  avatarEmojiSize,
   type TypographyVariant,
 } from './typography';

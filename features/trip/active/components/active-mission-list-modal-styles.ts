@@ -1,6 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  FontWeight,
+  LineHeight,
+} from '@/constants/design';
 
 // active 여행 화면의 날짜별 미션 관리 모달 스타일입니다.
 export const styles = StyleSheet.create({
@@ -22,15 +26,12 @@ export const styles = StyleSheet.create({
   },
   panelTitle: {
     color: '#10161F',
-    fontSize: 18,
-    fontWeight: '700',
     marginBottom: 16,
   },
   missionListMessage: {
     color: Brand[500],
-    fontSize: 12,
-    fontWeight: '700',
-    lineHeight: 17,
+    fontWeight: FontWeight.bold,
+    lineHeight: LineHeight.caption,
     marginBottom: 12,
   },
   panelMissionList: {
@@ -42,13 +43,10 @@ export const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: '#2D3C43',
-    fontSize: 16,
-    fontWeight: '600',
   },
   emptyText: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 18,
+    lineHeight: LineHeight.captionRelaxed,
     marginTop: 4,
     textAlign: 'center',
   },
@@ -57,8 +55,7 @@ export const styles = StyleSheet.create({
   },
   missionDateTitle: {
     color: '#53626A',
-    fontSize: 13,
-    fontWeight: '800',
+    fontWeight: FontWeight.extraBold,
     marginBottom: 2,
   },
   emptyDateBox: {
@@ -69,8 +66,7 @@ export const styles = StyleSheet.create({
   },
   emptyDateText: {
     color: '#9AA3A8',
-    fontSize: 12,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   panelMissionItem: {
     backgroundColor: '#F4F7F8',
@@ -120,8 +116,7 @@ export const styles = StyleSheet.create({
   },
   dateEditorText: {
     color: '#53626A',
-    fontSize: 12,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
   selectedDateEditorText: {
     color: '#FFFFFF',
@@ -143,19 +138,13 @@ export const styles = StyleSheet.create({
   },
   panelMissionTitle: {
     color: '#10161F',
-    fontSize: 15,
-    fontWeight: '700',
   },
   panelMissionDescription: {
     color: '#8A9194',
-    fontSize: 12,
-    lineHeight: 17,
     marginTop: 5,
   },
   panelMissionStatus: {
     color: Brand[500],
-    fontSize: 11,
-    fontWeight: '700',
     marginTop: 6,
   },
 });

@@ -1,10 +1,11 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Modal, RefreshControl, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Modal, RefreshControl, ScrollView, View } from 'react-native';
 
 import { Brand } from '@/constants/design';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -168,19 +169,19 @@ export default function AdminAnnouncementsScreen() {
 
       {isLoading || isAdminAuthorized === null ? <ActivityIndicator color={Brand[400]} style={styles.message} /> : !isAdminAuthorized ? (
         <View style={styles.permissionState}>
-          <Text style={styles.permissionTitle}>운영자 권한이 필요해요.</Text>
-          <Text style={styles.permissionMessage}>일반 계정은 운영자 공지 관리 화면을 사용할 수 없습니다.</Text>
+          <AppText variant="subtitle" style={styles.permissionTitle}>운영자 권한이 필요해요.</AppText>
+          <AppText variant="body" style={styles.permissionMessage}>일반 계정은 운영자 공지 관리 화면을 사용할 수 없습니다.</AppText>
         </View>
       ) : (
         <FlatList
           contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding }]}
           data={items}
           keyExtractor={(item) => String(item.id)}
-          ListEmptyComponent={<Text style={styles.message}>{errorMessage || '등록된 공지가 없어요.'}</Text>}
+          ListEmptyComponent={<AppText variant="text" style={styles.message}>{errorMessage || '등록된 공지가 없어요.'}</AppText>}
           ListHeaderComponent={(
             <View style={styles.toolbar}>
-              <Text style={styles.count}>전체 {totalCount}개</Text>
-              <ScalePressable onPress={openCreate} pressedScale={0.98} style={styles.createButton}><Text style={styles.createButtonText}>공지 작성</Text></ScalePressable>
+              <AppText variant="message" style={styles.count}>전체 {totalCount}개</AppText>
+              <ScalePressable onPress={openCreate} pressedScale={0.98} style={styles.createButton}><AppText variant="sectionLabel" style={styles.createButtonText}>공지 작성</AppText></ScalePressable>
             </View>
           )}
           onEndReached={() => {
@@ -191,15 +192,15 @@ export default function AdminAnnouncementsScreen() {
           renderItem={({ item }) => (
             <View style={styles.card}>
               <View style={styles.cardHeader}>
-                <Text numberOfLines={2} style={styles.cardTitle}>{item.title}</Text>
-                <Text style={[styles.status, item.isPublished ? styles.published : styles.draft]}>{item.isPublished ? '게시됨' : '임시 저장'}</Text>
+                <AppText variant="listTitle" numberOfLines={2} style={styles.cardTitle}>{item.title}</AppText>
+                <AppText variant="status" style={[styles.status, item.isPublished ? styles.published : styles.draft]}>{item.isPublished ? '게시됨' : '임시 저장'}</AppText>
               </View>
-              <Text numberOfLines={3} style={styles.cardContent}>{item.content}</Text>
-              <Text style={styles.cardDate}>작성일 {formatDate(item.createdAt)} · 우선순위 {item.priority}</Text>
+              <AppText variant="bodySmall" numberOfLines={3} style={styles.cardContent}>{item.content}</AppText>
+              <AppText variant="date" style={styles.cardDate}>작성일 {formatDate(item.createdAt)} · 우선순위 {item.priority}</AppText>
               <View style={styles.actions}>
-                <ScalePressable onPress={() => openEdit(item)} pressedScale={0.98} style={styles.actionButton}><Text style={styles.actionButtonText}>수정</Text></ScalePressable>
-                <ScalePressable onPress={() => void togglePublished(item)} pressedScale={0.98} style={styles.actionButton}><Text style={styles.actionButtonText}>{item.isPublished ? '게시 취소' : '게시'}</Text></ScalePressable>
-                <ScalePressable onPress={() => remove(item)} pressedScale={0.98} style={[styles.actionButton, styles.deleteButton]}><Text style={[styles.actionButtonText, styles.deleteButtonText]}>삭제</Text></ScalePressable>
+                <ScalePressable onPress={() => openEdit(item)} pressedScale={0.98} style={styles.actionButton}><AppText variant="label" style={styles.actionButtonText}>수정</AppText></ScalePressable>
+                <ScalePressable onPress={() => void togglePublished(item)} pressedScale={0.98} style={styles.actionButton}><AppText variant="label" style={styles.actionButtonText}>{item.isPublished ? '게시 취소' : '게시'}</AppText></ScalePressable>
+                <ScalePressable onPress={() => remove(item)} pressedScale={0.98} style={[styles.actionButton, styles.deleteButton]}><AppText variant="label" style={[styles.actionButtonText, styles.deleteButtonText]}>삭제</AppText></ScalePressable>
               </View>
             </View>
           )}
@@ -212,26 +213,26 @@ export default function AdminAnnouncementsScreen() {
         <View style={styles.modalRoot}>
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{editing ? '공지 수정' : '공지 작성'}</Text>
+              <AppText variant="title" style={styles.modalTitle}>{editing ? '공지 수정' : '공지 작성'}</AppText>
               <ScalePressable accessibilityLabel="닫기" onPress={() => setIsModalVisible(false)} pressedScale={0.9} style={styles.closeButton}>
                 <MaterialCommunityIcons color="#53666D" name="close" size={24} />
               </ScalePressable>
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-              <Text style={styles.label}>제목</Text>
-              <TextInput maxLength={200} onChangeText={(title) => setForm((current) => ({ ...current, title }))} placeholder="공지 제목" style={styles.input} value={form.title} />
-              <Text style={styles.label}>내용</Text>
-              <TextInput multiline maxLength={20000} onChangeText={(content) => setForm((current) => ({ ...current, content }))} placeholder="공지 내용을 입력해주세요." style={[styles.input, styles.textArea]} textAlignVertical="top" value={form.content} />
-              <Text style={styles.label}>이미지 URL (선택)</Text>
-              <TextInput autoCapitalize="none" autoCorrect={false} onChangeText={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} placeholder="https://..." style={styles.input} value={form.imageUrl} />
-              <Text style={styles.label}>링크 URL (선택)</Text>
-              <TextInput autoCapitalize="none" autoCorrect={false} onChangeText={(linkUrl) => setForm((current) => ({ ...current, linkUrl }))} placeholder="https://..." style={styles.input} value={form.linkUrl} />
-              <Text style={styles.label}>우선순위 (0~10)</Text>
-              <TextInput keyboardType="number-pad" maxLength={2} onChangeText={(priority) => setForm((current) => ({ ...current, priority }))} style={styles.input} value={form.priority} />
+              <AppText variant="label" style={styles.label}>제목</AppText>
+              <AppTextInput localize={false} variant="textMedium" maxLength={200} onChangeText={(title) => setForm((current) => ({ ...current, title }))} placeholder="공지 제목" style={styles.input} value={form.title} />
+              <AppText variant="label" style={styles.label}>내용</AppText>
+              <AppTextInput localize={false} variant="textMedium" multiline maxLength={20000} onChangeText={(content) => setForm((current) => ({ ...current, content }))} placeholder="공지 내용을 입력해주세요." style={[styles.input, styles.textArea]} textAlignVertical="top" value={form.content} />
+              <AppText variant="label" style={styles.label}>이미지 URL (선택)</AppText>
+              <AppTextInput localize={false} variant="textMedium" autoCapitalize="none" autoCorrect={false} onChangeText={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} placeholder="https://..." style={styles.input} value={form.imageUrl} />
+              <AppText variant="label" style={styles.label}>링크 URL (선택)</AppText>
+              <AppTextInput localize={false} variant="textMedium" autoCapitalize="none" autoCorrect={false} onChangeText={(linkUrl) => setForm((current) => ({ ...current, linkUrl }))} placeholder="https://..." style={styles.input} value={form.linkUrl} />
+              <AppText variant="label" style={styles.label}>우선순위 (0~10)</AppText>
+              <AppTextInput localize={false} variant="textMedium" keyboardType="number-pad" maxLength={2} onChangeText={(priority) => setForm((current) => ({ ...current, priority }))} style={styles.input} value={form.priority} />
             </ScrollView>
             <View style={styles.modalActions}>
-              <ScalePressable disabled={isSaving} onPress={() => setIsModalVisible(false)} pressedScale={0.98} style={styles.cancelButton}><Text style={styles.cancelButtonText}>취소</Text></ScalePressable>
-              <ScalePressable disabled={isSaving} onPress={() => void save()} pressedScale={0.98} style={styles.saveButton}>{isSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.saveButtonText}>저장</Text>}</ScalePressable>
+              <ScalePressable disabled={isSaving} onPress={() => setIsModalVisible(false)} pressedScale={0.98} style={styles.cancelButton}><AppText variant="buttonSmall" style={styles.cancelButtonText}>취소</AppText></ScalePressable>
+              <ScalePressable disabled={isSaving} onPress={() => void save()} pressedScale={0.98} style={styles.saveButton}>{isSaving ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="buttonSmall" style={styles.saveButtonText}>저장</AppText>}</ScalePressable>
             </View>
           </View>
         </View>

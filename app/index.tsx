@@ -1,9 +1,13 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import {
@@ -144,9 +148,9 @@ export default function SplashScreen() {
           <Image source={splashMap} style={styles.logoMap} contentFit="contain" />
         </View>
         <View style={styles.retryGroup}>
-          <Text style={styles.retryMessage}>{restoreError}</Text>
+          <AppText localize={false} variant="body" style={styles.retryMessage}>{restoreError}</AppText>
           <Pressable onPress={() => setRetryCount((count) => count + 1)} style={styles.retryButton}>
-            <Text style={styles.retryButtonText}>다시 시도</Text>
+            <AppText localize={false} variant="buttonSmall" style={styles.retryButtonText}>다시 시도</AppText>
           </Pressable>
         </View>
       </View>
@@ -182,8 +186,6 @@ const styles = StyleSheet.create({
   },
   retryMessage: {
     color: '#8A9194',
-    fontSize: 14,
-    lineHeight: 21,
     textAlign: 'center',
   },
   retryButton: {
@@ -197,8 +199,7 @@ const styles = StyleSheet.create({
   },
   retryButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   logoText: {
     height: 42,
