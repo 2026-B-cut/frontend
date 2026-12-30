@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 
 import {
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -32,7 +33,7 @@ export function MissionCapturePermissionState({ bottomSafeInset, onClose, onRequ
     <View style={[styles.stateScreen, { paddingBottom: bottomSafeInset + Spacing.sectionBottom, paddingTop: topSafeInset + Spacing.xl }]}>
       <StatusBar hidden />
       <ScalePressable accessibilityLabel="닫기" onPress={onClose} pressedScale={0.86} style={styles.permissionCloseButton}>
-        <Ionicons color="#ffffff" name="close" size={34} />
+        <Ionicons color="#ffffff" name="close" size={IconSize.closeLarge} />
       </ScalePressable>
       <View style={styles.permissionContent}>
         <AppText variant="dialogTitle" style={styles.permissionTitle}>카메라 권한이 필요해요</AppText>

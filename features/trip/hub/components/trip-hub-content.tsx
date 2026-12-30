@@ -3,6 +3,7 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import {
   Brand,
+  Images,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -13,8 +14,6 @@ import { useTutorialTarget } from '@/components/tutorial-provider';
 import { ScheduleCard } from '@/features/trip/hub/components/schedule-card';
 import { styles } from '@/features/trip/hub/trip-hub-styles';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
-
-const birdIcon = require('@/assets/svg/active/3d_bird.svg');
 
 type TripHubContentProps = {
   activeDrag: { dragY: number; scheduleId: string } | null;
@@ -74,7 +73,7 @@ export function TripHubContent({
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + Spacing.scrollBottom }]} keyboardShouldPersistTaps="handled" removeClippedSubviews={false} scrollEnabled={!isEditing} showsVerticalScrollIndicator={false} style={styles.scrollArea}>
         <View style={styles.createCard}>
           <View style={styles.createTopRow}>
-            <Image source={birdIcon} style={styles.birdIcon} contentFit="contain" />
+            <Image source={Images.trip.bird} style={styles.birdIcon} contentFit="contain" />
             <View style={styles.createCopy}>
               <AppText variant="header" style={styles.createTitle}>여행을 떠나볼까요?</AppText>
               <AppText variant="caption" style={styles.createSubtitle}>여행 날짜와 동행자를 설정해요</AppText>

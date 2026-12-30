@@ -2,7 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  IconSize,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
@@ -55,7 +58,7 @@ export function ActiveRouteRecommendation({
           <View key={group.date} style={styles.dayCard}>
             <View style={styles.dayHeader}>
               <ScalePressable accessibilityRole="button" accessibilityLabel={`${group.date} ${isExpanded ? '접기' : '펼치기'}`} onPress={() => setExpandedDate((currentDate) => currentDate === group.date ? null : group.date)} pressGuard={false} pressedScale={0.99} style={styles.dayToggle}>
-                <Ionicons color={Brand[600]} name={isExpanded ? 'chevron-down' : 'chevron-forward'} size={24} />
+                <Ionicons color={Brand[600]} name={isExpanded ? 'chevron-down' : 'chevron-forward'} size={IconSize.lg} />
                 <AppText variant="sectionTitle" style={styles.dayTitle}>{`${groupsWithMissions.indexOf(group) + 1}일차`}</AppText>
                 <AppText variant="label" style={styles.dayDate}>{getMissionDateLabel(group.date)}</AppText>
               </ScalePressable>

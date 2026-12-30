@@ -3,14 +3,16 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
+import {
+  Images,
+  Size,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 
 import { ProfileAvatar } from '@/components/profile-avatar';
 
 import { styles } from '../styles';
-
-const splashText = require('@/assets/svg/logo_text.svg');
 
 type MainHeaderProps = {
   onOpenProfile: () => void;
@@ -26,7 +28,7 @@ export function MainHeader({ onLayout, onOpenProfile, profileEmoji, profileImage
   return (
     <View onLayout={onLayout} style={[styles.header, { paddingTop: topInset }]}>
       <View style={styles.logoButton}>
-        <Image source={splashText} style={styles.logoText} contentFit="contain" />
+        <Image source={Images.brand.logoText} style={styles.logoText} contentFit="contain" />
       </View>
       <Pressable
         accessibilityLabel="프로필"
@@ -34,7 +36,7 @@ export function MainHeader({ onLayout, onOpenProfile, profileEmoji, profileImage
         onPress={onOpenProfile}
         ref={profileTarget.ref}
         style={styles.profileButton}>
-        <ProfileAvatar profileImageUrl={profileImageUrl} profileEmoji={profileEmoji} size={56} />
+        <ProfileAvatar profileImageUrl={profileImageUrl} profileEmoji={profileEmoji} size={Size.avatarSmall} />
       </Pressable>
     </View>
   );

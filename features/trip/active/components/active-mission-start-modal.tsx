@@ -4,6 +4,7 @@ import { ActivityIndicator, Modal, View } from 'react-native';
 
 import {
   Brand,
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -48,7 +49,7 @@ export function ActiveMissionStartModal({
           <Image contentFit="fill" source={pendingMissionLevel.frame} style={styles.missionStartFrame} />
           <View style={styles.missionStartContent}>
             <AppText variant="title" numberOfLines={2} style={[styles.missionStartQuestion, { color: pendingMissionLevel.titleColor }]}>{pendingMission?.title ?? '미션'}</AppText>
-            {pendingMission?.emojiUrl ? <Image contentFit="contain" source={{ uri: pendingMission.emojiUrl }} style={styles.missionStartCardIcon} /> : <Ionicons color={pendingMissionLevel.titleColor} name="camera-outline" size={72} />}
+            {pendingMission?.emojiUrl ? <Image contentFit="contain" source={{ uri: pendingMission.emojiUrl }} style={styles.missionStartCardIcon} /> : <Ionicons color={pendingMissionLevel.titleColor} name="camera-outline" size={IconSize.camera} />}
 
             <AppText variant="body" numberOfLines={3} style={[styles.missionStartDescription, { color: pendingMissionLevel.accentColor }]}>{pendingMission?.description ?? '미션 설명이 아직 없습니다.'}</AppText>
             {missionStartMessage ? <AppText variant="sectionLabel" style={styles.missionStartMessage}>{missionStartMessage}</AppText> : null}

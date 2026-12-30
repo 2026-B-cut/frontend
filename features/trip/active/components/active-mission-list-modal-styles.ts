@@ -5,6 +5,7 @@ import {
   FontWeight,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -93,9 +94,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.full,
-    height: 36,
+    height: Size.iconButtonSmall,
     justifyContent: 'center',
-    width: 36,
+    width: Size.iconButtonSmall,
   },
   disabledButton: {
     opacity: 0.6,
@@ -110,7 +111,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.pill,
     justifyContent: 'center',
-    minHeight: 38,
+    minHeight: Size.compactButton,
     paddingHorizontal: Spacing.sm,
   },
   selectedDateEditorOption: {
@@ -126,14 +127,14 @@ export const styles = StyleSheet.create({
   panelMissionPhoto: {
     backgroundColor: '#E3E9EC',
     borderRadius: Radius.md,
-    height: 74,
-    width: 74,
+    height: Size.missionPhoto,
+    width: Size.missionPhoto,
   },
   panelMissionPhotoPlaceholder: {
     backgroundColor: '#E3E9EC',
     borderRadius: Radius.md,
-    height: 74,
-    width: 74,
+    height: Size.missionPhoto,
+    width: Size.missionPhoto,
   },
   panelMissionCopy: {
     flex: 1,

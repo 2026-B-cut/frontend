@@ -4,6 +4,9 @@ import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import {
   Brand,
+  IconSize,
+  Icons,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -18,8 +21,6 @@ import { styles } from '@/features/trip/review/mission-review-styles';
 import { getParamValue } from '@/features/trip/trip-data';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { getAuthItem } from '@/lib/auth-storage';
-
-const nextArrowIcon = require('@/assets/svg/active/next_arrow.svg');
 
 // 미션 review 화면의 댓글 UI와 결과 이동 화면을 담당합니다.
 export default function MissionReviewScreen() {
@@ -60,8 +61,8 @@ export default function MissionReviewScreen() {
         <TopBar
           onBack={goBackToTrip}
           rightContent={(
-            <ScalePressable accessibilityLabel="다음" onPress={goNext} pressedScale={0.9} style={[styles.doneButton, { width: 48 }]}>
-              <Image source={nextArrowIcon} style={styles.nextArrowIcon} contentFit="contain" />
+            <ScalePressable accessibilityLabel="다음" onPress={goNext} pressedScale={0.9} style={[styles.doneButton, { width: Size.headerAction }]}>
+              <Image source={Icons.trip.nextArrow} style={styles.nextArrowIcon} contentFit="contain" />
             </ScalePressable>
           )}
           title={session?.missionTitle ?? '미션'}
@@ -89,7 +90,7 @@ export default function MissionReviewScreen() {
               <Image source={{ uri: currentSubmission.imageUrl }} style={styles.photo} contentFit="cover" />
               {transitionSubmissionId === currentSubmission.id && transitionCountdown !== null ? (
                 <View style={styles.photoTransitionOverlay}>
-                  <View style={styles.transitionCheck}><Ionicons color="#FFFFFF" name="checkmark" size={18} /></View>
+                  <View style={styles.transitionCheck}><Ionicons color="#FFFFFF" name="checkmark" size={IconSize.sm} /></View>
                   <AppText variant="label" style={styles.transitionTitle}>모두 댓글 작성을 완료했어요!</AppText>
                   <AppText variant="label" style={styles.transitionDescription}>{transitionCountdown}초 뒤 다음 사진으로 넘어가요!</AppText>
                 </View>
@@ -104,7 +105,7 @@ export default function MissionReviewScreen() {
           <View style={styles.commentPanel}>
             {currentSubmission?.comments.length ? currentSubmission.comments.map((comment, index) => (
               <View key={`${comment.id}-${index}`} style={styles.commentBubble}>
-                <View style={styles.avatar}><Ionicons color="#FFFFFF" name="person" size={20} /></View>
+                <View style={styles.avatar}><Ionicons color="#FFFFFF" name="person" size={IconSize.md} /></View>
                 <View style={styles.commentCopy}>
                   <AppText variant="label" style={styles.commentAuthor}>{getUserLabel(index)}</AppText>
                   <AppText variant="label" style={styles.commentText}>{comment.content}</AppText>
@@ -124,7 +125,7 @@ export default function MissionReviewScreen() {
               value={commentText}
             />
             <ScalePressable accessibilityLabel="댓글 보내기" disabled={!commentText.trim() || hasCommentedCurrentPhoto || isSubmitting || isCommentExpired || !currentSubmission} onPress={handleSubmitComment} pressedScale={0.9} style={[styles.sendButton, (!commentText.trim() || hasCommentedCurrentPhoto || isSubmitting || isCommentExpired || !currentSubmission) && styles.sendButtonDisabled]}>
-              {isSubmitting ? <ActivityIndicator color="#ffffff" size="small" /> : <Ionicons color="#ffffff" name="paper-plane" size={20} />}
+              {isSubmitting ? <ActivityIndicator color="#ffffff" size="small" /> : <Ionicons color="#ffffff" name="paper-plane" size={IconSize.md} />}
             </ScalePressable>
           </View>
         </View>

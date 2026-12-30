@@ -4,8 +4,10 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -24,17 +26,17 @@ export const styles = StyleSheet.create({
     paddingBottom: Spacing[42],
   },
   homeLogoText: {
-    height: 42,
-    width: 119,
+    height: Size.logoHeight,
+    width: Size.logoWidth,
   },
   homeSubtitle: {
     color: '#70777B',
     marginTop: Spacing.lg,
   },
   homeLogoMap: {
-    height: 170,
+    height: Size.logoMapHeight,
     marginTop: Spacing.homeLogoTop,
-    width: 218,
+    width: Size.logoMapWidth,
   },
   homeBottomArea: {
     alignItems: 'center',
@@ -48,13 +50,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing.buttonGap,
     justifyContent: 'center',
-    minHeight: 44,
+    minHeight: Size.loginButtonHeight,
     paddingHorizontal: Spacing.xl,
     width: '95%',
   },
   homeKakaoIcon: {
-    height: 24,
-    width: 24,
+    height: IconSize.kakaoHome,
+    width: IconSize.kakaoHome,
   },
   homeKakaoText: {
     color: '#000000',
@@ -68,8 +70,8 @@ export const styles = StyleSheet.create({
   },
   homeDivider: {
     backgroundColor: '#676D70',
-    height: 17,
-    width: 1,
+    height: Size.homeDividerHeight,
+    width: Size.divider,
   },
   homeLinkText: {
     color: '#676D70',
@@ -83,7 +85,7 @@ export const styles = StyleSheet.create({
     paddingBottom: Spacing.contentBottom,
   },
   header: {
-    height: 48,
+    height: Size.header,
     justifyContent: 'center',
   },
   formArea: {
@@ -100,7 +102,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.input,
     borderWidth: 1.5,
     color: '#151A20',
-    minHeight: 49,
+    minHeight: Size.inputCompact,
     paddingHorizontal: Spacing.md,
   },
   passwordLabel: {
@@ -139,9 +141,9 @@ export const styles = StyleSheet.create({
     borderColor: '#8A9194',
     borderRadius: Radius.checkbox,
     borderWidth: 2,
-    height: 20,
+    height: Size.checkbox,
     justifyContent: 'center',
-    width: 20,
+    width: Size.checkbox,
   },
   checkedBox: {
     backgroundColor: '#8A9194',
@@ -156,7 +158,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.button,
     justifyContent: 'center',
     marginTop: Spacing.xxl,
-    minHeight: 63,
+    minHeight: Size.primaryButtonHeight,
   },
   disabledButton: {
     opacity: 0.65,
@@ -188,12 +190,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFE812',
     borderRadius: Radius.kakaoButton,
-    height: 56,
+    height: Size.kakaoButton,
     justifyContent: 'center',
-    width: 56,
+    width: Size.kakaoButton,
   },
   kakaoIcon: {
-    height: 22,
-    width: 22,
+    height: IconSize.kakaoSmall,
+    width: IconSize.kakaoSmall,
   },
 });

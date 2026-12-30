@@ -2,7 +2,10 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Modal, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  IconSize,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -43,14 +46,14 @@ export function ProfileDeleteAccountModal({
         <Pressable onPress={(event) => event.stopPropagation()} style={styles.deleteAccountModal}>
           <View style={styles.deleteAccountModalHeader}>
             <View style={styles.deleteAccountIcon}>
-              <MaterialCommunityIcons color="#C74444" name="account-remove-outline" size={25} />
+              <MaterialCommunityIcons color="#C74444" name="account-remove-outline" size={IconSize.menu} />
             </View>
             <Pressable
               accessibilityLabel="계정 탈퇴 안내 닫기"
               disabled={isSubmitting}
               onPress={onClose}
               style={styles.modalCloseButton}>
-              <MaterialCommunityIcons color="#697277" name="close" size={23} />
+              <MaterialCommunityIcons color="#697277" name="close" size={IconSize.timer} />
             </Pressable>
           </View>
 
@@ -84,7 +87,7 @@ export function ProfileDeleteAccountModal({
             <MaterialCommunityIcons
               color={hasAgreed ? Brand[500] : '#AAB5B8'}
               name={hasAgreed ? 'checkbox-marked' : 'checkbox-blank-outline'}
-              size={23}
+              size={IconSize.timer}
             />
             <AppText variant="caption" style={styles.agreementText}>위 내용을 확인했으며, 탈퇴에 동의합니다.</AppText>
           </Pressable>

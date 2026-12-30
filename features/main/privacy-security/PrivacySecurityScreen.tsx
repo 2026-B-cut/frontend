@@ -13,7 +13,9 @@ import {
 
 import {
   Brand,
+  IconSize,
   Radius,
+  Size,
   Spacing,
   Typography,
 } from '@/constants/design';
@@ -237,12 +239,12 @@ function PolicyRow({ document, onPress }: { document: LegalDocument; onPress: ()
   return (
     <ScalePressable accessibilityRole="button" onPress={onPress} pressedScale={0.98} style={styles.settingRow}>
       <View style={styles.settingIconWrap}>
-        <MaterialCommunityIcons color="#10161F" name="file-document-outline" size={25} />
+        <MaterialCommunityIcons color="#10161F" name="file-document-outline" size={IconSize.menu} />
       </View>
       <View style={styles.settingTextGroup}>
         <AppText variant="listLabel" style={styles.settingLabel}>{policyTitles[document.type]}</AppText>
       </View>
-      <MaterialCommunityIcons color="#8A9194" name="chevron-right" size={26} />
+      <MaterialCommunityIcons color="#8A9194" name="chevron-right" size={IconSize.setting} />
     </ScalePressable>
   );
 }
@@ -265,7 +267,7 @@ function PermissionRow({
   return (
     <View style={styles.settingRow}>
       <View style={styles.settingIconWrap}>
-        <MaterialCommunityIcons color="#10161F" name={icon} size={25} />
+        <MaterialCommunityIcons color="#10161F" name={icon} size={IconSize.menu} />
       </View>
       <View style={styles.settingTextGroup}>
         <AppText variant="listLabel" style={styles.settingLabel}>{label}</AppText>
@@ -343,21 +345,21 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 44,
+    height: Size.headerCompact,
     justifyContent: 'space-between',
   },
   backButton: {
     alignItems: 'flex-start',
-    height: 44,
+    height: Size.touchTarget,
     justifyContent: 'center',
-    width: 44,
+    width: Size.touchTarget,
   },
   headerTitle: {
     color: '#10161F',
     ...Typography.header,
   },
   headerSpacer: {
-    width: 44,
+    width: Size.touchTarget,
   },
   sectionTitle: {
     color: '#53666D',
@@ -371,15 +373,15 @@ const styles = StyleSheet.create({
   settingRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 72,
+    minHeight: Size.settingRowHeight,
     paddingVertical: Spacing[14],
   },
   settingIconWrap: {
     alignItems: 'center',
-    height: 25,
+    height: Size.menuIconSlot,
     justifyContent: 'center',
     marginRight: Spacing.md,
-    width: 25,
+    width: Size.menuIconSlot,
   },
   settingTextGroup: {
     flex: 1,
@@ -410,9 +412,9 @@ const styles = StyleSheet.create({
   },
   toggle: {
     borderRadius: Radius.full,
-    height: 28,
+    height: Size.toggleHeight,
     justifyContent: 'center',
-    width: 48,
+    width: Size.toggleWidth,
   },
   toggleOn: {
     backgroundColor: Brand[400],
@@ -423,10 +425,10 @@ const styles = StyleSheet.create({
   toggleThumb: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.full,
-    height: 22,
+    height: Size.toggleThumb,
     position: 'absolute',
     top: 3,
-    width: 22,
+    width: Size.toggleThumb,
   },
   toggleThumbOn: {
     right: 3,

@@ -5,10 +5,13 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
 import {
+  AspectRatio,
   Brand,
   FontWeight,
+  Images,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -21,37 +24,37 @@ import { getRequestErrorMessage } from '@/lib/auth-error';
 const onboardingSteps = [
   {
     description: '해당 카테고리의 지역만 활성화되고,\n이를 클릭하면 미션 카드가 나와요\n(현재 일정에 미션을 추가할 수도 있어요)',
-    image: require('@/assets/svg/onboarding/step1.svg'),
+    image: Images.onboarding.step1,
     title: '미션 카테고리 선택',
   },
   {
     description: '해당 카테고리의 지역만 활성화되고,\n이를 클릭하면 미션 카드가 나와요\n(현재 일정에 미션을 추가할 수도 있어요)',
-    image: require('@/assets/svg/onboarding/step2.svg'),
+    image: Images.onboarding.step2,
     title: '미션 카테고리 선택',
   },
   {
     description: '많은 미션들을 확인하거나 추가할 수 있고,\n담긴 미션 카드를 누르면\n곧바로 해당 미션을 수행할 수 있어요',
-    image: require('@/assets/svg/onboarding/step3.svg'),
+    image: Images.onboarding.step3,
     title: '일정에서 미션 관리',
   },
   {
     description: '많은 미션들을 확인하거나 추가할 수 있고,\n담긴 미션 카드를 누르면\n곧바로 해당 미션을 수행할 수 있어요',
-    image: require('@/assets/svg/onboarding/step4.svg'),
+    image: Images.onboarding.step4,
     title: '일정에서 미션 관리',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step5.svg'),
+    image: Images.onboarding.step5,
     title: '미션 피드백',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step6.svg'),
+    image: Images.onboarding.step6,
     title: '미션 피드백',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step7.svg'),
+    image: Images.onboarding.step7,
     title: '미션 피드백',
   },
 ] as const;
@@ -65,8 +68,8 @@ export default function MissionCategoryScreen() {
   const isHandlingStep = useRef(false);
   const currentStep = onboardingSteps[stepIndex];
   const isLastStep = stepIndex === onboardingSteps.length - 1;
-  const imageWidth = Math.min(Math.max(width * 0.46, 178), 210);
-  const imageHeight = imageWidth * (340 / 168);
+  const imageWidth = Math.min(Math.max(width * 0.46, Size.onboardingMin), Size.onboardingMax);
+  const imageHeight = imageWidth / AspectRatio.onboarding;
 
   useEffect(() => {
     let isActive = true;
@@ -283,8 +286,8 @@ const styles = StyleSheet.create({
   progressDot: {
     backgroundColor: '#D5E0E4',
     borderRadius: Radius.dot,
-    height: 4,
-    width: 4,
+    height: Size.dotSmall,
+    width: Size.dotSmall,
   },
   activeProgressDot: {
     backgroundColor: Brand[400],
@@ -296,7 +299,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     width: '100%',
   },

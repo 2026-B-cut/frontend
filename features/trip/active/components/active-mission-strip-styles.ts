@@ -3,7 +3,9 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  IconSize,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -45,17 +47,17 @@ export const styles = StyleSheet.create({
     borderColor: '#E7EAEB',
     borderRadius: Radius.xxl,
     borderWidth: 3,
-    height: 98,
+    height: Size.addTileHeight,
     justifyContent: 'center',
     shadowColor: '#000000',
     shadowOffset: { height: 3, width: 0 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
-    width: 80,
+    width: Size.addTileWidth,
   },
   addTileIcon: {
-    height: 20,
-    width: 20,
+    height: IconSize.missionAdd,
+    width: IconSize.missionAdd,
   },
   addTileText: {
     color: '#8A9194',
@@ -64,11 +66,11 @@ export const styles = StyleSheet.create({
   },
   photoTile: {
     alignItems: 'center',
-    height: 96,
+    height: Size.missionTileHeight,
     justifyContent: 'center',
     overflow: 'visible',
     transform: [{ rotate: '4deg' }],
-    width: 82,
+    width: Size.missionTileWidth,
   },
   blockedMissionTile: {
     opacity: 0.35,
@@ -79,10 +81,10 @@ export const styles = StyleSheet.create({
   photoTileInner: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.xl,
-    height: 86,
+    height: Size.tileInnerHeight,
     overflow: 'hidden',
     padding: Spacing.xxs,
-    width: 72,
+    width: Size.tileInnerWidth,
   },
   missionTileContent: {
     alignItems: 'center',
@@ -98,7 +100,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#C3D2D7',
   },
   missionTileIcon: {
-    height: 58,
-    width: 58,
+    height: IconSize.missionTile,
+    width: IconSize.missionTile,
   },
 });

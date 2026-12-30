@@ -5,6 +5,7 @@ import {
   Brand,
   FontWeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -223,9 +224,9 @@ const styles = StyleSheet.create({
   },
   monthButton: {
     alignItems: 'center',
-    height: 32,
+    height: Size.monthButton,
     justifyContent: 'center',
-    width: 32,
+    width: Size.monthButton,
   },
   monthButtonText: {
     color: '#10161F',
@@ -247,11 +248,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     marginTop: Spacing.xxs,
-    minHeight: 264,
+    minHeight: Size.calendarMinHeight,
   },
   dayCell: {
     alignItems: 'center',
-    height: 48,
+    height: Size.dayCell,
     justifyContent: 'center',
     width: '14.2%',
   },
@@ -290,7 +291,7 @@ const styles = StyleSheet.create({
   confirmButton: {
     alignItems: 'center',
     borderRadius: Radius.buttonLarge,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     marginTop: Spacing.actionGap,
   },

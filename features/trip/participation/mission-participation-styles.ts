@@ -4,6 +4,7 @@ import {
   Brand,
   FontWeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -14,13 +15,13 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   closeHeader: {
-    height: 60,
+    height: Size.closeHeaderHeight,
   },
   closeButton: {
     alignItems: 'center',
-    height: 42,
+    height: Size.controlMedium,
     justifyContent: 'center',
-    width: 42,
+    width: Size.controlMedium,
   },
   centerState: {
     alignItems: 'center',
@@ -52,7 +53,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing[13],
     marginTop: Spacing.leaderCardTop,
-    minHeight: 59,
+    minHeight: Size.leaderCardMinHeight,
     paddingHorizontal: Spacing.cardPadding,
   },
   leaderName: {
@@ -85,7 +86,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: Spacing[13],
-    minHeight: 68,
+    minHeight: Size.memberRowHeight,
   },
   lastMemberRow: {
     marginBottom: Spacing.none,
@@ -102,7 +103,7 @@ export const styles = StyleSheet.create({
   startButton: {
     alignItems: 'center',
     borderRadius: Radius.pill,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
   },
   enabledStartButton: {
@@ -120,7 +121,7 @@ export const styles = StyleSheet.create({
   participationButton: {
     alignItems: 'center',
     borderRadius: Radius.pill,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
   },
   participateButton: {

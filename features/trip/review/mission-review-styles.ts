@@ -1,10 +1,12 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   FontWeight,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   Typography,
 } from '@/constants/design';
@@ -23,9 +25,9 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: 'center',
-    height: 42,
+    height: Size.controlMedium,
     justifyContent: 'center',
-    width: 42,
+    width: Size.controlMedium,
   },
   title: {
     color: '#111111',
@@ -35,13 +37,13 @@ export const styles = StyleSheet.create({
   },
   doneButton: {
     alignItems: 'center',
-    height: 42,
+    height: Size.controlMedium,
     justifyContent: 'center',
-    width: 42
+    width: Size.controlMedium
   },
   nextArrowIcon: {
-    height: 14,
-    width: 18,
+    height: Size.nextArrowHeight,
+    width: Size.nextArrowWidth,
   },
   centerState: {
     alignItems: 'center',
@@ -126,15 +128,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: Spacing.xs,
-    height: 27,
+    height: Size.pageDotsHeight,
     justifyContent: 'center',
     paddingTop: Spacing.xxs
   },
   pageDot: {
     backgroundColor: '#D0D3D5',
     borderRadius: Radius.full,
-    height: 8,
-    width: 8
+    height: Size.pageDot,
+    width: Size.pageDot
   },
   pageDotActive: {
     backgroundColor: Brand[300]
@@ -187,10 +189,10 @@ export const styles = StyleSheet.create({
     borderColor: '#FFFFFF',
     borderRadius: Radius.full,
     borderWidth: 2,
-    height: 30,
+    height: Size.smallBadge,
     justifyContent: 'center',
     marginBottom: Spacing.sm,
-    width: 30,
+    width: Size.smallBadge,
   },
   transitionTitle: {
     color: '#FFFFFF',
@@ -206,7 +208,7 @@ export const styles = StyleSheet.create({
     width: '62%',
   },
   photo: {
-    aspectRatio: 3 / 4,
+    aspectRatio: AspectRatio.portrait,
     borderRadius: Radius.xl,
     width: '90%',
   },
@@ -231,7 +233,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.xl,
     flexDirection: 'row',
     maxWidth: '96%',
-    minHeight: 58,
+    minHeight: Size.commentMinHeight,
     paddingHorizontal: Spacing[14],
     paddingVertical: Spacing.xs,
   },
@@ -239,11 +241,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#D7DADD',
     borderRadius: Radius.full,
-    height: 35,
+    height: Size.memberAvatar,
     justifyContent: 'center',
     marginRight: Spacing.sm,
     overflow: 'hidden',
-    width: 35
+    width: Size.memberAvatar
   },
   commentCopy: {
     flexShrink: 1,
@@ -264,7 +266,7 @@ export const styles = StyleSheet.create({
   emptyComments: {
     alignItems: 'center',
     flex: 1,
-    justifyContent: 'center', minHeight: 140
+    justifyContent: 'center', minHeight: Size.emptyCommentsMinHeight
   },
   emptyTitle: {
     color: '#10161F',
@@ -283,7 +285,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     color: '#111820',
     flex: 1,
-    height: 58,
+    height: Size.inputHeight,
     paddingLeft: Spacing[22],
     paddingRight: Spacing.reviewInputRight,
   },
@@ -291,12 +293,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[300],
     borderRadius: Radius.full,
-    height: 38,
+    height: Size.compactButton,
     justifyContent: 'center',
     position: 'absolute',
     right: 42,
     top: 18,
-    width: 38,
+    width: Size.compactButton,
   },
   sendButtonDisabled: {
     backgroundColor: '#E1EAEE',
@@ -306,7 +308,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Brand[400],
     borderRadius: Radius.button,
     justifyContent: 'center',
-    minHeight: 52,
+    minHeight: Size.primaryButtonSmall,
     paddingHorizontal: Spacing.buttonHorizontal,
   },
   primaryButtonText: {

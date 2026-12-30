@@ -2,6 +2,9 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
+import {
+  IconSize,
+} from '@/constants/design';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
 
@@ -19,7 +22,7 @@ export function ProfileEditHeader({ contentMaxWidth, onBack }: ProfileEditHeader
         onBack={onBack}
         rightContent={(
           <ScalePressable accessibilityLabel="설정" onPress={() => {}} pressedScale={0.9} style={styles.iconButton}>
-            <MaterialCommunityIcons color="#141820" name="cog-outline" size={25} />
+            <MaterialCommunityIcons color="#141820" name="cog-outline" size={IconSize.menu} />
           </ScalePressable>
         )}
         title="프로필 편집"

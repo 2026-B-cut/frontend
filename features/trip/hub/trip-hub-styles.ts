@@ -3,8 +3,10 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
   Typography,
@@ -25,14 +27,14 @@ export const styles = StyleSheet.create({
   topBar: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 48,
+    height: Size.header,
     justifyContent: 'space-between',
   },
   backButton: {
     alignItems: 'flex-start',
-    height: 48,
+    height: Size.headerAction,
     justifyContent: 'center',
-    width: 48,
+    width: Size.headerAction,
   },
   backIcon: {
     color: '#10161F',
@@ -46,12 +48,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   topSpacer: {
-    width: 48,
+    width: Size.headerAction,
   },
   createCard: {
     backgroundColor: Brand[50],
     borderRadius: Radius.cardLarge,
-    minHeight: 174,
+    minHeight: Size.createCardMinHeight,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing[18],
   },
@@ -63,8 +65,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing[18],
   },
   birdIcon: {
-    height: 88,
-    width: 88,
+    height: IconSize.bird,
+    width: IconSize.bird,
   },
   createCopy: {
     flex: 1,
@@ -84,7 +86,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'stretch',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 46,
+    height: Size.createButtonHeight,
     justifyContent: 'center',
   },
   createButtonText: {
@@ -96,7 +98,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: Spacing.contentTop,
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   sectionTitle: {
     color: '#000000',
@@ -110,9 +112,9 @@ export const styles = StyleSheet.create({
   moreButton: {
     alignItems: 'center',
     alignSelf: 'center',
-    height: 30,
+    height: Size.moreButtonHeight,
     justifyContent: 'center',
-    minWidth: 26,
+    minWidth: Size.moreButtonMinWidth,
     paddingTop: Spacing.none,
   },
   moreIcon: {
@@ -140,16 +142,16 @@ export const styles = StyleSheet.create({
     zIndex: 10,
   },
   crownBadge: {
-    height: 15,
+    height: Size.crownBadge,
     marginLeft: Spacing.xs,
-    width: 15,
+    width: Size.crownBadge,
   },
   scheduleCard: {
     alignItems: 'center',
     backgroundColor: Brand[50],
     borderRadius: Radius.card,
     flexDirection: 'row',
-    minHeight: 88,
+    minHeight: Size.scheduleCardMinHeight,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.lg,
   },
@@ -173,9 +175,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[200],
     borderRadius: Radius.lgPlus,
-    height: 48,
+    height: Size.scheduleThumbnail,
     justifyContent: 'center',
-    width: 48,
+    width: Size.scheduleThumbnail,
   },
   scheduleThumbText: {
     color: Brand[600],
@@ -207,9 +209,9 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.md,
   },
   galleryIcon: {
-    height: 22,
+    height: IconSize.gallery,
     marginLeft: Spacing.md,
-    width: 22,
+    width: IconSize.gallery,
   },
   editActions: {
     alignItems: 'center',
@@ -222,8 +224,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFF0EC',
     borderRadius: Radius.pill,
     justifyContent: 'center',
-    minHeight: 38,
-    minWidth: 58,
+    minHeight: Size.compactButton,
+    minWidth: Size.deleteMinWidth,
     paddingHorizontal: Spacing.sm,
   },
   deletePillText: {
@@ -232,9 +234,9 @@ export const styles = StyleSheet.create({
   },
   dragHandleBox: {
     alignItems: 'center',
-    height: 44,
+    height: Size.dragHandleHeight,
     justifyContent: 'center',
-    width: 34,
+    width: Size.dragHandleWidth,
   },
   dragHandle: {
     color: '#9AA1A5',

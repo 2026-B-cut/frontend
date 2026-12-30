@@ -2,6 +2,7 @@ import { PropsWithChildren, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import {
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { GuardedTouchableOpacity as TouchableOpacity } from '@/components/guarded-pressable';
@@ -23,7 +24,7 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
         activeOpacity={0.8}>
         <IconSymbol
           name="chevron.right"
-          size={18}
+          size={IconSize.sm}
           weight="medium"
           color={theme === 'light' ? Colors.light.icon : Colors.dark.icon}
           style={{ transform: [{ rotate: isOpen ? '90deg' : '0deg' }] }}

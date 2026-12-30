@@ -7,7 +7,9 @@ import { AppText } from '@/components/ui/app-text';
 import {
   Brand,
   FontWeight,
+  Images,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -22,12 +24,9 @@ import {
 } from '@/lib/auth-api';
 import { getPersistentAuthItem } from '@/lib/auth-storage';
 
-const splashText = require('@/assets/svg/logo_text.svg');
-const splashMap = require('@/assets/svg/splash_map.svg');
-const welcomeImage = require('@/assets/svg/main/sig_home.svg');
 const MIN_SPLASH_DURATION = 1000;
 
-void Image.loadAsync(welcomeImage).catch(() => undefined);
+void Image.loadAsync(Images.home.mascot).catch(() => undefined);
 
 function waitForMinimumSplash(startedAt: number) {
   const remaining = MIN_SPLASH_DURATION - (Date.now() - startedAt);
@@ -146,8 +145,8 @@ export default function SplashScreen() {
     return (
       <View style={[styles.container, { paddingBottom: bottomSafeInset }]}>
         <View style={styles.brandGroup}>
-          <Image source={splashText} style={styles.logoText} contentFit="contain" />
-          <Image source={splashMap} style={styles.logoMap} contentFit="contain" />
+          <Image source={Images.brand.logoText} style={styles.logoText} contentFit="contain" />
+          <Image source={Images.brand.splashMap} style={styles.logoMap} contentFit="contain" />
         </View>
         <View style={styles.retryGroup}>
           <AppText localize={false} variant="body" style={styles.retryMessage}>{restoreError}</AppText>
@@ -162,8 +161,8 @@ export default function SplashScreen() {
   return (
     <View style={[styles.container, { paddingBottom: bottomSafeInset }]}>
       <View style={styles.brandGroup}>
-        <Image source={splashText} style={styles.logoText} contentFit="contain" />
-        <Image source={splashMap} style={styles.logoMap} contentFit="contain" />
+        <Image source={Images.brand.logoText} style={styles.logoText} contentFit="contain" />
+        <Image source={Images.brand.splashMap} style={styles.logoMap} contentFit="contain" />
       </View>
     </View>
   );
@@ -195,7 +194,7 @@ const styles = StyleSheet.create({
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
     marginTop: Spacing.actionGap,
-    minWidth: 132,
+    minWidth: Size.retryButtonMinWidth,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.sm,
   },
@@ -204,11 +203,11 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.semiBold,
   },
   logoText: {
-    height: 42,
-    width: 119,
+    height: Size.logoHeight,
+    width: Size.logoWidth,
   },
   logoMap: {
-    height: 170,
-    width: 218,
+    height: Size.logoMapHeight,
+    width: Size.logoMapWidth,
   },
 });

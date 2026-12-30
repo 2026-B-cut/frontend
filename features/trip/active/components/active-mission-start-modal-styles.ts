@@ -2,8 +2,10 @@ import { StyleSheet } from 'react-native';
 
 import {
   FontWeight,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -17,7 +19,7 @@ export const styles = StyleSheet.create({
   missionStartDialog: {
     borderTopLeftRadius: Radius.sheet,
     borderTopRightRadius: Radius.sheet,
-    minHeight: 450,
+    minHeight: Size.missionDialogMinHeight,
     overflow: 'hidden',
     paddingBottom: Spacing.panelPadding,
     paddingHorizontal: Spacing.lg,
@@ -41,9 +43,9 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
   missionStartCardIcon: {
-    height: 150,
+    height: IconSize.missionStart,
     marginVertical: Spacing.sm,
-    width: 150,
+    width: IconSize.missionStart,
   },
   missionStartQuestion: {
     lineHeight: LineHeight.chip,
@@ -52,7 +54,7 @@ export const styles = StyleSheet.create({
   missionStartDescription: {
     fontWeight: FontWeight.medium,
     marginTop: Spacing.xs,
-    maxWidth: 320,
+    maxWidth: Size.missionDescriptionMaxWidth,
     textAlign: 'center',
   },
   missionStartMessage: {
@@ -64,7 +66,7 @@ export const styles = StyleSheet.create({
   missionStartButton: {
     alignItems: 'center',
     borderRadius: Radius.pill,
-    height: 55,
+    height: Size.missionStartButtonHeight,
     justifyContent: 'center',
     marginTop: Spacing[28],
     width: '100%',

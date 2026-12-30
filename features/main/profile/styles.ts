@@ -4,9 +4,11 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  IconSize,
   LetterSpacing,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   Typography,
 } from '@/constants/design';
@@ -29,20 +31,20 @@ export const styles = StyleSheet.create({
   profileSection: {
     alignItems: 'center',
     backgroundColor: '#ffffff',
-    minHeight: 326,
+    minHeight: Size.profileMinHeight,
   },
   header: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 44,
+    height: Size.headerCompact,
     justifyContent: 'space-between',
     width: '100%',
   },
   iconButton: {
     alignItems: 'center',
-    height: 44,
+    height: Size.touchTarget,
     justifyContent: 'center',
-    width: 44,
+    width: Size.touchTarget,
   },
   headerTitle: {
     color: '#10161F',
@@ -53,20 +55,20 @@ export const styles = StyleSheet.create({
     marginTop: Spacing[35],
   },
   avatarButton: {
-    height: 110,
+    height: Size.profileAvatar,
     position: 'relative',
-    width: 110,
+    width: Size.profileAvatar,
   },
   editBadge: {
     alignItems: 'center',
     backgroundColor: '#CECECE',
     borderRadius: Radius.full,
     bottom: 5,
-    height: 30,
+    height: Size.smallBadge,
     justifyContent: 'center',
     position: 'absolute',
     right: 0,
-    width: 30,
+    width: Size.smallBadge,
   },
   username: {
     color: '#10161F',
@@ -79,7 +81,7 @@ export const styles = StyleSheet.create({
   accountLoadingState: {
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 260,
+    minHeight: Size.accountLoadingMinHeight,
   },
   accountLoadingText: {
     color: '#8A9194',
@@ -101,7 +103,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    minHeight: 72,
+    minHeight: Size.settingRowHeight,
     paddingVertical: Spacing[14],
   },
   accountRowLabel: {
@@ -129,7 +131,7 @@ export const styles = StyleSheet.create({
   menuRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 75,
+    height: Size.menuRowHeight,
     justifyContent: 'space-between',
   },
   menuLeft: {
@@ -142,7 +144,7 @@ export const styles = StyleSheet.create({
   },
   menuDivider: {
     backgroundColor: '#E7ECEE',
-    height: 1,
+    height: Size.divider,
     marginVertical: Spacing.xs,
   },
   deleteAccountText: {
@@ -164,7 +166,7 @@ export const styles = StyleSheet.create({
   deleteAccountModal: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.modal,
-    maxWidth: 390,
+    maxWidth: Size.deleteModalMaxWidth,
     padding: Spacing.xl,
     width: '100%',
   },
@@ -177,9 +179,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFF1F0',
     borderRadius: Radius.full,
-    height: 46,
+    height: IconSize.deleteAccount,
     justifyContent: 'center',
-    width: 46,
+    width: IconSize.deleteAccount,
   },
   deleteAccountModalTitle: {
     color: '#10161F',
@@ -205,14 +207,14 @@ export const styles = StyleSheet.create({
   deletedDataItem: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 25,
+    minHeight: Size.deletedRowHeight,
   },
   deletedDataBullet: {
     backgroundColor: Brand[400],
     borderRadius: Radius.full,
-    height: 4,
+    height: Size.dotSmall,
     marginRight: Spacing[9],
-    width: 4,
+    width: Size.dotSmall,
   },
   deletedDataText: {
     color: '#252B30',
@@ -228,7 +230,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     marginTop: Spacing[17],
-    minHeight: 28,
+    minHeight: Size.agreementRowHeight,
   },
   agreementText: {
     color: '#3E494D',
@@ -246,7 +248,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F1F5F6',
     borderRadius: Radius.deleteButton,
     flex: 1,
-    height: 50,
+    height: Size.buttonMedium,
     justifyContent: 'center',
   },
   cancelDeleteButtonText: {
@@ -257,7 +259,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#C74444',
     borderRadius: Radius.deleteButton,
     flex: 1,
-    height: 50,
+    height: Size.buttonMedium,
     justifyContent: 'center',
   },
   disabledDeleteButton: {
@@ -277,9 +279,9 @@ export const styles = StyleSheet.create({
   },
   modalCloseButton: {
     alignItems: 'center',
-    height: 32,
+    height: Size.modalCloseButton,
     justifyContent: 'center',
-    width: 32,
+    width: Size.modalCloseButton,
   },
   modalDescription: {
     color: '#6E767B',
@@ -295,7 +297,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: Spacing[10],
-    minHeight: 54,
+    minHeight: Size.languageRowHeight,
     paddingHorizontal: Spacing.md,
   },
   selectedLanguageOption: {

@@ -1,7 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  IconSize,
   LineHeight,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -31,8 +33,8 @@ export const styles = StyleSheet.create({
     lineHeight: LineHeight.tripTitle,
   },
   creatorCrown: {
-    height: 20,
-    width: 20,
+    height: IconSize.crown,
+    width: IconSize.crown,
   },
   companionsText: {
     color: '#8A9194',
@@ -46,12 +48,12 @@ export const styles = StyleSheet.create({
   },
   settingsButton: {
     alignItems: 'center',
-    height: 44,
+    height: Size.touchTarget,
     justifyContent: 'center',
-    width: 44,
+    width: Size.touchTarget,
   },
   headerIcon: {
-    height: 20,
-    width: 20,
+    height: IconSize.md,
+    width: IconSize.md,
   },
 });

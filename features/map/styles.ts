@@ -3,8 +3,10 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
   Typography,
@@ -18,23 +20,23 @@ export const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 48,
+    height: Size.header,
     justifyContent: 'space-between',
     marginBottom: Spacing.headerBottom,
     width: '100%',
   },
   backButton: {
     alignItems: 'flex-start',
-    height: 44,
+    height: Size.touchTarget,
     justifyContent: 'center',
-    width: 48,
+    width: Size.headerAction,
   },
   backIcon: {
     color: '#202124',
     ...TextSymbol.backLarge,
   },
   headerSpacer: {
-    width: 48,
+    width: Size.headerAction,
   },
   title: {
     color: '#10161F',
@@ -61,7 +63,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     gap: Spacing.buttonGap,
     justifyContent: 'center',
-    minHeight: 38,
+    minHeight: Size.compactButton,
     paddingHorizontal: Spacing[13],
     shadowColor: '#000000',
     shadowOffset: { height: 3, width: 0 },
@@ -72,8 +74,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Brand[400],
   },
   categoryIcon: {
-    height: 24,
-    width: 24,
+    height: IconSize.mapTheme,
+    width: IconSize.mapTheme,
   },
   categoryLabel: {
     color: Brand[900],
@@ -148,7 +150,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.cardSmall,
     gap: Spacing[7],
     left: '50%',
-    minWidth: 156,
+    minWidth: Size.mapStatusMinWidth,
     paddingHorizontal: Spacing[14],
     paddingVertical: Spacing[10],
     position: 'absolute',
@@ -209,8 +211,8 @@ export const styles = StyleSheet.create({
   pageDot: {
     backgroundColor: 'rgba(255, 255, 255, 0.62)',
     borderRadius: Radius.full,
-    height: 8,
-    width: 8,
+    height: Size.pageDot,
+    width: Size.pageDot,
   },
   activeDot: {
     backgroundColor: '#ffffff',
@@ -229,7 +231,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.xxl,
     flex: 1,
     justifyContent: 'center',
-    minHeight: 65,
+    minHeight: Size.overlayButtonHeight,
     paddingHorizontal: Spacing.buttonHorizontal,
   },
   overlayButtonText: {

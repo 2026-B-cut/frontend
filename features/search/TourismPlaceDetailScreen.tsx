@@ -1,6 +1,8 @@
 // 검색 결과에서 선택한 관광지 상세 화면입니다.
 import {
   Brand,
+  IconSize,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -62,7 +64,7 @@ function EventInfoRow({
 }) {
   return (
     <View style={styles.eventInfoRow}>
-      <MaterialCommunityIcons color="#B7C0C4" name={icon} size={19} />
+      <MaterialCommunityIcons color="#B7C0C4" name={icon} size={IconSize.detail} />
       <AppText variant="body" style={styles.eventInfoText}>{children}</AppText>
     </View>
   );
@@ -95,9 +97,9 @@ function MissionRecommendationCard({
 }) {
   const isRecommendation = 'mission_id' in mission;
   const { width } = useResponsiveLayout();
-  const cardWidth = Math.min(width * 0.84, 344);
+  const cardWidth = Math.min(width * Size.frameWidthFraction, Size.frameMaxWidth);
   const cardHeight = cardWidth / MISSION_FRAME_ASPECT_RATIO;
-  const cardVisualGap = Spacing.xs - cardWidth * (42 / 164);
+  const cardVisualGap = Spacing.xs - cardWidth * (42 / Size.frameSourceWidth);
   const missionData = isRecommendation ? {
     description: mission.description,
     iconUrl: getMissionImageUrl(mission.emoji_url),

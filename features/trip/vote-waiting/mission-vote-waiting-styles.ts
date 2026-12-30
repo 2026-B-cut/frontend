@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import {
   FontWeight,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -21,25 +22,25 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
   pinkEffect: {
-    height: 375,
+    height: Size.pinkEffectHeight,
     left: -8,
     position: 'absolute',
     top: 165,
-    width: 270,
+    width: Size.pinkEffectWidth,
   },
   yellowEffect: {
-    height: 650,
+    height: Size.yellowEffectLargeHeight,
     position: 'absolute',
     right: -90,
     top: 120,
-    width: 550,
+    width: Size.yellowEffectLargeWidth,
   },
   blueEffect: {
     bottom: 72,
-    height: 386,
+    height: Size.blueEffectHeight,
     left: -20,
     position: 'absolute',
-    width: 303,
+    width: Size.blueEffectWidth,
   },
   copy: {
     bottom: 118,

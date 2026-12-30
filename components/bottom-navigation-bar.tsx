@@ -5,7 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   Brand,
+  IconSize,
+  Icons,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -25,8 +28,8 @@ const navItems: {
   {
     accessibilityLabel: '홈',
     href: '/main',
-    icon: require('@/assets/svg/navigation_bar/home.svg'),
-    filledIcon: require('@/assets/svg/navigation_bar/home_filled.svg'),
+    icon: Icons.navigation.home,
+    filledIcon: Icons.navigation.homeFilled,
     match: ['/main'],
     tutorialId: 'home-nav',
     type: 'standard',
@@ -34,8 +37,8 @@ const navItems: {
   {
     accessibilityLabel: '지도',
     href: '/map',
-    icon: require('@/assets/svg/navigation_bar/map.svg'),
-    filledIcon: require('@/assets/svg/navigation_bar/map_filled.svg'),
+    icon: Icons.navigation.map,
+    filledIcon: Icons.navigation.mapFilled,
     match: ['/mission/detail', '/mission/locked', '/map', '/map/district'],
     tutorialId: 'mission-nav',
     type: 'standard',
@@ -43,23 +46,23 @@ const navItems: {
   {
     accessibilityLabel: '검색',
     href: '/search',
-    icon: require('@/assets/svg/navigation_bar/search.svg'),
+    icon: Icons.navigation.search,
     match: ['/search'],
     type: 'search',
   },
   {
     accessibilityLabel: '일정',
     href: '/trip/hub',
-    icon: require('@/assets/svg/navigation_bar/calendar.svg'),
-    filledIcon: require('@/assets/svg/navigation_bar/calendar_filled.svg'),
+    icon: Icons.navigation.calendar,
+    filledIcon: Icons.navigation.calendarFilled,
     match: ['/trip', '/trip/hub', '/trip/invite', '/trip/active', '/trip/after', '/trip/result'],
     type: 'standard',
   },
   {
     accessibilityLabel: '프로필',
     href: '/main/profile',
-    icon: require('@/assets/svg/navigation_bar/profile.svg'),
-    filledIcon: require('@/assets/svg/navigation_bar/profile_filled.svg'),
+    icon: Icons.navigation.profile,
+    filledIcon: Icons.navigation.profileFilled,
     match: ['/main/profile', '/main/profile-edit'],
     tutorialId: 'profile-nav',
     type: 'standard',
@@ -74,9 +77,9 @@ export function BottomNavigationBar() {
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const bottomInset = Math.max(insets.bottom, 0);
-  const homeTarget = useTutorialTarget('home-nav', { height: 44, offsetY: 26, width: 44 });
-  const missionTarget = useTutorialTarget('mission-nav', { height: 44, offsetY: 26, width: 44 });
-  const profileTarget = useTutorialTarget('profile-nav', { height: 44, offsetY: 26, width: 44 });
+  const homeTarget = useTutorialTarget('home-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
+  const missionTarget = useTutorialTarget('mission-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
+  const profileTarget = useTutorialTarget('profile-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
 
   if (hiddenPathnames.includes(pathname)) {
     return null;
@@ -130,7 +133,7 @@ export function BottomNavigationBar() {
   );
 }
 
-export const BOTTOM_NAVIGATION_RESERVED_HEIGHT = 52;
+export const BOTTOM_NAVIGATION_RESERVED_HEIGHT = Size.navigationHeight;
 
 const styles = StyleSheet.create({
   wrapper: {
@@ -145,34 +148,34 @@ const styles = StyleSheet.create({
   },
   item: {
     alignItems: 'center',
-    height: 58,
+    height: Size.navigationItemHeight,
     justifyContent: 'center',
-    width: 48,
+    width: Size.navigationItemWidth,
   },
   searchItem: {
     transform: [{ translateY: -12 }],
-    width: 58,
+    width: Size.navigationSearchWidth,
   },
   iconSlot: {
     alignItems: 'center',
-    height: 42,
+    height: Size.iconSlot,
     justifyContent: 'center',
-    width: 42,
+    width: Size.iconSlot,
   },
   searchButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 52,
+    height: Size.search,
     justifyContent: 'center',
-    width: 52,
+    width: Size.search,
   },
   searchIcon: {
-    height: 20,
-    width: 20,
+    height: IconSize.navigation,
+    width: IconSize.navigation,
   },
   navIcon: {
-    height: 20,
-    width: 20,
+    height: IconSize.navigation,
+    width: IconSize.navigation,
   },
 });

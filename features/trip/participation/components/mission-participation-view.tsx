@@ -3,6 +3,8 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import {
   Brand,
+  IconSize,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -58,7 +60,7 @@ export function MissionParticipationView({
       <View style={[styles.closeHeader, { paddingTop: topSafeInset + Spacing[14], paddingHorizontal: horizontalPadding }]}>
         {isMissionLeader ? (
           <ScalePressable accessibilityLabel={isMissionLeader ? '미션 취소' : '미션 참여 닫기'} disabled={isSubmitting} onPress={() => void handleClose()} pressedScale={0.86} style={styles.closeButton}>
-            <Ionicons color="#1D252B" name="close" size={32} />
+            <Ionicons color="#1D252B" name="close" size={IconSize.close} />
           </ScalePressable>
         ) : null}
       </View>
@@ -76,7 +78,7 @@ export function MissionParticipationView({
 
             {missionLeader ? (
               <View style={styles.leaderCard}>
-                <ProfileAvatar profileEmoji={missionLeader.profileEmoji} profileImageUrl={missionLeader.profileImageUrl} size={35} />
+                <ProfileAvatar profileEmoji={missionLeader.profileEmoji} profileImageUrl={missionLeader.profileImageUrl} size={Size.memberAvatar} />
                 <AppText variant="label" numberOfLines={1} style={styles.leaderName}>{missionLeader.nickname?.trim() || '미션장'}</AppText>
                 <View style={styles.leaderBadge}>
                   <AppText variant="label" style={styles.leaderBadgeText}>방장</AppText>
@@ -90,7 +92,7 @@ export function MissionParticipationView({
                 const mine = member.userId === currentUserId;
                 return (
                   <View key={member.userId || String(index)} style={[styles.memberRow, index === participatingMembers.length - 1 && styles.lastMemberRow]}>
-                    <ProfileAvatar profileEmoji={member.profileEmoji} profileImageUrl={member.profileImageUrl} size={35} />
+                    <ProfileAvatar profileEmoji={member.profileEmoji} profileImageUrl={member.profileImageUrl} size={Size.memberAvatar} />
                     <AppText variant="label" numberOfLines={1} style={styles.memberName}>{member.nickname?.trim() || `멤버 ${index + 1}`}{mine ? ' (나)' : ''}</AppText>
                   </View>
                 );

@@ -2,8 +2,10 @@ import { StyleSheet } from 'react-native';
 
 import {
   Brand,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -15,7 +17,7 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: Radius.sheet,
     marginHorizontal: -Spacing.screenHorizontal,
     marginTop: Spacing[28],
-    minHeight: 520,
+    minHeight: Size.feedMinHeight,
     paddingBottom: Spacing.sheetPadding,
     paddingHorizontal: Spacing.screenHorizontal,
     paddingTop: Spacing[18],
@@ -42,13 +44,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.full,
-    height: 42,
+    height: Size.feedIconSlot,
     justifyContent: 'center',
-    width: 42,
+    width: Size.feedIconSlot,
   },
   feedCameraIcon: {
-    height: 18,
-    width: 18,
+    height: IconSize.feedCamera,
+    width: IconSize.feedCamera,
   },
   feedCopy: {
     flex: 1,
@@ -68,8 +70,8 @@ export const styles = StyleSheet.create({
   feedPhoto: {
     backgroundColor: '#E3E9EC',
     borderRadius: Radius.mdPlus,
-    height: 170,
-    width: 128,
+    height: Size.feedPhotoHeight,
+    width: Size.feedPhotoWidth,
   },
   stateBox: {
     alignItems: 'center',

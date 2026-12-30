@@ -29,3 +29,14 @@ export {
   Radius,
   type RadiusKey,
 } from './radius';
+
+// 아이콘과 이미지
+export { Icons } from './icons';
+export { Images } from './images';
+
+// 크기와 비율
+export {
+  AspectRatio,
+  IconSize,
+  Size,
+} from './sizes';

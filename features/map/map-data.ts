@@ -1,30 +1,35 @@
 // 지도 asset, 구역 터치 영역과 관련 상수 데이터입니다.
+import {
+  AspectRatio,
+  Icons,
+  Images,
+} from '@/constants/design';
 import type { CategoryItem, MapPieceTarget, MissionTheme } from './types';
 
-export const dividedMap = require('@/assets/svg/map/demo_map.svg');
+export const dividedMap = Images.map.overview;
 
 export const themeMapByCategory: Record<MissionTheme, number> = {
-  MOUNTAIN: require('@/assets/svg/map/mountain_map.svg'),
-  SEA: require('@/assets/svg/map/sea_map.svg'),
-  CITY: require('@/assets/svg/map/city_map.svg'),
+  MOUNTAIN: Images.map.mountain,
+  SEA: Images.map.sea,
+  CITY: Images.map.city,
 };
 
 export const categoryItems: CategoryItem[] = [
   {
-    icon: require('@/assets/svg/theme_icon/mountain.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/mountain_filled.svg'),
+    icon: Icons.map.mountain,
+    selectedIcon: Icons.map.mountainFilled,
     label: '산',
     value: 'MOUNTAIN',
   },
   {
-    icon: require('@/assets/svg/theme_icon/sea.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/sea_filled.svg'),
+    icon: Icons.map.sea,
+    selectedIcon: Icons.map.seaFilled,
     label: '바다',
     value: 'SEA',
   },
   {
-    icon: require('@/assets/svg/theme_icon/city.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/city_filled.svg'),
+    icon: Icons.map.city,
+    selectedIcon: Icons.map.cityFilled,
     label: '도시',
     value: 'CITY',
   },
@@ -138,8 +143,8 @@ export const DEFAULT_THEME_DISTRICTS: Record<MissionTheme, string[]> = {
   CITY: ['GANGSEO', 'BUK', 'DONGNAE', 'YEONJE', 'NAM', 'JUNG', 'BUSANJIN', 'SAHA'],
 };
 
-export const MAP_ASPECT_RATIO = 1;
-export const MISSION_FRAME_ASPECT_RATIO = 164 / 209;
+export const MAP_ASPECT_RATIO = AspectRatio.square;
+export const MISSION_FRAME_ASPECT_RATIO = AspectRatio.missionFrame;
 
 export function getPolygonBounds(points: string) {
   const coordinates = points.split(' ').map((point) => {

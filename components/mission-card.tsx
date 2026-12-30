@@ -2,19 +2,22 @@ import { Image, type ImageSource } from 'expo-image';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
+  AspectRatio,
   Brand,
   FontWeight,
+  Images,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 
 const missionLevelFrames = [
-  require('@/assets/svg/mission_level/standard_frame.svg'),
-  require('@/assets/svg/mission_level/rare_frame.svg'),
-  require('@/assets/svg/mission_level/side_frame.svg'),
+  Images.mission.standardFrame,
+  Images.mission.rareFrame,
+  Images.mission.sideFrame,
 ];
 
 const missionLevelByType = {
@@ -141,13 +144,13 @@ const styles = StyleSheet.create({
   title: {
     lineHeight: LineHeight.header,
     marginBottom: Spacing.xs,
-    minHeight: 22,
+    minHeight: Size.titleMinHeight,
     textAlign: 'center',
     width: '85%',
   },
   iconBox: {
     alignItems: 'center',
-    aspectRatio: 1,
+    aspectRatio: AspectRatio.square,
     justifyContent: 'center',
     width: '68%',
   },
@@ -160,7 +163,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   photoPlaceholder: {
-    aspectRatio: 1,
+    aspectRatio: AspectRatio.square,
     backgroundColor: 'rgba(255, 255, 255, 0.58)',
     borderColor: 'rgba(95, 121, 136, 0.26)',
     borderWidth: 1,

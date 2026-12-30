@@ -2,10 +2,12 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   FontWeight,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   Typography,
 } from '@/constants/design';
@@ -25,7 +27,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F6F6F6',
     borderRadius: Radius.searchField,
     flexDirection: 'row',
-    height: 52,
+    height: Size.search,
     marginTop: Spacing.xxxl,
     paddingHorizontal: Spacing[28],
   },
@@ -41,9 +43,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#92999B',
     borderRadius: Radius.full,
-    height: 22,
+    height: Size.smallControl,
     justifyContent: 'center',
-    width: 22,
+    width: Size.smallControl,
   },
   content: {
     paddingBottom: Spacing.xxxl,
@@ -81,13 +83,13 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: 'row',
     gap: Spacing[9],
-    minHeight: 36,
+    minHeight: Size.chipHeight,
     paddingHorizontal: Spacing.sm,
   },
   recentChipPressable: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   recentChipText: {
     color: '#10161F',
@@ -99,7 +101,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[100],
     borderRadius: Radius.chip,
-    minHeight: 36,
+    minHeight: Size.chipHeight,
     paddingHorizontal: Spacing[14],
   },
   recommendedChipText: {
@@ -114,7 +116,7 @@ export const styles = StyleSheet.create({
   resultCard: {
     backgroundColor: '#F7FAFC',
     borderRadius: Radius.resultCard,
-    minHeight: 237,
+    minHeight: Size.resultCardMinHeight,
     paddingHorizontal: Spacing[26],
     paddingVertical: Spacing[25],
   },
@@ -138,14 +140,14 @@ export const styles = StyleSheet.create({
   resultImage: {
     backgroundColor: Brand[100],
     borderRadius: Radius.thumbnail,
-    height: 77,
-    width: 113,
+    height: Size.resultImageHeight,
+    width: Size.resultImageWidth,
   },
   resultImagePlaceholder: {
     backgroundColor: Brand[100],
     borderRadius: Radius.thumbnail,
-    height: 77,
-    width: 113,
+    height: Size.resultImageHeight,
+    width: Size.resultImageWidth,
   },
   resultDescription: {
     color: '#8A9194',
@@ -164,7 +166,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.chip,
     flexDirection: 'row',
     gap: Spacing.iconGap,
-    minHeight: 35,
+    minHeight: Size.resultTagMinHeight,
     paddingHorizontal: Spacing.sm,
   },
   resultTagText: {
@@ -192,14 +194,14 @@ export const styles = StyleSheet.create({
   placeDetailHeader: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 44,
+    height: Size.headerCompact,
     justifyContent: 'space-between',
   },
   placeDetailBackButton: {
     alignItems: 'center',
-    height: 40,
+    height: Size.controlSmall,
     justifyContent: 'center',
-    width: 40,
+    width: Size.controlSmall,
   },
   placeDetailHeaderTitle: {
     color: '#10161F',
@@ -207,8 +209,8 @@ export const styles = StyleSheet.create({
     lineHeight: LineHeight.bodyLarge,
   },
   detailHeaderSpacer: {
-    height: 40,
-    width: 40,
+    height: Size.controlSmall,
+    width: Size.controlSmall,
   },
   detailContent: {
     paddingBottom: Spacing.xxxl,
@@ -217,13 +219,13 @@ export const styles = StyleSheet.create({
   detailImage: {
     backgroundColor: Brand[100],
     borderRadius: Radius.lg,
-    height: 210,
+    height: Size.detailImageLargeHeight,
     width: '100%',
   },
   detailImagePlaceholder: {
     backgroundColor: Brand[100],
     borderRadius: Radius.lg,
-    height: 210,
+    height: Size.detailImageLargeHeight,
     width: '100%',
   },
   detailTitle: {
@@ -278,7 +280,7 @@ export const styles = StyleSheet.create({
     ...Typography.label,
     fontWeight: FontWeight.semiBold,
     lineHeight: LineHeight.description,
-    width: 88,
+    width: Size.petLabelWidth,
   },
   petInfoValue: {
     color: '#303941',
@@ -327,14 +329,14 @@ export const styles = StyleSheet.create({
   missionRecommendationImage: {
     backgroundColor: Brand[100],
     borderRadius: Radius.thumbnail,
-    height: 76,
-    width: 110,
+    height: Size.recommendationHeight,
+    width: Size.recommendationWidth,
   },
   missionRecommendationImagePlaceholder: {
     backgroundColor: Brand[100],
     borderRadius: Radius.thumbnail,
-    height: 76,
-    width: 110,
+    height: Size.recommendationHeight,
+    width: Size.recommendationWidth,
   },
   missionRecommendationDescription: {
     color: '#596268',
@@ -381,9 +383,9 @@ export const styles = StyleSheet.create({
   },
   detailPageBackButton: {
     alignItems: 'flex-start',
-    height: 42,
+    height: Size.controlMedium,
     justifyContent: 'center',
-    width: 42,
+    width: Size.controlMedium,
   },
   detailHeading: {
     marginTop: Spacing[15],
@@ -405,7 +407,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: '#D9E0E3',
     borderBottomWidth: 1,
     flexDirection: 'row',
-    height: 54,
+    height: Size.tabHeight,
   },
   tab: {
     alignItems: 'center',
@@ -423,9 +425,9 @@ export const styles = StyleSheet.create({
   tabIndicator: {
     backgroundColor: '#000000',
     bottom: -1,
-    height: 2,
+    height: Size.tabIndicatorHeight,
     position: 'absolute',
-    width: 26,
+    width: Size.tabIndicatorWidth,
   },
   pagerContent: {
     paddingBottom: Spacing.xxxl,
@@ -440,13 +442,13 @@ export const styles = StyleSheet.create({
     paddingTop: Spacing.detailSectionTop,
   },
   introImage: {
-    aspectRatio: 1.5,
+    aspectRatio: AspectRatio.landscape,
     backgroundColor: Brand[100],
     borderRadius: Radius.lg,
     width: '100%',
   },
   introImagePlaceholder: {
-    aspectRatio: 1.5,
+    aspectRatio: AspectRatio.landscape,
     backgroundColor: Brand[100],
     borderRadius: Radius.lg,
     width: '100%',
@@ -527,8 +529,8 @@ export const styles = StyleSheet.create({
   eventImage: {
     backgroundColor: Brand[100],
     borderRadius: Radius.thumbnail,
-    height: 58,
-    width: 78,
+    height: Size.eventImageHeight,
+    width: Size.eventImageWidth,
   },
   eventInfoRow: {
     alignItems: 'center',
@@ -560,7 +562,7 @@ export const styles = StyleSheet.create({
   },
   missionSection: {
     backgroundColor: '#F6F9FB',
-    minHeight: 500,
+    minHeight: Size.missionSectionMinHeight,
     paddingBottom: Spacing.missionSectionBottom,
     paddingTop: Spacing.detailSectionTop,
   },
@@ -573,11 +575,11 @@ export const styles = StyleSheet.create({
   },
   missionCard: {
     borderRadius: Radius.cardLarge,
-    height: 348,
+    height: Size.missionCardHeight,
     overflow: 'hidden',
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.missionCardTop,
-    width: 251,
+    width: Size.missionCardWidth,
   },
   missionCardSea: {
     backgroundColor: Brand[300],
@@ -610,12 +612,12 @@ export const styles = StyleSheet.create({
   },
   missionCardImage: {
     alignSelf: 'center',
-    height: 206,
+    height: Size.missionImageHeight,
     marginTop: Spacing[7],
-    width: 220,
+    width: Size.missionImageWidth,
   },
   missionCardImagePlaceholder: {
-    height: 206,
+    height: Size.missionImageHeight,
     marginTop: Spacing[7],
   },
   missionCardDescription: {

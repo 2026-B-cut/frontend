@@ -4,7 +4,7 @@ const { readFileSync, readdirSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { Brand } = require('../constants/design/colors.ts');
 
-const root = join(__dirname, '../assets/svg');
+const root = join(__dirname, '../assets');
 
 for (const file of readdirSync(root, { recursive: true })) {
   if (!file.endsWith('.svg')) continue;

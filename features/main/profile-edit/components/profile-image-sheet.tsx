@@ -4,6 +4,8 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, Modal, View } from 'react-native';
 
 import {
+  IconSize,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -68,11 +70,11 @@ export function ProfileImageSheet({
           ]}>
           <AppText variant="title" style={styles.sheetTitle}>{displayNickname}님{`\n`}프로필이미지를 골라보세요</AppText>
           <View style={styles.sheetPreviewWrap}>
-            <ProfileAvatar profileImageUrl={pendingProfileImageUrl} profileEmoji={pendingProfileEmoji} size={110} />
+            <ProfileAvatar profileImageUrl={pendingProfileImageUrl} profileEmoji={pendingProfileEmoji} size={Size.profileAvatar} />
           </View>
           <View style={styles.profileOptionsGrid}>
             <Pressable accessibilityRole="button" accessibilityLabel="앨범 또는 카메라에서 프로필 사진 선택" onPress={onOpenImageSourcePicker} style={styles.futureImageOption}>
-              {isSavingProfile ? <ActivityIndicator color="#4E5259" /> : <MaterialCommunityIcons color="#4E5259" name="image" size={28} />}
+              {isSavingProfile ? <ActivityIndicator color="#4E5259" /> : <MaterialCommunityIcons color="#4E5259" name="image" size={IconSize.xl} />}
             </Pressable>
             {profileIconOptions.map((option) => {
               const isSelected = pendingProfileEmoji === option.key;

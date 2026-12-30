@@ -5,6 +5,7 @@ import {
   FontWeight,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -117,15 +118,15 @@ export const styles = StyleSheet.create({
   inviteOption: {
     alignItems: 'center',
     gap: Spacing.optionGap,
-    width: 72,
+    width: Size.inviteOptionWidth,
   },
   kakaoInviteAvatar: {
     alignItems: 'center',
     backgroundColor: '#FBE339',
     borderRadius: Radius.full,
-    height: 62,
+    height: Size.inviteAvatar,
     justifyContent: 'center',
-    width: 62,
+    width: Size.inviteAvatar,
   },
   kakaoTalkText: {
     color: '#3A2D00',
@@ -133,9 +134,9 @@ export const styles = StyleSheet.create({
   },
   inviteContactAvatar: {
     borderRadius: Radius.full,
-    height: 62,
+    height: Size.inviteAvatar,
     position: 'relative',
-    width: 62,
+    width: Size.inviteAvatar,
   },
   contactKakaoBadge: {
     alignItems: 'center',
@@ -144,11 +145,11 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.full,
     borderWidth: 2,
     bottom: 1,
-    height: 21,
+    height: Size.contactBadgeSmall,
     justifyContent: 'center',
     position: 'absolute',
     right: 0,
-    width: 21,
+    width: Size.contactBadgeSmall,
   },
   contactKakaoText: {
     color: '#3A2D00',
@@ -159,7 +160,7 @@ export const styles = StyleSheet.create({
   },
   inviteDivider: {
     backgroundColor: '#E8ECEF',
-    height: 1,
+    height: Size.divider,
     marginTop: Spacing.lg,
   },
   copyInviteButton: {
@@ -168,7 +169,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#E9EDF0',
     borderRadius: Radius.lg,
     flexDirection: 'row',
-    height: 64,
+    height: Size.inviteButtonHeight,
     justifyContent: 'space-between',
     marginTop: Spacing.actionGap,
     paddingHorizontal: Spacing[28],
@@ -215,7 +216,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Brand[500],
     borderRadius: Radius.pill,
     justifyContent: 'center',
-    minHeight: 52,
+    minHeight: Size.primaryButtonSmall,
     paddingHorizontal: Spacing[38],
   },
   disabledButton: {

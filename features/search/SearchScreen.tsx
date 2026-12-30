@@ -1,6 +1,7 @@
 // 관광지 검색 화면의 검색 전, 입력 중, 검색 후 상태를 조립합니다.
 import {
   Brand,
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -59,14 +60,14 @@ function TourismResultCard({ place, onPress }: { place: TourismPlaceSearchItem; 
 
       <View style={styles.resultTags}>
         <View style={styles.resultTag}>
-          <MaterialCommunityIcons color={Brand[500]} name="map-marker-outline" size={15} />
+          <MaterialCommunityIcons color={Brand[500]} name="map-marker-outline" size={IconSize.metadata} />
           <AppText variant="label" style={styles.resultTagText}>부산 관광지</AppText>
         </View>
         <View style={styles.resultTag}>
-          <MaterialCommunityIcons color={Brand[500]} name="paw" size={15} />
+          <MaterialCommunityIcons color={Brand[500]} name="paw" size={IconSize.metadata} />
           <AppText variant="label" style={styles.resultTagText}>상세 정보</AppText>
         </View>
-        <Feather color={Brand[600]} name="arrow-right" size={18} />
+        <Feather color={Brand[600]} name="arrow-right" size={IconSize.sm} />
       </View>
     </Pressable>
   );
@@ -229,7 +230,7 @@ export default function SearchScreen() {
       <AppText variant="header" style={styles.title}>관광지 검색</AppText>
 
       <View style={styles.searchField}>
-        <Feather color="#8A9194" name="search" size={24} />
+        <Feather color="#8A9194" name="search" size={IconSize.lg} />
         <AppTextInput
           ref={inputRef}
           maxLength={100}
@@ -243,7 +244,7 @@ export default function SearchScreen() {
         />
         {hasQuery ? (
           <Pressable accessibilityLabel={translateText('검색어 지우기')} hitSlop={10} onPress={clearSearch} style={styles.clearButton}>
-            <Feather color="#FFFFFF" name="x" size={14} />
+            <Feather color="#FFFFFF" name="x" size={IconSize.xs} />
           </Pressable>
         ) : null}
       </View>
@@ -292,7 +293,7 @@ export default function SearchScreen() {
                         <AppText variant="label" style={styles.recentChipText}>{item}</AppText>
                       </Pressable>
                       <Pressable accessibilityLabel={translateText(`${item} 검색어 삭제`)} hitSlop={8} onPress={() => removeRecentSearch(item)}>
-                        <Feather color="#8A9194" name="x" size={14} />
+                        <Feather color="#8A9194" name="x" size={IconSize.xs} />
                       </Pressable>
                     </View>
                   ))}

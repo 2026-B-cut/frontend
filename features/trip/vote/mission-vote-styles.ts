@@ -1,8 +1,10 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -50,19 +52,19 @@ export const styles = StyleSheet.create({
     opacity: 0.48,
   },
   photo: {
-    aspectRatio: 3 / 4,
+    aspectRatio: AspectRatio.portrait,
     width: '100%',
   },
   selectedBadge: {
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 32,
+    height: Size.selectionBadge,
     justifyContent: 'center',
     position: 'absolute',
     right: 9,
     top: 9,
-    width: 32,
+    width: Size.selectionBadge,
   },
   message: {
     color: '#D06958',
@@ -81,7 +83,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.voteButton,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
   },
   voteButtonText: {

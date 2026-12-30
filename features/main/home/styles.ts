@@ -2,9 +2,11 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -20,8 +22,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing[27],
   },
   logoText: {
-    height: 23,
-    width: 72,
+    height: Size.smallLogoHeight,
+    width: Size.smallLogoWidth,
   },
   logoButton: {
     alignItems: 'flex-start',
@@ -29,9 +31,9 @@ export const styles = StyleSheet.create({
   },
   profileButton: {
     borderRadius: Radius.full,
-    height: 56,
+    height: Size.avatarSmall,
     overflow: 'hidden',
-    width: 56,
+    width: Size.avatarSmall,
   },
   magazineCard: {
     backgroundColor: Brand[900],
@@ -71,7 +73,7 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   singleMagazineTitle: {
-    aspectRatio: 206 / 63,
+    aspectRatio: AspectRatio.singleMagazineTitle,
     left: '2%',
     position: 'absolute',
     top: '1%',
@@ -83,32 +85,32 @@ export const styles = StyleSheet.create({
     zIndex: 10,
   },
   singleMagazineDotTop: {
-    height: 30,
+    height: Size.magazineDotLarge,
     left: '2%',
     position: 'absolute',
     top: '23%',
-    width: 30,
+    width: Size.magazineDotLarge,
     zIndex: 1,
   },
   singleMagazineDotBottom: {
     bottom: '15%',
-    height: 25,
+    height: Size.magazineDotSmall,
     position: 'absolute',
     right: '2%',
-    width: 25,
+    width: Size.magazineDotSmall,
     zIndex: 1,
   },
   singleMagazinePhotoBubble: {
     borderRadius: Radius.full,
     bottom: '1%',
-    height: 60,
+    height: Size.magazineBubble,
     left: '2%',
     position: 'absolute',
-    width: 60,
+    width: Size.magazineBubble,
     zIndex: 1,
   },
   singleMagazineNumber: {
-    aspectRatio: 94 / 27,
+    aspectRatio: AspectRatio.singleMagazineNumber,
     bottom: '1%',
     position: 'absolute',
     right: '2%',
@@ -121,12 +123,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyMagazineImage: {
-    height: 180,
-    width: 180,
+    height: Size.emptyIllustration,
+    width: Size.emptyIllustration,
   },
   emptyMagazineImageTarget: {
-    height: 180,
-    width: 180,
+    height: Size.emptyIllustration,
+    width: Size.emptyIllustration,
   },
   emptyMagazineCopy: {
     alignItems: 'center',
@@ -151,13 +153,13 @@ export const styles = StyleSheet.create({
     minWidth: 0,
   },
   magazineTitle: {
-    aspectRatio: 161 / 105,
-    maxWidth: 205,
+    aspectRatio: AspectRatio.magazineTitle,
+    maxWidth: Size.magazineTitleMaxWidth,
     width: '100%',
   },
   magazineNumber: {
-    height: 34,
-    width: 120,
+    height: Size.magazineNumberHeight,
+    width: Size.magazineNumberWidth,
   },
   magazinePhotos: {
     gap: Spacing[10],

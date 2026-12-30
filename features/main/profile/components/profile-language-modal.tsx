@@ -2,7 +2,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Modal, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  IconSize,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import type { AppLanguage } from '@/lib/language';
@@ -36,7 +39,7 @@ export function ProfileLanguageModal({
           <View style={styles.modalHeader}>
             <AppText variant="title" style={styles.modalTitle}>언어 설정</AppText>
             <Pressable accessibilityLabel="언어 설정 닫기" onPress={onClose} style={styles.modalCloseButton}>
-              <MaterialCommunityIcons color="#4E5259" name="close" size={24} />
+              <MaterialCommunityIcons color="#4E5259" name="close" size={IconSize.lg} />
             </Pressable>
           </View>
           <AppText variant="body" style={styles.modalDescription}>매거진 생성 및 조회에 사용할 언어를 선택해주세요.</AppText>
@@ -59,7 +62,7 @@ export function ProfileLanguageModal({
                 }}
                 style={[styles.languageOption, isSelected && styles.selectedLanguageOption]}>
                 <AppText variant="listLabel" style={[styles.languageOptionText, isSelected && styles.selectedLanguageOptionText]}>{option.label}</AppText>
-                {isSelected ? <MaterialCommunityIcons color={Brand[500]} name="check" size={23} /> : null}
+                {isSelected ? <MaterialCommunityIcons color={Brand[500]} name="check" size={IconSize.timer} /> : null}
               </Pressable>
             );
           })}

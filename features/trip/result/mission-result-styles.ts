@@ -1,8 +1,10 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -60,28 +62,28 @@ export const styles = StyleSheet.create({
     zIndex: 0,
   },
   pinkEffect: {
-    height: 375,
+    height: Size.pinkEffectHeight,
     left: -8,
     position: 'absolute',
     top: 165,
-    width: 270,
+    width: Size.pinkEffectWidth,
   },
   yellowEffect: {
-    height: 600,
+    height: Size.yellowEffectHeight,
     position: 'absolute',
     right: -80,
     top: 50,
-    width: 500,
+    width: Size.yellowEffectWidth,
   },
   blueEffect: {
     bottom: 72,
-    height: 386,
+    height: Size.blueEffectHeight,
     left: -20,
     position: 'absolute',
-    width: 303,
+    width: Size.blueEffectWidth,
   },
   photo: {
-    aspectRatio: 3 / 4,
+    aspectRatio: AspectRatio.portrait,
     borderRadius: Radius.xl,
     marginTop: Spacing.xxl,
     width: '78%',
@@ -101,7 +103,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     width: '100%',
   },

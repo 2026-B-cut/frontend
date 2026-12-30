@@ -4,15 +4,16 @@ import { ActivityIndicator, Modal, StyleSheet, View } from 'react-native';
 
 import {
   Brand,
+  IconSize,
+  Icons,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 
 import { type TripInvite } from '@/lib/trip-invite-api';
-
-const kakaoTalkIcon = require('@/assets/svg/kakaotalk.svg');
 
 type TripInviteSheetProps = {
   bottomSafeInset: number;
@@ -35,7 +36,7 @@ export function TripInviteSheet({ bottomSafeInset, invite, isSharing, message, o
           <View style={styles.optionsRow}>
             <Pressable accessibilityRole="button" accessibilityLabel="카카오톡으로 초대하기" disabled={isSharing} onPress={onShare} style={styles.option}>
               <View style={[styles.kakaoAvatar, isSharing && styles.disabled]}>
-                {isSharing ? <ActivityIndicator color="#3A2D00" /> : <Image contentFit="contain" source={kakaoTalkIcon} style={styles.kakaoIcon} />}
+                {isSharing ? <ActivityIndicator color="#3A2D00" /> : <Image contentFit="contain" source={Icons.auth.kakaoTalk} style={styles.kakaoIcon} />}
               </View>
               <AppText variant="meta" style={styles.optionText}>카카오톡</AppText>
             </Pressable>
@@ -43,7 +44,7 @@ export function TripInviteSheet({ bottomSafeInset, invite, isSharing, message, o
           <View style={styles.divider} />
           <Pressable accessibilityRole="button" accessibilityLabel="초대 링크 복사하기" onPress={onCopy} style={styles.copyButton}>
             <AppText variant="meta" style={styles.copyText}>링크 복사하기</AppText>
-            <Ionicons color="#54676F" name="copy-outline" size={20} />
+            <Ionicons color="#54676F" name="copy-outline" size={IconSize.md} />
           </Pressable>
           {message ? <AppText variant="caption" style={styles.message}>{message}</AppText> : null}
         </Pressable>
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   },
   titleDivider: {
     backgroundColor: '#E8ECEF',
-    height: 1,
+    height: Size.divider,
     marginTop: Spacing.dividerGap,
   },
   optionsRow: {
@@ -85,26 +86,26 @@ const styles = StyleSheet.create({
   option: {
     alignItems: 'center',
     gap: Spacing.optionGap,
-    width: 72,
+    width: Size.optionWidth,
   },
   kakaoAvatar: {
     alignItems: 'center',
     backgroundColor: '#FBE339',
     borderRadius: Radius.full,
-    height: 56,
+    height: Size.avatarSmall,
     justifyContent: 'center',
-    width: 56,
+    width: Size.avatarSmall,
   },
   kakaoIcon: {
-    height: 30,
-    width: 30,
+    height: IconSize.kakaoLarge,
+    width: IconSize.kakaoLarge,
   },
   optionText: {
     color: '#54676F',
   },
   divider: {
     backgroundColor: '#E7ECEE',
-    height: 1,
+    height: Size.divider,
     marginTop: Spacing.dividerGap,
   },
   copyButton: {
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E7ECEE',
     borderRadius: Radius.lg,
     flexDirection: 'row',
-    height: 56,
+    height: Size.buttonRegular,
     justifyContent: 'space-between',
     marginTop: Spacing[13],
     paddingHorizontal: Spacing[28],

@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 
 import {
+  Size,
   Spacing,
   TripHeadingSize,
 } from '@/constants/design';
@@ -36,7 +37,7 @@ export default function TripInviteScreen() {
   const peopleCount = getParamValue(params.peopleCount);
   const hasInviteParams = Boolean(inviteToken);
   const hasScheduleParams = Boolean(scheduleId);
-  const avatarSize = isCompactWidth ? 54 : 60;
+  const avatarSize = isCompactWidth ? Size.inviteAvatarCompact : Size.inviteAvatarRegular;
   const contentTopGap = isTallScreen ? Spacing.formSectionTop : Spacing[22];
   const companionsTopGap = isTallScreen ? Spacing[28] : Spacing.lg;
   const startButtonPadding = isTallScreen ? Spacing.tripButtonVerticalTall : Spacing.tripButtonVertical;

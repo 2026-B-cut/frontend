@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Animated, PanResponderInstance, StyleSheet, View } from 'react-native';
 
 import {
+  Icons,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -13,12 +14,6 @@ import { formatRemainingTime } from '@/features/trip/capture/mission-capture-dat
 import { styles } from '@/features/trip/capture/mission-capture-styles';
 import type { MissionSession } from '@/lib/mission-session-api';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
-
-const cameraBackIcon = require('@/assets/svg/camera/back.svg');
-const cameraFlashOffIcon = require('@/assets/svg/camera/flash_off.svg');
-const cameraFlashOnIcon = require('@/assets/svg/camera/flash_on.svg');
-const cameraSwitchIcon = require('@/assets/svg/camera/autorenew.svg');
-const cameraTimerIcon = require('@/assets/svg/camera/time_stamp.svg');
 
 type MissionCaptureCameraViewProps = {
   backdropOpacity: Animated.AnimatedInterpolation<number>;
@@ -81,13 +76,13 @@ export function MissionCaptureCameraView({
 
       <View pointerEvents="box-none" style={[styles.topControls, { paddingTop: topSafeInset + Spacing.xl }]}>
         <ScalePressable accessibilityLabel="닫기" onPress={onClose} pressedScale={0.86} style={styles.iconButton}>
-          <Image contentFit="contain" source={cameraBackIcon} style={styles.closeIcon} />
+          <Image contentFit="contain" source={Icons.camera.back} style={styles.closeIcon} />
         </ScalePressable>
         <ScalePressable accessibilityLabel="플래시" onPress={toggleFlash} pressedScale={0.86} style={styles.iconButton}>
-          <Image contentFit="contain" source={flash === 'off' ? cameraFlashOffIcon : cameraFlashOnIcon} style={styles.flashIcon} />
+          <Image contentFit="contain" source={flash === 'off' ? Icons.camera.flashOff : Icons.camera.flashOn} style={styles.flashIcon} />
         </ScalePressable>
         <View style={styles.timerControl}>
-          <Image contentFit="contain" source={cameraTimerIcon} style={styles.timerIcon} />
+          <Image contentFit="contain" source={Icons.camera.timer} style={styles.timerIcon} />
           {shootingRemainingMs !== null ? <AppText variant="date" style={[styles.cameraTimerText, isShootingExpired && styles.cameraTimerDanger]}>{formatRemainingTime(shootingRemainingMs)}</AppText> : null}
         </View>
       </View>
@@ -126,7 +121,7 @@ export function MissionCaptureCameraView({
           </ScalePressable>
 
           <ScalePressable accessibilityLabel="카메라 전환" onPress={toggleFacing} pressedScale={0.86} style={styles.switchButton}>
-            <Image contentFit="contain" source={cameraSwitchIcon} style={styles.switchIcon} />
+            <Image contentFit="contain" source={Icons.camera.switchCamera} style={styles.switchIcon} />
           </ScalePressable>
         </View>
       </View>

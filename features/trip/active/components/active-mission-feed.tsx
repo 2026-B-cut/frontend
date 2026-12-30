@@ -1,7 +1,10 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Icons,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
@@ -9,8 +12,6 @@ import type { MissionSession } from '@/lib/mission-session-api';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 import { getFeedSubmissions, getMissionLocation, isFeedReadySession } from '../active-data';
 import { styles } from './active-mission-feed-styles';
-
-const activeAddIcon = require('@/assets/svg/active/add.svg');
 
 type MissionFeedPhoto = {
   id: string;
@@ -95,7 +96,7 @@ export function ActiveMissionFeed({
           return (
             <ScalePressable disabled={!canOpenFeed} key={mission.scheduleMissionId} onPress={() => onOpenFeedSession(feedSession)} pressedScale={0.99} style={styles.feedMissionItem}>
               <View style={styles.feedIcon}>
-                <Image source={activeAddIcon} style={styles.feedCameraIcon} contentFit="contain" />
+                <Image source={Icons.trip.add} style={styles.feedCameraIcon} contentFit="contain" />
               </View>
               <View style={styles.feedCopy}>
                 <AppText variant="sectionTitle" style={styles.feedTitle}>{mission.title}</AppText>

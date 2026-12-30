@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 
 import {
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -69,7 +70,7 @@ export function MissionCaptureReview({
           <Image contentFit="cover" source={{ uri: capturedPhotoUri }} style={styles.failurePhoto} />
           <View style={styles.failurePhotoOverlay} />
           <View style={styles.failureMissionCopy}>
-            <Ionicons color="#FFFFFF" name="alert-circle-outline" size={24} />
+            <Ionicons color="#FFFFFF" name="alert-circle-outline" size={IconSize.lg} />
             <AppText variant="label" style={styles.failureMissionDescription}>{missionDescription ?? '미션 설명을 확인하고 다시 촬영해 주세요.'}</AppText>
           </View>
         </View>

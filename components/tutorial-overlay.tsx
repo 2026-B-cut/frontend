@@ -6,6 +6,7 @@ import {
   FontWeight,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -297,7 +298,7 @@ const styles = StyleSheet.create({
   startButton: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.pill,
-    minWidth: 176,
+    minWidth: Size.startButtonMinWidth,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing[13],
   },
@@ -320,7 +321,7 @@ const styles = StyleSheet.create({
   },
   nextButtonUnderline: {
     backgroundColor: '#FFFFFF',
-    height: 0.5,
+    height: Size.underline,
     marginTop: Spacing[1],
     width: '100%',
   },
@@ -328,10 +329,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.88)',
     borderRadius: Radius.pill,
-    height: 68,
+    height: Size.swipeHint,
     justifyContent: 'center',
     position: 'absolute',
-    width: 68,
+    width: Size.swipeHint,
   },
   swipeHintText: {
     color: '#5E686D',

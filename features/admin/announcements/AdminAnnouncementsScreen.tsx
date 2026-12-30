@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, FlatList, Modal, RefreshControl, ScrollView, 
 
 import {
   Brand,
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -218,7 +219,7 @@ export default function AdminAnnouncementsScreen() {
             <View style={styles.modalHeader}>
               <AppText variant="title" style={styles.modalTitle}>{editing ? '공지 수정' : '공지 작성'}</AppText>
               <ScalePressable accessibilityLabel="닫기" onPress={() => setIsModalVisible(false)} pressedScale={0.9} style={styles.closeButton}>
-                <MaterialCommunityIcons color="#53666D" name="close" size={24} />
+                <MaterialCommunityIcons color="#53666D" name="close" size={IconSize.lg} />
               </ScalePressable>
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

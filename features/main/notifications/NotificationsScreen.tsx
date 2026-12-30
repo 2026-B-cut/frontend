@@ -5,6 +5,7 @@ import { Alert, ScrollView, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
 import {
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -56,7 +57,7 @@ function NotificationRow({ description, disabled, icon, label, onToggle, require
   return (
     <View style={styles.settingRow}>
       <View style={styles.settingIconWrap}>
-        <MaterialCommunityIcons color="#10161F" name={icon} size={25} />
+        <MaterialCommunityIcons color="#10161F" name={icon} size={IconSize.menu} />
       </View>
       <View style={styles.settingTextGroup}>
         <View style={styles.settingLabelRow}>
@@ -228,7 +229,7 @@ export default function NotificationsScreen() {
           <View style={styles.body}>
             <View style={styles.masterCard}>
               <View style={styles.masterIconWrap}>
-                <MaterialCommunityIcons color="#10161F" name="bell-ring-outline" size={25} />
+                <MaterialCommunityIcons color="#10161F" name="bell-ring-outline" size={IconSize.menu} />
               </View>
               <View style={styles.masterTextGroup}>
                 <AppText variant="listLabel" style={styles.masterLabel}>알림 수신</AppText>

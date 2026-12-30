@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import {
   Brand,
+  Images,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -12,10 +13,6 @@ import { useMissionResult } from '@/features/trip/result/hooks/use-mission-resul
 import { getParamValue } from '@/features/trip/trip-data';
 import { styles } from '@/features/trip/result/mission-result-styles';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
-
-const pinkEffect = require('@/assets/svg/effect/pink_llipse.svg');
-const yellowEffect = require('@/assets/svg/effect/yellow_ellipse.svg');
-const blueEffect = require('@/assets/svg/effect/blue_ellipse.svg');
 
 export default function MissionResultScreen() {
   const params = useLocalSearchParams<{
@@ -74,9 +71,9 @@ export default function MissionResultScreen() {
           <View style={styles.resultHeading}>
             <AppText variant="heading" style={styles.title}>친구들이{`\n`}가장 많이 선택한 사진</AppText>
             <View pointerEvents="none" style={styles.effects}>
-              <Image contentFit="contain" source={pinkEffect} style={styles.pinkEffect} />
-              <Image contentFit="contain" source={yellowEffect} style={styles.yellowEffect} />
-              <Image contentFit="contain" source={blueEffect} style={styles.blueEffect} />
+              <Image contentFit="contain" source={Images.effects.pinkEllipse} style={styles.pinkEffect} />
+              <Image contentFit="contain" source={Images.effects.yellowEllipse} style={styles.yellowEffect} />
+              <Image contentFit="contain" source={Images.effects.blueEllipse} style={styles.blueEffect} />
             </View>
             <AppText variant="meta" style={styles.subtitle}>{winnerSubmission.nickname ? `${winnerSubmission.nickname}님이 담았어요` : '친구가 담은 사진이에요'}</AppText>
           </View>

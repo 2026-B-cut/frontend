@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import {
   LineHeight,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -33,7 +34,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing[10],
     justifyContent: 'center',
-    minHeight: 180,
+    minHeight: Size.stateMinHeight,
     paddingHorizontal: Spacing.lg,
   },
   stateText: {

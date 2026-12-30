@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  Size,
   TextSymbol,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -34,14 +35,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'stretch',
     flexDirection: 'row',
-    height: 48,
+    height: Size.header,
     justifyContent: 'space-between',
     width: '100%',
   },
   backButton: {
     alignItems: 'flex-start',
     justifyContent: 'center',
-    width: 48,
+    width: Size.headerAction,
   },
   backIcon: {
     color: '#202124',
@@ -53,10 +54,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   spacer: {
-    width: 48,
+    width: Size.headerAction,
   },
   rightSlot: {
     alignItems: 'flex-end',
-    width: 48,
+    width: Size.headerAction,
   },
 });

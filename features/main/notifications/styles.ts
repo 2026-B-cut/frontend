@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   Radius,
+  Size,
   Spacing,
   Typography,
 } from '@/constants/design';
@@ -22,36 +23,36 @@ export const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 44,
+    height: Size.headerCompact,
     justifyContent: 'space-between',
   },
   backButton: {
     alignItems: 'flex-start',
-    height: 44,
+    height: Size.touchTarget,
     justifyContent: 'center',
-    width: 44,
+    width: Size.touchTarget,
   },
   headerTitle: {
     color: '#10161F',
     ...Typography.header,
   },
   headerSpacer: {
-    width: 44,
+    width: Size.touchTarget,
   },
   masterCard: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
     marginTop: Spacing[36],
-    minHeight: 92,
+    minHeight: Size.masterCardMinHeight,
     paddingHorizontal: Spacing.none,
   },
   masterIconWrap: {
     alignItems: 'center',
-    height: 25,
+    height: Size.menuIconSlot,
     justifyContent: 'center',
     marginRight: Spacing.md,
-    width: 25,
+    width: Size.menuIconSlot,
   },
   masterTextGroup: {
     flex: 1,
@@ -75,15 +76,15 @@ export const styles = StyleSheet.create({
   settingRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 72,
+    minHeight: Size.settingRowHeight,
     paddingVertical: Spacing[14],
   },
   settingIconWrap: {
     alignItems: 'center',
-    height: 25,
+    height: Size.menuIconSlot,
     justifyContent: 'center',
     marginRight: Spacing.md,
-    width: 25,
+    width: Size.menuIconSlot,
   },
   settingTextGroup: {
     flex: 1,
@@ -114,9 +115,9 @@ export const styles = StyleSheet.create({
   },
   toggle: {
     borderRadius: Radius.full,
-    height: 28,
+    height: Size.toggleHeight,
     justifyContent: 'center',
-    width: 48,
+    width: Size.toggleWidth,
   },
   toggleOn: {
     backgroundColor: Brand[400],
@@ -127,10 +128,10 @@ export const styles = StyleSheet.create({
   toggleThumb: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.full,
-    height: 22,
+    height: Size.toggleThumb,
     position: 'absolute',
     top: 3,
-    width: 22,
+    width: Size.toggleThumb,
   },
   toggleThumbOn: {
     right: 3,
@@ -151,7 +152,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
-    minHeight: 76,
+    minHeight: Size.cardMinHeight,
     paddingHorizontal: Spacing.none,
   },
   systemSettingStatus: {

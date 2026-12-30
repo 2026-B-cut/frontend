@@ -9,6 +9,7 @@ import {
   FontWeight,
   LetterSpacing,
   LineHeight,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { TopBar } from '@/components/top-bar';
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   },
   documentDivider: {
     backgroundColor: '#E7ECEE',
-    height: 1,
+    height: Size.divider,
     marginTop: Spacing[30],
   },
   loadingState: {

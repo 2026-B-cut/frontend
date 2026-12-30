@@ -4,6 +4,7 @@ import { Rect, Svg } from 'react-native-svg';
 
 import {
   Brand,
+  Icons,
   Radius,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -12,8 +13,6 @@ import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 import { formatDateValue } from '../active-data';
 import { styles } from './active-mission-strip-styles';
-
-const activeAddIcon = require('@/assets/svg/active/add.svg');
 
 type ActiveMissionStripProps = {
   activeMissions: TripScheduleMission[];
@@ -64,7 +63,7 @@ export function ActiveMissionStrip({
           {canAddMission ? (
             <View onLayout={addMissionTarget.onLayout} ref={addMissionTarget.ref}>
               <ScalePressable accessibilityRole="button" accessibilityLabel="미션 상세 리스트 열기" disabled={!hasSchedule} onPress={onOpenMissionDetail} pressedScale={0.96} style={styles.inviteTile}>
-                <Image source={activeAddIcon} style={styles.addTileIcon} contentFit="contain" />
+                <Image source={Icons.trip.add} style={styles.addTileIcon} contentFit="contain" />
                 <AppText variant="badge" style={styles.addTileText}>미션추가</AppText>
               </ScalePressable>
             </View>

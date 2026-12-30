@@ -3,6 +3,8 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import {
   Brand,
+  Icons,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -19,10 +21,6 @@ import type { TripInvite } from '@/lib/trip-invite-api';
 import type { TripSchedule, TripScheduleMission, TripScheduleUser } from '@/lib/trip-schedule-api';
 
 import { styles } from '@/features/trip/edit/trip-edit-styles';
-
-const crownIcon = require('@/assets/svg/active/crown_black.svg');
-const blackChevronIcon = require('@/assets/svg/active/inv_chevron_black.svg');
-const greyChevronIcon = require('@/assets/svg/active/inv_chevron_grey.svg');
 
 type TripEditFormProps = {
   bottomSafeInset: number;
@@ -117,12 +115,12 @@ export function TripEditForm({
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !isCreator || isTripStarted }} disabled={!isCreator || isTripStarted} onPress={() => setDatePickerVisible(true)} style={[styles.periodRow, isTripStarted && styles.periodDisabled]}>
           <View style={[styles.dateBox, isStartDateChanged && styles.changedDateBox]}>
             <AppText variant="listLabel" style={[styles.dateText, isStartDateChanged && styles.changedDateText]}>{formatDateLabel(startDate, false)}</AppText>
-            <Image source={isStartDateChanged ? blackChevronIcon : greyChevronIcon} style={styles.chevronIcon} />
+            <Image source={isStartDateChanged ? Icons.trip.chevronBlack : Icons.trip.chevronGray} style={styles.chevronIcon} />
           </View>
           <AppText variant="textLarge" style={styles.wave}>~</AppText>
           <View style={[styles.dateBox, isEndDateChanged && styles.changedDateBox]}>
             <AppText variant="listLabel" style={[styles.dateText, isEndDateChanged && styles.changedDateText]}>{formatDateLabel(endDate, false)}</AppText>
-            <Image source={isEndDateChanged ? blackChevronIcon : greyChevronIcon} style={styles.chevronIcon} />
+            <Image source={isEndDateChanged ? Icons.trip.chevronBlack : Icons.trip.chevronGray} style={styles.chevronIcon} />
           </View>
         </Pressable>
         <AppText variant="meta" style={styles.durationText}>{dateCount > 0 ? `${dateCount}일간 여행` : '여행 기간을 선택해 주세요.'}</AppText>
@@ -136,7 +134,7 @@ export function TripEditForm({
             const isOwner = participant.id === schedule?.creatorId || index === 0;
             const isBusy = busyCompanionId === participant.id;
             return <View key={`${participant.id ?? participant.email ?? index}`} style={styles.personItem}>
-              <View style={styles.avatar}><ProfileAvatar profileEmoji={participant.profileEmoji} profileImageUrl={participant.profileImageUrl} size={56} />{isOwner ? <Image source={crownIcon} style={styles.crown} contentFit="contain" /> : null}{!isOwner && isCreator ? <Pressable accessibilityLabel="동행자 삭제" disabled={isBusy} onPress={() => confirmRemoveCompanion(participant)} style={styles.removePerson}><AppText variant="inherit" style={styles.removePersonText}>{isBusy ? '…' : '×'}</AppText></Pressable> : null}</View>
+              <View style={styles.avatar}><ProfileAvatar profileEmoji={participant.profileEmoji} profileImageUrl={participant.profileImageUrl} size={Size.avatarSmall} />{isOwner ? <Image source={Icons.trip.crownBlack} style={styles.crown} contentFit="contain" /> : null}{!isOwner && isCreator ? <Pressable accessibilityLabel="동행자 삭제" disabled={isBusy} onPress={() => confirmRemoveCompanion(participant)} style={styles.removePerson}><AppText variant="inherit" style={styles.removePersonText}>{isBusy ? '…' : '×'}</AppText></Pressable> : null}</View>
               <AppText variant="meta" numberOfLines={1} style={styles.personName}>{participant.nickname || participant.email || '동행자'}</AppText>
             </View>;
           })}

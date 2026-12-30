@@ -2,6 +2,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
+import {
+  IconSize,
+  Size,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
@@ -34,7 +38,7 @@ export function ProfileHeader({
   profileImageUrl,
   topInset,
 }: ProfileHeaderProps) {
-  const profileEditTarget = useTutorialTarget('profile-edit', { height: 140, offsetY: 27, width: 140 });
+  const profileEditTarget = useTutorialTarget('profile-edit', { height: Size.avatarTutorialTarget, offsetY: 27, width: Size.avatarTutorialTarget });
 
   return (
     <View style={[styles.profileSection, { paddingHorizontal: horizontalPadding, paddingTop: topInset }]}>
@@ -43,7 +47,7 @@ export function ProfileHeader({
           onBack={onBack}
           rightContent={(
             <ScalePressable accessibilityLabel="설정" onPress={onOpenSettings} pressedScale={0.9} style={styles.iconButton}>
-              <MaterialCommunityIcons color="#141820" name="cog-outline" size={25} />
+              <MaterialCommunityIcons color="#141820" name="cog-outline" size={IconSize.menu} />
             </ScalePressable>
           )}
           title="프로필 편집"
@@ -60,7 +64,7 @@ export function ProfileHeader({
           style={styles.avatarButton}>
           <ProfileAvatar profileImageUrl={profileImageUrl} profileEmoji={profileEmoji} />
           <View style={styles.editBadge}>
-            <MaterialCommunityIcons color="#4E5259" name="pencil" size={20} />
+            <MaterialCommunityIcons color="#4E5259" name="pencil" size={IconSize.md} />
           </View>
         </Pressable>
         <AppText variant="title" style={styles.username}>{nickname}</AppText>

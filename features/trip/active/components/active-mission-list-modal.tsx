@@ -2,6 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 
+import {
+  IconSize,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -91,10 +94,10 @@ export function ActiveMissionListModal({
                       </ScalePressable>
                       <View style={styles.panelMissionActions}>
                         <ScalePressable accessibilityLabel="미션 날짜 변경" disabled={!canEditMission} onPress={() => onToggleDateEditor(mission.scheduleMissionId)} pressedScale={0.9} style={[styles.iconActionButton, !canEditMission && styles.disabledButton]}>
-                          {isBusy ? <ActivityIndicator color="#626E75" /> : <Ionicons color="#626E75" name="calendar-outline" size={18} />}
+                          {isBusy ? <ActivityIndicator color="#626E75" /> : <Ionicons color="#626E75" name="calendar-outline" size={IconSize.sm} />}
                         </ScalePressable>
                         <ScalePressable accessibilityLabel="미션 삭제" disabled={!canDeleteMission || !canRemoveMission} onPress={() => onRemoveMission(mission)} pressedScale={0.9} style={[styles.iconActionButton, (!canDeleteMission || !canRemoveMission) && styles.disabledButton]}>
-                          <Ionicons color="#D06958" name="trash-outline" size={18} />
+                          <Ionicons color="#D06958" name="trash-outline" size={IconSize.sm} />
                         </ScalePressable>
                       </View>
                       {dateEditorMissionId === mission.scheduleMissionId ? (

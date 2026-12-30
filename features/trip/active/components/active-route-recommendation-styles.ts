@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 
@@ -18,14 +19,14 @@ export const styles = StyleSheet.create({
     backgroundColor: Brand[100],
     borderRadius: Radius.sm,
     flexDirection: 'row',
-    minHeight: 40,
+    minHeight: Size.controlSmall,
     paddingHorizontal: Spacing.md,
   },
   dayToggle: {
     alignItems: 'center',
     flex: 1,
     flexDirection: 'row',
-    minHeight: 40,
+    minHeight: Size.controlSmall,
   },
   dayTitle: {
     color: '#10161F',
@@ -39,7 +40,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-    minHeight: 40,
+    minHeight: Size.controlSmall,
     paddingLeft: Spacing[10],
   },
   routeButtonText: {
@@ -57,7 +58,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
     borderRadius: Radius.card,
     justifyContent: 'center',
-    minHeight: 63,
+    minHeight: Size.missionRowHeight,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.sm,
   },

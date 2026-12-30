@@ -7,8 +7,10 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 import {
   Brand,
   FontWeight,
+  Images,
   LineHeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -17,9 +19,6 @@ import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { fetchAuthBootstrap } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
 
-const welcomeImage = require('@/assets/svg/main/sig_home.svg');
-const onboardingStep1Image = require('@/assets/svg/onboarding/step1.svg');
-
 export default function WelcomeScreen() {
   const { bottomSafeInset, height, topSafeInset, width } = useResponsiveLayout();
   const [isReady, setIsReady] = useState(false);
@@ -27,7 +26,7 @@ export default function WelcomeScreen() {
 
   useEffect(() => {
     let isActive = true;
-    void Image.loadAsync(onboardingStep1Image).catch(() => undefined);
+    void Image.loadAsync(Images.onboarding.step1).catch(() => undefined);
     const userId = getAuthItem('user_id');
 
     if (!userId) {
@@ -84,7 +83,7 @@ export default function WelcomeScreen() {
     return <View style={styles.container} />;
   }
 
-  const imageSize = Math.min(Math.max(width * 0.43, 165), 190);
+  const imageSize = Math.min(Math.max(width * 0.43, Size.welcomeMin), Size.welcomeMax);
 
   return (
     <View style={styles.container}>
@@ -109,7 +108,7 @@ export default function WelcomeScreen() {
           accessibilityLabel="여행 가방을 끌고 있는 찌그까"
           cachePolicy="memory-disk"
           contentFit="contain"
-          source={welcomeImage}
+          source={Images.home.mascot}
           style={[styles.image, { height: imageSize, marginTop: Math.max(Spacing.onboardingImageGap, height * 0.12), width: imageSize }]}
           transition={0}
         />
@@ -155,7 +154,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[400],
     borderRadius: Radius.pill,
-    height: 63,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     width: '100%',
   },

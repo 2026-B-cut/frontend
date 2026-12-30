@@ -7,8 +7,11 @@ import { AppText } from '@/components/ui/app-text';
 import {
   Brand,
   FontWeight,
+  IconSize,
+  Icons,
   LetterSpacing,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -22,9 +25,6 @@ import {
 } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
 import { getRequestErrorMessage } from '@/lib/auth-error';
-
-const checkIcon = require('@/assets/svg/terms/check.svg');
-const nonCheckIcon = require('@/assets/svg/terms/non_check.svg');
 
 export default function TermsAgreementScreen() {
   const { bottomSafeInset, height, horizontalPadding } = useResponsiveLayout();
@@ -147,7 +147,7 @@ export default function TermsAgreementScreen() {
           </View>
 
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: allSelected }} onPress={toggleAll} style={styles.selectAllButton}>
-            <Image source={allSelected ? checkIcon : nonCheckIcon} style={styles.checkIcon} />
+            <Image source={allSelected ? Icons.terms.checked : Icons.terms.unchecked} style={styles.checkIcon} />
             <AppText localize={false} variant="sectionTitle" style={[styles.selectAllText, allSelected && styles.selectAllTextSelected]}>필수 항목 모두 체크하기</AppText>
           </Pressable>
 
@@ -164,7 +164,7 @@ export default function TermsAgreementScreen() {
                     accessibilityState={{ checked: isSelected }}
                     onPress={() => toggleTerm(document.type)}
                     style={styles.termCheckButton}>
-                    <Image source={isSelected ? checkIcon : nonCheckIcon} style={styles.rowCheck} />
+                    <Image source={isSelected ? Icons.terms.checked : Icons.terms.unchecked} style={styles.rowCheck} />
                     <AppText localize={false} variant="text" style={styles.termLabel}>{`[필수] ${document.title}`}</AppText>
                   </Pressable>
                   <Pressable accessibilityLabel={`${document.title} 상세 보기`} onPress={() => router.push({ pathname: '/terms-detail', params: { document: document.type } })} style={styles.detailButton}>
@@ -239,12 +239,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
     borderRadius: Radius.md,
     flexDirection: 'row',
-    minHeight: 56,
+    minHeight: Size.buttonRegular,
     paddingHorizontal: Spacing.buttonHorizontal,
   },
   checkIcon: {
-    height: 24,
-    width: 24,
+    height: IconSize.lg,
+    width: IconSize.lg,
   },
   selectAllText: {
     color: '#8A9194',
@@ -264,17 +264,17 @@ const styles = StyleSheet.create({
   termRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   termCheckButton: {
     alignItems: 'center',
     flex: 1,
     flexDirection: 'row',
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   rowCheck: {
-    height: 24,
-    width: 24,
+    height: Size.check,
+    width: Size.check,
   },
   termLabel: {
     color: '#6F7376',
@@ -284,9 +284,9 @@ const styles = StyleSheet.create({
   },
   detailButton: {
     alignItems: 'center',
-    height: 40,
+    height: Size.controlSmall,
     justifyContent: 'center',
-    width: 33,
+    width: Size.detailButtonWidth,
   },
   detailChevron: {
     color: '#8A9194',
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.buttonSmall,
     justifyContent: 'center',
     marginTop: Spacing.xl,
-    minHeight: 63,
+    minHeight: Size.primaryButtonHeight,
   },
   completeButtonSelected: {
     backgroundColor: Brand[400],

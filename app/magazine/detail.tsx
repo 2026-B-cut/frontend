@@ -5,9 +5,11 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   FontWeight,
   Radius,
+  Size,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -225,7 +227,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   magazineImage: {
-    aspectRatio: 360 / 2112,
+    aspectRatio: AspectRatio.magazinePage,
     width: '100%',
   },
   selectionContent: {
@@ -247,7 +249,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing.sm,
     marginBottom: Spacing[10],
-    minHeight: 76,
+    minHeight: Size.cardMinHeight,
     padding: Spacing[10],
   },
   selectedCandidateCard: {
@@ -256,8 +258,8 @@ const styles = StyleSheet.create({
   },
   candidatePhoto: {
     borderRadius: Radius.smPlus,
-    height: 56,
-    width: 56,
+    height: Size.candidatePhoto,
+    width: Size.candidatePhoto,
   },
   candidateCopy: {
     flex: 1,
@@ -275,9 +277,9 @@ const styles = StyleSheet.create({
     borderColor: '#B8C2C6',
     borderRadius: Radius.full,
     borderWidth: 1,
-    height: 24,
+    height: Size.check,
     justifyContent: 'center',
-    width: 24,
+    width: Size.check,
   },
   selectedCheck: {
     backgroundColor: Brand[500],

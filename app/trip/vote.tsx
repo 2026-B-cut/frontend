@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import {
   Brand,
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -50,7 +51,7 @@ export default function MissionVoteScreen() {
               return (
                 <ScalePressable accessibilityState={{ disabled: isPhotoDisabled }} disabled={isPhotoDisabled} key={submission.id} onPress={() => setSelectedSubmissionId(submission.id)} pressedScale={0.97} style={[styles.photoCard, isSelected && styles.selectedPhotoCard, isOwnSubmission && styles.ownPhotoCard]}>
                   <Image contentFit="cover" source={{ uri: submission.imageUrl }} style={styles.photo} />
-                  {isSelected ? <View style={styles.selectedBadge}><Ionicons color="#FFFFFF" name="checkmark" size={18} /></View> : null}
+                  {isSelected ? <View style={styles.selectedBadge}><Ionicons color="#FFFFFF" name="checkmark" size={IconSize.sm} /></View> : null}
                 </ScalePressable>
               );
             })}

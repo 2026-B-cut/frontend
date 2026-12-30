@@ -1,11 +1,14 @@
+import {
+  Size,
+} from '@/constants/design';
 import type { MissionJudgementStatus, MissionSession } from '@/lib/mission-session-api';
 
 // 미션 촬영 화면에서 사용하는 상수와 순수 판정·시간 계산을 담당합니다.
-export const MISSION_CARD_SOURCE_WIDTH = 164;
-export const MISSION_CARD_SOURCE_HEIGHT = 209;
-export const MISSION_CARD_WIDTH = 350;
+export const MISSION_CARD_SOURCE_WIDTH = Size.frameSourceWidth;
+export const MISSION_CARD_SOURCE_HEIGHT = Size.frameSourceHeight;
+export const MISSION_CARD_WIDTH = Size.captureCardWidth;
 export const MISSION_CARD_HEIGHT = Math.round(MISSION_CARD_WIDTH * (MISSION_CARD_SOURCE_HEIGHT / MISSION_CARD_SOURCE_WIDTH));
-export const MISSION_CARD_COLLAPSED_VISIBLE_HEIGHT = 66;
+export const MISSION_CARD_COLLAPSED_VISIBLE_HEIGHT = Size.captureCardPeek;
 
 export function wait(ms: number) {
   return new Promise((resolve) => {

@@ -3,6 +3,7 @@ import { ActivityIndicator, Modal, View } from 'react-native';
 
 import {
   Brand,
+  IconSize,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -122,7 +123,7 @@ export function TripInviteCreate({
 
             <Pressable accessibilityRole="button" accessibilityLabel="초대 링크 복사하기" onPress={onCopyInviteLink} style={styles.copyInviteButton}>
               <AppText variant="message" style={styles.copyInviteText}>링크 복사하기</AppText>
-              <Ionicons color="#626E75" name="copy-outline" size={27} />
+              <Ionicons color="#626E75" name="copy-outline" size={IconSize.action} />
             </Pressable>
             {message ? <AppText variant="caption" style={styles.inviteMessageText}>{message}</AppText> : null}
           </Pressable>

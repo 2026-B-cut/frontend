@@ -3,13 +3,11 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
 import {
+  Images,
   Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { styles } from '@/features/trip/capture/mission-capture-styles';
-
-const waitingIcon = require('@/assets/svg/active/waiting_icon.svg');
-const blueEffect = require('@/assets/svg/effect/blue_ellipse.svg');
 
 type MissionReviewWaitingViewProps = {
   bottomSafeInset?: number;
@@ -25,8 +23,8 @@ export function MissionReviewWaitingView({ bottomSafeInset = 0, topSafeInset = 0
       </View>
 
       <View style={styles.waitingIllustrationArea}>
-          <Image blurRadius={6} contentFit="contain" pointerEvents="none" source={blueEffect} style={styles.waitingBlueEffect} />
-        <Image accessibilityLabel="쉿" contentFit="contain" source={waitingIcon} style={styles.waitingIllustration} />
+          <Image blurRadius={6} contentFit="contain" pointerEvents="none" source={Images.effects.blueEllipse} style={styles.waitingBlueEffect} />
+        <Image accessibilityLabel="쉿" contentFit="contain" source={Images.trip.waiting} style={styles.waitingIllustration} />
       </View>
 
       <View style={styles.waitingCopy}>

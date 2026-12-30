@@ -3,6 +3,9 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, PanResponder, View } from 'react-native';
 
+import {
+  Icons,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useEffect, useRef } from 'react';
 import { AppText } from '@/components/ui/app-text';
@@ -11,9 +14,6 @@ import type { TripSchedule } from '@/lib/trip-schedule-api';
 
 import { formatDateRange, isClosedSchedule } from '../trip-hub-data';
 import { styles } from '../trip-hub-styles';
-
-const crownIcon = require('@/assets/svg/active/crown.svg');
-const galleryIcon = require('@/assets/svg/active/gallery.svg');
 
 type ScheduleCardProps = {
   deletingScheduleId: string | null;
@@ -92,7 +92,7 @@ export function ScheduleCard({
         <View style={styles.scheduleInfo}>
           <View style={styles.scheduleTitleRow}>
             <AppText variant="listLabel" numberOfLines={1} style={styles.scheduleTitle}>{schedule.roomName}</AppText>
-            {isCreator ? <Image source={crownIcon} style={styles.crownBadge} contentFit="contain" /> : null}
+            {isCreator ? <Image source={Icons.trip.crown} style={styles.crownBadge} contentFit="contain" /> : null}
           </View>
           <AppText variant="caption" numberOfLines={1} style={styles.scheduleDate}>{formatDateRange(schedule)}</AppText>
         </View>
@@ -108,7 +108,7 @@ export function ScheduleCard({
           {isPinned ? <AppText variant="label" style={styles.pinnedLabel}>진행 중</AppText> : <View style={styles.dragHandleBox} {...panResponder.panHandlers}><AppText variant="inherit" style={styles.dragHandle}>≡</AppText></View>}
         </View>
       ) : (
-        isClosed ? <Image accessibilityLabel="결과 보기" source={galleryIcon} style={styles.galleryIcon} contentFit="contain" /> : <AppText variant="inherit" style={styles.chevron}>›</AppText>
+        isClosed ? <Image accessibilityLabel="결과 보기" source={Icons.trip.gallery} style={styles.galleryIcon} contentFit="contain" /> : <AppText variant="inherit" style={styles.chevron}>›</AppText>
       )}
     </>
   );

@@ -3,10 +3,13 @@
 import { StyleSheet } from 'react-native';
 
 import {
+  AspectRatio,
   Brand,
   FontWeight,
+  IconSize,
   LineHeight,
   Radius,
+  Size,
   Spacing,
   TextSymbol,
 } from '@/constants/design';
@@ -24,10 +27,10 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: 'flex-start',
-    height: 50,
+    height: Size.backButtonHeight,
     justifyContent: 'center',
     marginBottom: Spacing[22],
-    width: 54,
+    width: Size.backButtonWidth,
   },
   backIcon: {
     color: '#111111',
@@ -48,7 +51,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#ffffff',
     borderRadius: Radius.themeCard,
-    height: 98,
+    height: Size.themeCardHeight,
     justifyContent: 'center',
     flex: 1,
   },
@@ -57,9 +60,9 @@ export const styles = StyleSheet.create({
     borderWidth: 3,
   },
   themeIcon: {
-    height: 40,
+    height: IconSize.missionTheme,
     marginBottom: Spacing.xs,
-    width: 40,
+    width: IconSize.missionTheme,
   },
   themeLabel: {
     color: '#000000',
@@ -131,8 +134,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Brand[500],
     borderRadius: Radius.pill,
     justifyContent: 'center',
-    minHeight: 38,
-    minWidth: 62,
+    minHeight: Size.compactButton,
+    minWidth: Size.addMissionMinWidth,
     paddingHorizontal: Spacing.buttonHorizontal,
   },
   addedMissionButton: {
@@ -140,8 +143,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#8A9194',
     borderRadius: Radius.pill,
     justifyContent: 'center',
-    minHeight: 38,
-    minWidth: 62,
+    minHeight: Size.compactButton,
+    minWidth: Size.addMissionMinWidth,
     paddingHorizontal: Spacing.buttonHorizontal,
   },
   addMissionButtonText: {
@@ -156,14 +159,14 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xl,
   },
   missionPhoto: {
-    aspectRatio: 1.55,
+    aspectRatio: AspectRatio.missionPreview,
     backgroundColor: '#eef3f5',
     borderRadius: Radius.smPlus,
     overflow: 'hidden',
     width: '100%',
   },
   photoPlaceholder: {
-    aspectRatio: 1.55,
+    aspectRatio: AspectRatio.missionPreview,
     backgroundColor: '#eef3f5',
     borderRadius: Radius.smPlus,
     width: '100%',
@@ -221,15 +224,15 @@ export const styles = StyleSheet.create({
     gap: Spacing[10],
   },
   dateGridScroll: {
-    maxHeight: 210,
+    maxHeight: Size.dateGridMaxHeight,
   },
   dateOption: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
     borderRadius: Radius.pill,
-    height: 47,
+    height: Size.dateCell,
     justifyContent: 'center',
-    width: 47,
+    width: Size.dateCell,
   },
   selectedDateOption: {
     backgroundColor: Brand[200],
@@ -250,7 +253,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Brand[500],
     borderRadius: Radius.pill,
-    height: 50,
+    height: Size.buttonMedium,
     justifyContent: 'center',
     marginTop: Spacing[17],
     width: '100%',
@@ -264,7 +267,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.cardSmall,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    minHeight: 70,
+    minHeight: Size.scheduleItemHeight,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },

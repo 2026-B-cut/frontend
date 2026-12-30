@@ -5,6 +5,8 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } f
 
 import {
   Brand,
+  IconSize,
+  Icons,
   Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -15,8 +17,6 @@ import { ScalePressable } from '@/components/scale-pressable';
 
 import { styles } from '../styles';
 import { useAuthKeyboard } from '../hooks/use-auth-keyboard';
-
-const kakaoTalk = require('@/assets/svg/kakaotalk.svg');
 
 type AuthFormLayoutProps = {
   autoLogin: boolean;
@@ -77,7 +77,7 @@ export function AuthFormLayout({
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Pressable accessibilityLabel="뒤로가기" disabled={isSubmitting} hitSlop={12} onPress={onBack}>
-            <Ionicons color="#10161F" name="chevron-back" size={27} />
+            <Ionicons color="#10161F" name="chevron-back" size={IconSize.action} />
           </Pressable>
         </View>
 
@@ -95,7 +95,7 @@ export function AuthFormLayout({
               onPress={onToggleAutoLogin}
               style={styles.autoLoginRow}>
               <View style={[styles.checkbox, autoLogin && styles.checkedBox]}>
-                {autoLogin ? <Ionicons color="#FFFFFF" name="checkmark" size={14} /> : null}
+                {autoLogin ? <Ionicons color="#FFFFFF" name="checkmark" size={IconSize.xs} /> : null}
               </View>
               <AppText variant="text" style={styles.autoLoginText}>자동 로그인</AppText>
             </ScalePressable>
@@ -127,7 +127,7 @@ export function AuthFormLayout({
               disabled={isSubmitting}
               onPress={onKakaoLogin}
               style={styles.kakaoButton}>
-              <Image source={kakaoTalk} style={styles.kakaoIcon} />
+              <Image source={Icons.auth.kakaoTalk} style={styles.kakaoIcon} />
             </ScalePressable>
           </View>
         ) : null}
