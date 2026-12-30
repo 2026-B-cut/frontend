@@ -17,3 +17,15 @@ export {
   avatarEmojiSize,
   type TypographyVariant,
 } from './typography';
+
+// 여백과 간격
+export {
+  Spacing,
+  type SpacingKey,
+} from './spacing';
+
+// 모서리 반경
+export {
+  Radius,
+  type RadiusKey,
+} from './radius';
