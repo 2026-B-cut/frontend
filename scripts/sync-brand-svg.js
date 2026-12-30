@@ -5,6 +5,7 @@ const { join } = require('node:path');
 const { Brand } = require('../constants/design/colors.ts');
 
 const root = join(__dirname, '../assets');
+const checkOnly = process.argv.includes('--check');
 
 for (const file of readdirSync(root, { recursive: true })) {
   if (!file.endsWith('.svg')) continue;
@@ -22,6 +23,12 @@ for (const file of readdirSync(root, { recursive: true })) {
   });
 
   if (updated !== source) {
+    if (checkOnly) {
+      console.error(`${file}의 브랜드 색상이 다릅니다. npm run colors:sync를 실행하세요.`);
+      process.exitCode = 1;
+      continue;
+    }
+
     writeFileSync(path, updated);
     console.log(file);
   }
