@@ -3,7 +3,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import type { ReactNode } from 'react';
 
@@ -52,8 +55,8 @@ export function AuthFormLayout({
 }: AuthFormLayoutProps) {
   const { authScrollRef, keyboardHeight, keepFocusedInputVisible } = useAuthKeyboard();
   const isKeyboardVisible = keyboardHeight > 0;
-  const authBottomInset = isKeyboardVisible ? 0 : Math.max(bottomSafeInset, 12);
-  const keyboardScrollPadding = isKeyboardVisible ? Math.max(keyboardHeight - topInset, 120) : 28;
+  const authBottomInset = isKeyboardVisible ? Spacing.none : Math.max(bottomSafeInset, Spacing.sm);
+  const keyboardScrollPadding = isKeyboardVisible ? Math.max(keyboardHeight - topInset, Spacing.keyboardScrollMin) : Spacing[28];
 
   return (
     <KeyboardAvoidingView
@@ -67,7 +70,7 @@ export function AuthFormLayout({
           {
             paddingHorizontal: horizontalPadding,
             paddingBottom: keyboardScrollPadding,
-            paddingTop: topInset + 8,
+            paddingTop: topInset + Spacing.xs,
           },
         ]}
         keyboardShouldPersistTaps="handled"

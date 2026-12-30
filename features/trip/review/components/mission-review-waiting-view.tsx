@@ -2,6 +2,9 @@ import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { styles } from '@/features/trip/capture/mission-capture-styles';
 
@@ -15,7 +18,7 @@ type MissionReviewWaitingViewProps = {
 
 export function MissionReviewWaitingView({ bottomSafeInset = 0, topSafeInset = 0 }: MissionReviewWaitingViewProps) {
   return (
-    <View style={[styles.waitingContainer, { paddingBottom: bottomSafeInset + 20, paddingTop: topSafeInset + 86 }]}>
+    <View style={[styles.waitingContainer, { paddingBottom: bottomSafeInset + Spacing.lg, paddingTop: topSafeInset + Spacing.reviewWaitingTop }]}>
       <StatusBar style="dark" />
       <View style={styles.waitingHeader}>
         <AppText variant="heading" style={styles.waitingTitle}>사진 감상 시작!</AppText>

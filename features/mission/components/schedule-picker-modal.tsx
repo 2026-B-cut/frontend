@@ -2,7 +2,10 @@
 
 import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -41,7 +44,7 @@ export function SchedulePickerModal({
   return (
     <Modal animationType="slide" transparent visible={visible} onRequestClose={onClose}>
       <Pressable accessibilityLabel="일정 선택 닫기" onPress={onClose} style={[styles.modalBackdrop, styles.dateModalBackdrop]}>
-        <Pressable style={[styles.schedulePanel, styles.dateSchedulePanel, { paddingBottom: bottomSafeInset + 22 }]}>
+        <Pressable style={[styles.schedulePanel, styles.dateSchedulePanel, { paddingBottom: bottomSafeInset + Spacing[22] }]}>
           <AppText variant="title" style={styles.schedulePanelTitle}>
             {selectedScheduleForDate ? '담을 날짜를 선택해 주세요' : '담을 일정을 선택해 주세요'}
           </AppText>

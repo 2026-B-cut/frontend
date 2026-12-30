@@ -5,6 +5,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 export const MATCH_COLOR = Brand[500];
@@ -19,7 +21,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
     justifyContent: 'center',
-    paddingBottom: 42,
+    paddingBottom: Spacing[42],
   },
   homeLogoText: {
     height: 42,
@@ -27,27 +29,27 @@ export const styles = StyleSheet.create({
   },
   homeSubtitle: {
     color: '#70777B',
-    marginTop: 20,
+    marginTop: Spacing.lg,
   },
   homeLogoMap: {
     height: 170,
-    marginTop: 72,
+    marginTop: Spacing.homeLogoTop,
     width: 218,
   },
   homeBottomArea: {
     alignItems: 'center',
-    gap: 34,
-    marginBottom: 24,
+    gap: Spacing[34],
+    marginBottom: Spacing.sectionGap,
   },
   homeKakaoButton: {
     alignItems: 'center',
     backgroundColor: '#FFE812',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     flexDirection: 'row',
-    gap: 10,
+    gap: Spacing.buttonGap,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.xl,
     width: '95%',
   },
   homeKakaoIcon: {
@@ -61,7 +63,7 @@ export const styles = StyleSheet.create({
   homeLinkRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 14,
+    gap: Spacing.itemGap,
     justifyContent: 'center',
   },
   homeDivider: {
@@ -78,33 +80,33 @@ export const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    paddingBottom: 48,
+    paddingBottom: Spacing.contentBottom,
   },
   header: {
     height: 48,
     justifyContent: 'center',
   },
   formArea: {
-    gap: 11,
-    marginTop: 62,
+    gap: Spacing.formGap,
+    marginTop: Spacing.loginFormTop,
   },
   title: {
     color: '#10161F',
-    marginBottom: 32,
+    marginBottom: Spacing.xxl,
   },
   input: {
     backgroundColor: '#F5F5F5',
     borderColor: 'transparent',
-    borderRadius: 12,
+    borderRadius: Radius.input,
     borderWidth: 1.5,
     color: '#151A20',
     minHeight: 49,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.md,
   },
   passwordLabel: {
     color: '#8A9194',
-    marginLeft: 6,
-    marginTop: 8,
+    marginLeft: Spacing[6],
+    marginTop: Spacing.xs,
   },
   matchInput: {
     borderColor: MATCH_COLOR,
@@ -113,29 +115,29 @@ export const styles = StyleSheet.create({
     borderColor: MISMATCH_COLOR,
   },
   passwordMessage: {
-    marginLeft: 6,
-    marginTop: 6,
+    marginLeft: Spacing[6],
+    marginTop: Spacing[6],
   },
   verifyDescription: {
     color: '#8A9194',
-    marginBottom: 3,
+    marginBottom: Spacing[3],
   },
   messageText: {
     color: MISMATCH_COLOR,
     lineHeight: LineHeight.description,
-    marginHorizontal: 6,
+    marginHorizontal: Spacing[6],
   },
   autoLoginRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 8,
-    marginLeft: 3,
-    marginTop: 8,
+    gap: Spacing.xs,
+    marginLeft: Spacing[3],
+    marginTop: Spacing.xs,
   },
   checkbox: {
     alignItems: 'center',
     borderColor: '#8A9194',
-    borderRadius: 13,
+    borderRadius: Radius.checkbox,
     borderWidth: 2,
     height: 20,
     justifyContent: 'center',
@@ -151,9 +153,9 @@ export const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: Brand[100],
-    borderRadius: 14,
+    borderRadius: Radius.button,
     justifyContent: 'center',
-    marginTop: 32,
+    marginTop: Spacing.xxl,
     minHeight: 63,
   },
   disabledButton: {
@@ -166,7 +168,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
+    paddingHorizontal: Spacing[14],
   },
   promptText: {
     color: '#8A9194',
@@ -176,8 +178,8 @@ export const styles = StyleSheet.create({
   },
   easyLoginArea: {
     alignItems: 'center',
-    gap: 16,
-    marginTop: 83,
+    gap: Spacing.md,
+    marginTop: Spacing.easyLoginTop,
   },
   easyLoginText: {
     color: '#8A9194',
@@ -185,7 +187,7 @@ export const styles = StyleSheet.create({
   kakaoButton: {
     alignItems: 'center',
     backgroundColor: '#FFE812',
-    borderRadius: 38,
+    borderRadius: Radius.kakaoButton,
     height: 56,
     justifyContent: 'center',
     width: 56,

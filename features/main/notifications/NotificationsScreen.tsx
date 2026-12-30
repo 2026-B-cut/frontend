@@ -4,6 +4,9 @@ import { router } from 'expo-router';
 import { Alert, ScrollView, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -217,7 +220,7 @@ export default function NotificationsScreen() {
   return (
     <View style={styles.container}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding, paddingTop: topInset }}
+        contentContainerStyle={{ paddingBottom: bottomActionInset + Spacing.scrollBottom, paddingHorizontal: horizontalPadding, paddingTop: topInset }}
         showsVerticalScrollIndicator={false}>
         <View style={[styles.inner, { maxWidth: contentMaxWidth }]}>
           <TopBar onBack={() => router.back()} title="알림 설정" />

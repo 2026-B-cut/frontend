@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 // 미션 참여 화면의 참여자 목록과 하단 액션 스타일입니다.
@@ -27,12 +29,12 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     color: '#8A9194',
-    marginTop: 12,
+    marginTop: Spacing.sm,
   },
   content: {
     flexGrow: 1,
-    paddingBottom: 28,
-    paddingTop: 47,
+    paddingBottom: Spacing[28],
+    paddingTop: Spacing.participationTop,
   },
   title: {
     color: '#10161F',
@@ -40,18 +42,18 @@ export const styles = StyleSheet.create({
   },
   description: {
     color: '#8A9194',
-    marginTop: 10,
+    marginTop: Spacing[10],
     textAlign: 'center',
   },
   leaderCard: {
     alignItems: 'center',
     backgroundColor: Brand[50],
-    borderRadius: 20,
+    borderRadius: Radius.card,
     flexDirection: 'row',
-    gap: 13,
-    marginTop: 99,
+    gap: Spacing[13],
+    marginTop: Spacing.leaderCardTop,
     minHeight: 59,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.cardPadding,
   },
   leaderName: {
     color: '#10161F',
@@ -59,9 +61,9 @@ export const styles = StyleSheet.create({
   },
   leaderBadge: {
     backgroundColor: Brand[200],
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    borderRadius: Radius.badge,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   leaderBadgeText: {
     color: Brand[400],
@@ -69,24 +71,24 @@ export const styles = StyleSheet.create({
   },
   participantCard: {
     backgroundColor: '#F6F9FB',
-    borderRadius: 20,
-    marginTop: 22,
-    paddingBottom: 10,
-    paddingHorizontal: 16,
-    paddingTop: 17,
+    borderRadius: Radius.card,
+    marginTop: Spacing[22],
+    paddingBottom: Spacing[10],
+    paddingHorizontal: Spacing.cardPadding,
+    paddingTop: Spacing[17],
   },
   participantLabel: {
     color: '#8A9194',
-    marginBottom: 8,
+    marginBottom: Spacing.xs,
   },
   memberRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 13,
+    gap: Spacing[13],
     minHeight: 68,
   },
   lastMemberRow: {
-    marginBottom: 0,
+    marginBottom: Spacing.none,
   },
   memberName: {
     color: '#10161F',
@@ -95,11 +97,11 @@ export const styles = StyleSheet.create({
   },
   bottomAction: {
     backgroundColor: '#FFFFFF',
-    paddingTop: 12,
+    paddingTop: Spacing.sm,
   },
   startButton: {
     alignItems: 'center',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 63,
     justifyContent: 'center',
   },
@@ -117,7 +119,7 @@ export const styles = StyleSheet.create({
   },
   participationButton: {
     alignItems: 'center',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 63,
     justifyContent: 'center',
   },
@@ -135,7 +137,7 @@ export const styles = StyleSheet.create({
   },
   message: {
     color: '#D06958',
-    marginTop: 18,
+    marginTop: Spacing[18],
     textAlign: 'center',
   },
 });

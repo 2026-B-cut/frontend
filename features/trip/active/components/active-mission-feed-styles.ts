@@ -3,43 +3,45 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 // active 여행 화면의 미션 사진 피드 스타일입니다.
 export const styles = StyleSheet.create({
   feedPanel: {
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    marginHorizontal: -24,
-    marginTop: 28,
+    borderTopLeftRadius: Radius.sheet,
+    borderTopRightRadius: Radius.sheet,
+    marginHorizontal: -Spacing.screenHorizontal,
+    marginTop: Spacing[28],
     minHeight: 520,
-    paddingBottom: 28,
-    paddingHorizontal: 24,
-    paddingTop: 18,
+    paddingBottom: Spacing.sheetPadding,
+    paddingHorizontal: Spacing.screenHorizontal,
+    paddingTop: Spacing[18],
   },
   emptyFeedPanel: {
     minHeight: 0,
-    paddingBottom: 30,
+    paddingBottom: Spacing[30],
   },
   dayLabel: {
     borderBottomColor: '#E7EAEB',
     borderBottomWidth: 1,
     color: '#8A9194',
-    marginHorizontal: -24,
-    marginBottom: 28,
-    paddingBottom: 14,
-    paddingHorizontal: 24,
+    marginHorizontal: -Spacing.screenHorizontal,
+    marginBottom: Spacing[28],
+    paddingBottom: Spacing[14],
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   feedMissionItem: {
     flexDirection: 'row',
-    gap: 15,
-    paddingBottom: 38,
+    gap: Spacing[15],
+    paddingBottom: Spacing[38],
   },
   feedIcon: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 42,
     justifyContent: 'center',
     width: 42,
@@ -56,23 +58,23 @@ export const styles = StyleSheet.create({
   },
   feedLocation: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   feedPhotoRow: {
-    gap: 14,
-    paddingRight: 24,
-    paddingTop: 22,
+    gap: Spacing.itemGap,
+    paddingRight: Spacing.xl,
+    paddingTop: Spacing[22],
   },
   feedPhoto: {
     backgroundColor: '#E3E9EC',
-    borderRadius: 14,
+    borderRadius: Radius.mdPlus,
     height: 170,
     width: 128,
   },
   stateBox: {
     alignItems: 'center',
-    paddingHorizontal: 28,
-    paddingTop: 28,
+    paddingHorizontal: Spacing[28],
+    paddingTop: Spacing[28],
   },
   stateText: {
     color: '#8A9194',
@@ -81,7 +83,7 @@ export const styles = StyleSheet.create({
   },
   emptyBox: {
     alignItems: 'center',
-    paddingVertical: 34,
+    paddingVertical: Spacing[34],
   },
   emptyTitle: {
     color: '#2D3C43',
@@ -89,7 +91,7 @@ export const styles = StyleSheet.create({
   emptyText: {
     color: '#8A9194',
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
     textAlign: 'center',
   },
 });

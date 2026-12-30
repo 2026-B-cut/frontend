@@ -3,7 +3,10 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Modal, RefreshControl, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { AppTextInput } from '@/components/ui/app-text-input';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -174,7 +177,7 @@ export default function AdminAnnouncementsScreen() {
         </View>
       ) : (
         <FlatList
-          contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding }]}
+          contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + Spacing.scrollBottom, paddingHorizontal: horizontalPadding }]}
           data={items}
           keyExtractor={(item) => String(item.id)}
           ListEmptyComponent={<AppText variant="text" style={styles.message}>{errorMessage || '등록된 공지가 없어요.'}</AppText>}

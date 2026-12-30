@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 
 import {
+  Spacing,
   TripHeadingSize,
 } from '@/constants/design';
 import { FlowButton, FlowScreen } from '@/components/flow-screen';
@@ -36,9 +37,9 @@ export default function TripInviteScreen() {
   const hasInviteParams = Boolean(inviteToken);
   const hasScheduleParams = Boolean(scheduleId);
   const avatarSize = isCompactWidth ? 54 : 60;
-  const contentTopGap = isTallScreen ? 38 : 22;
-  const companionsTopGap = isTallScreen ? 28 : 20;
-  const startButtonPadding = isTallScreen ? 18 : 15;
+  const contentTopGap = isTallScreen ? Spacing.formSectionTop : Spacing[22];
+  const companionsTopGap = isTallScreen ? Spacing[28] : Spacing.lg;
+  const startButtonPadding = isTallScreen ? Spacing.tripButtonVerticalTall : Spacing.tripButtonVertical;
   const titleSize = isCompactWidth ? TripHeadingSize.invite.compact : TripHeadingSize.invite.regular;
   const openTripHub = useCallback(() => router.replace('/trip/hub'), []);
   const {

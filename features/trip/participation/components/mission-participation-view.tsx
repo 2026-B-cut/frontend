@@ -1,7 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -52,7 +55,7 @@ export function MissionParticipationView({
 }: MissionParticipationViewProps) {
   return (
     <View style={styles.container}>
-      <View style={[styles.closeHeader, { paddingTop: topSafeInset + 14, paddingHorizontal: horizontalPadding }]}>
+      <View style={[styles.closeHeader, { paddingTop: topSafeInset + Spacing[14], paddingHorizontal: horizontalPadding }]}>
         {isMissionLeader ? (
           <ScalePressable accessibilityLabel={isMissionLeader ? '미션 취소' : '미션 참여 닫기'} disabled={isSubmitting} onPress={() => void handleClose()} pressedScale={0.86} style={styles.closeButton}>
             <Ionicons color="#1D252B" name="close" size={32} />
@@ -98,7 +101,7 @@ export function MissionParticipationView({
           </ScrollView>
 
           {isMissionLeader ? (
-            <View style={[styles.bottomAction, { paddingBottom: bottomSafeInset + 22, paddingHorizontal: horizontalPadding }]}>
+            <View style={[styles.bottomAction, { paddingBottom: bottomSafeInset + Spacing[22], paddingHorizontal: horizontalPadding }]}>
               <ScalePressable
                 disabled={isSubmitting || participantCount === 0 || !['WAITING', 'READY'].includes(session?.status ?? '')}
                 onPress={() => void handleStart()}
@@ -108,7 +111,7 @@ export function MissionParticipationView({
               </ScalePressable>
             </View>
           ) : canChangeParticipation ? (
-            <View style={[styles.bottomAction, { paddingBottom: bottomSafeInset + 22, paddingHorizontal: horizontalPadding }]}>
+            <View style={[styles.bottomAction, { paddingBottom: bottomSafeInset + Spacing[22], paddingHorizontal: horizontalPadding }]}>
               <ScalePressable
                 disabled={isSubmitting}
                 onPress={() => void handleParticipation(isMyParticipationActive ? 'PASS' : 'PARTICIPATE')}

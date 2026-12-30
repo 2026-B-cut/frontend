@@ -6,6 +6,8 @@ import {
   FontWeight,
   LetterSpacing,
   LineHeight,
+  Radius,
+  Spacing,
   Typography,
 } from '@/constants/design';
 
@@ -48,7 +50,7 @@ export const styles = StyleSheet.create({
   },
   profileInfo: {
     alignItems: 'center',
-    marginTop: 35,
+    marginTop: Spacing[35],
   },
   avatarButton: {
     height: 110,
@@ -58,7 +60,7 @@ export const styles = StyleSheet.create({
   editBadge: {
     alignItems: 'center',
     backgroundColor: '#CECECE',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     bottom: 5,
     height: 30,
     justifyContent: 'center',
@@ -68,11 +70,11 @@ export const styles = StyleSheet.create({
   },
   username: {
     color: '#10161F',
-    marginTop: 15,
+    marginTop: Spacing[15],
   },
   accountSummarySection: {
-    paddingBottom: 28,
-    paddingTop: 26,
+    paddingBottom: Spacing[28],
+    paddingTop: Spacing.sectionTop,
   },
   accountLoadingState: {
     alignItems: 'center',
@@ -81,10 +83,10 @@ export const styles = StyleSheet.create({
   },
   accountLoadingText: {
     color: '#8A9194',
-    marginTop: 12,
+    marginTop: Spacing.sm,
   },
   accountSection: {
-    marginBottom: 26,
+    marginBottom: Spacing[26],
     width: '100%',
   },
   accountCard: {
@@ -93,14 +95,14 @@ export const styles = StyleSheet.create({
   },
   accountSectionTitle: {
     color: '#53666D',
-    marginBottom: 9,
+    marginBottom: Spacing.sectionTitleGap,
   },
   accountDetailRow: {
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
     minHeight: 72,
-    paddingVertical: 14,
+    paddingVertical: Spacing[14],
   },
   accountRowLabel: {
     color: '#10161F',
@@ -109,19 +111,19 @@ export const styles = StyleSheet.create({
   accountRowValue: {
     color: '#10161F',
     flexShrink: 1,
-    marginLeft: 10,
+    marginLeft: Spacing[10],
     maxWidth: '58%',
     textAlign: 'right',
   },
   menuSection: {
     alignItems: 'center',
-    paddingTop: 27,
+    paddingTop: Spacing[27],
   },
   menuCard: {
     backgroundColor: '#ffffff',
-    borderRadius: 20,
-    paddingHorizontal: 34,
-    paddingVertical: 20,
+    borderRadius: Radius.card,
+    paddingHorizontal: Spacing[34],
+    paddingVertical: Spacing.lg,
     width: '100%',
   },
   menuRow: {
@@ -133,7 +135,7 @@ export const styles = StyleSheet.create({
   menuLeft: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 16,
+    gap: Spacing.md,
   },
   menuText: {
     color: '#10161F',
@@ -141,7 +143,7 @@ export const styles = StyleSheet.create({
   menuDivider: {
     backgroundColor: '#E7ECEE',
     height: 1,
-    marginVertical: 8,
+    marginVertical: Spacing.xs,
   },
   deleteAccountText: {
     color: '#C74444',
@@ -151,19 +153,19 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(16, 22, 31, 0.38)',
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.xl,
   },
   languageModal: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    padding: 24,
+    borderRadius: Radius.panel,
+    padding: Spacing.xl,
     width: '100%',
   },
   deleteAccountModal: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 24,
+    borderRadius: Radius.modal,
     maxWidth: 390,
-    padding: 24,
+    padding: Spacing.xl,
     width: '100%',
   },
   deleteAccountModalHeader: {
@@ -174,7 +176,7 @@ export const styles = StyleSheet.create({
   deleteAccountIcon: {
     alignItems: 'center',
     backgroundColor: '#FFF1F0',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 46,
     justifyContent: 'center',
     width: 46,
@@ -182,23 +184,23 @@ export const styles = StyleSheet.create({
   deleteAccountModalTitle: {
     color: '#10161F',
     letterSpacing: LetterSpacing.snug,
-    marginTop: 17,
+    marginTop: Spacing[17],
   },
   deleteAccountModalDescription: {
     color: '#59666B',
-    marginTop: 8,
+    marginTop: Spacing.xs,
   },
   deletedDataCard: {
     backgroundColor: '#F6FAFB',
-    borderRadius: 14,
-    marginTop: 17,
-    paddingHorizontal: 15,
-    paddingVertical: 13,
+    borderRadius: Radius.cardSmall,
+    marginTop: Spacing[17],
+    paddingHorizontal: Spacing[15],
+    paddingVertical: Spacing[13],
   },
   deletedDataTitle: {
     color: '#53666D',
     fontWeight: FontWeight.bold,
-    marginBottom: 7,
+    marginBottom: Spacing[7],
   },
   deletedDataItem: {
     alignItems: 'center',
@@ -207,9 +209,9 @@ export const styles = StyleSheet.create({
   },
   deletedDataBullet: {
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 4,
-    marginRight: 9,
+    marginRight: Spacing[9],
     width: 4,
   },
   deletedDataText: {
@@ -220,29 +222,29 @@ export const styles = StyleSheet.create({
   deleteAccountNotice: {
     color: '#8A9194',
     lineHeight: LineHeight.caption,
-    marginTop: 12,
+    marginTop: Spacing.sm,
   },
   agreementRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    marginTop: 17,
+    marginTop: Spacing[17],
     minHeight: 28,
   },
   agreementText: {
     color: '#3E494D',
     flex: 1,
     lineHeight: LineHeight.captionRelaxed,
-    marginLeft: 8,
+    marginLeft: Spacing.xs,
   },
   deleteAccountButtonRow: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 22,
+    gap: Spacing.buttonGap,
+    marginTop: Spacing[22],
   },
   cancelDeleteButton: {
     alignItems: 'center',
     backgroundColor: '#F1F5F6',
-    borderRadius: 13,
+    borderRadius: Radius.deleteButton,
     flex: 1,
     height: 50,
     justifyContent: 'center',
@@ -253,7 +255,7 @@ export const styles = StyleSheet.create({
   confirmDeleteButton: {
     alignItems: 'center',
     backgroundColor: '#C74444',
-    borderRadius: 13,
+    borderRadius: Radius.deleteButton,
     flex: 1,
     height: 50,
     justifyContent: 'center',
@@ -282,19 +284,19 @@ export const styles = StyleSheet.create({
   modalDescription: {
     color: '#6E767B',
     lineHeight: LineHeight.bodySmall,
-    marginBottom: 16,
-    marginTop: 8,
+    marginBottom: Spacing.md,
+    marginTop: Spacing.xs,
   },
   languageOption: {
     alignItems: 'center',
     borderColor: '#E2E7E9',
-    borderRadius: 14,
+    borderRadius: Radius.mdPlus,
     borderWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 10,
+    marginTop: Spacing[10],
     minHeight: 54,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.md,
   },
   selectedLanguageOption: {
     backgroundColor: Brand[50],

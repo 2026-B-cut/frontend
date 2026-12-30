@@ -8,6 +8,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 import { ScalePressable } from '@/components/scale-pressable';
 import { AppText } from '@/components/ui/app-text';
@@ -97,7 +99,7 @@ export default function WelcomeScreen() {
         <Rect fill="url(#welcome-background)" height={height} width={width} />
       </Svg>
 
-      <View style={[styles.content, { paddingBottom: bottomSafeInset + 28, paddingTop: Math.max(topSafeInset + 52, height * 0.145) }]}>
+      <View style={[styles.content, { paddingBottom: bottomSafeInset + Spacing[28], paddingTop: Math.max(topSafeInset + Spacing.onboardingTop, height * 0.145) }]}>
         <View style={styles.copy}>
           <AppText variant="heading" style={styles.title}>찌그까와{`\n`}여행을 시작해요</AppText>
           <AppText variant="body" style={styles.subtitle}>AI 미션을 따라 숨은 로컬을 발견하고{`\n`}여행을 매거진으로 남길 수 있어요</AppText>
@@ -108,7 +110,7 @@ export default function WelcomeScreen() {
           cachePolicy="memory-disk"
           contentFit="contain"
           source={welcomeImage}
-          style={[styles.image, { height: imageSize, marginTop: Math.max(76, height * 0.12), width: imageSize }]}
+          style={[styles.image, { height: imageSize, marginTop: Math.max(Spacing.onboardingImageGap, height * 0.12), width: imageSize }]}
           transition={0}
         />
 
@@ -129,7 +131,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   copy: {
     alignItems: 'flex-start',
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#8A9194',
     fontWeight: FontWeight.medium,
-    marginTop: 31,
+    marginTop: Spacing[31],
   },
   image: {
     alignSelf: 'center',
@@ -152,7 +154,7 @@ const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 63,
     justifyContent: 'center',
     width: '100%',

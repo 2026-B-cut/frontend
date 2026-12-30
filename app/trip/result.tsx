@@ -1,7 +1,10 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
@@ -67,7 +70,7 @@ export default function MissionResultScreen() {
           <ActivityIndicator color={Brand[500]} />
         </View>
       ) : winnerSubmission ? (
-        <View style={[styles.resultContent, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]}>
+        <View style={[styles.resultContent, { paddingBottom: bottomSafeInset + Spacing.lg, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + Spacing.missionScreenTop }]}>
           <View style={styles.resultHeading}>
             <AppText variant="heading" style={styles.title}>친구들이{`\n`}가장 많이 선택한 사진</AppText>
             <View pointerEvents="none" style={styles.effects}>

@@ -3,6 +3,9 @@ import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { Animated, PanResponderInstance, StyleSheet, View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { MissionCard } from '@/components/mission-card';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -76,7 +79,7 @@ export function MissionCaptureCameraView({
         style={StyleSheet.absoluteFill}
       />
 
-      <View pointerEvents="box-none" style={[styles.topControls, { paddingTop: topSafeInset + 24 }]}>
+      <View pointerEvents="box-none" style={[styles.topControls, { paddingTop: topSafeInset + Spacing.xl }]}>
         <ScalePressable accessibilityLabel="닫기" onPress={onClose} pressedScale={0.86} style={styles.iconButton}>
           <Image contentFit="contain" source={cameraBackIcon} style={styles.closeIcon} />
         </ScalePressable>

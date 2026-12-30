@@ -1,21 +1,25 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 
 export const styles = StyleSheet.create({
   container: {
-    marginTop: 51,
+    marginTop: Spacing.routeTop,
   },
   dayCard: {
-    marginBottom: 18,
+    marginBottom: Spacing[18],
   },
   dayHeader: {
     alignItems: 'center',
     backgroundColor: Brand[100],
-    borderRadius: 8,
+    borderRadius: Radius.sm,
     flexDirection: 'row',
     minHeight: 40,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.md,
   },
   dayToggle: {
     alignItems: 'center',
@@ -25,18 +29,18 @@ export const styles = StyleSheet.create({
   },
   dayTitle: {
     color: '#10161F',
-    marginLeft: 23,
+    marginLeft: Spacing[23],
   },
   dayDate: {
     color: '#8A9194',
-    marginLeft: 12,
+    marginLeft: Spacing.sm,
   },
   routeButton: {
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
     minHeight: 40,
-    paddingLeft: 10,
+    paddingLeft: Spacing[10],
   },
   routeButtonText: {
     color: Brand[600],
@@ -45,17 +49,17 @@ export const styles = StyleSheet.create({
     opacity: 0.45,
   },
   missionList: {
-    gap: 22,
-    marginLeft: 103,
-    marginTop: 22,
+    gap: Spacing[22],
+    marginLeft: Spacing.routeMissionIndent,
+    marginTop: Spacing[22],
   },
   missionRow: {
     backgroundColor: '#F5F5F5',
-    borderRadius: 20,
+    borderRadius: Radius.card,
     justifyContent: 'center',
     minHeight: 63,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.sm,
   },
   missionCopy: {
     flex: 1,
@@ -65,6 +69,6 @@ export const styles = StyleSheet.create({
   },
   missionLocation: {
     color: '#8A9194',
-    marginTop: 5,
+    marginTop: Spacing.descriptionGap,
   },
 });

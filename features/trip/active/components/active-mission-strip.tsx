@@ -2,7 +2,10 @@ import { Image } from 'expo-image';
 import { ScrollView, View } from 'react-native';
 import { Rect, Svg } from 'react-native-svg';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
@@ -73,7 +76,7 @@ export function ActiveMissionStrip({
             return (
               <ScalePressable disabled={!isTodayMission || isPlayBlocked} key={mission.scheduleMissionId} onPress={() => onOpenMissionSession(mission)} pressedScale={0.96} style={[styles.photoTile, isPlayBlocked && styles.blockedMissionTile]}>
                 <Svg height="100%" pointerEvents="none" style={styles.photoTileGradient} viewBox="0 0 82 96" width="100%">
-                  <Rect fill={isTodayMission ? Brand[300] : '#C3D2D7'} height="96" rx="28" width="82" x="0" y="0" />
+                  <Rect fill={isTodayMission ? Brand[300] : '#C3D2D7'} height="96" rx={Radius.missionStrip} width="82" x="0" y="0" />
                 </Svg>
                 <View style={styles.photoTileInner}>
                   <View style={[styles.missionTileContent, isTodayMission ? styles.todayMissionTileInner : styles.futureMissionTileInner]}>

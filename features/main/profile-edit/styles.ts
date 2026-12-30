@@ -5,6 +5,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
   Typography,
 } from '@/constants/design';
 
@@ -42,7 +44,7 @@ export const styles = StyleSheet.create({
   },
   avatarArea: {
     alignItems: 'center',
-    paddingTop: 66,
+    paddingTop: Spacing.profileAvatarTop,
   },
   avatarButton: {
     height: 110,
@@ -52,7 +54,7 @@ export const styles = StyleSheet.create({
   editBadge: {
     alignItems: 'center',
     backgroundColor: '#CECECE',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     bottom: 5,
     height: 30,
     justifyContent: 'center',
@@ -61,7 +63,7 @@ export const styles = StyleSheet.create({
     width: 30,
   },
   formArea: {
-    marginTop: 64,
+    marginTop: Spacing.profileFormTop,
   },
   label: {
     color: '#10161F',
@@ -77,7 +79,7 @@ export const styles = StyleSheet.create({
     color: '#10161F',
     flex: 1,
     minHeight: 56,
-    padding: 0,
+    padding: Spacing.none,
   },
   clearButton: {
     alignItems: 'center',
@@ -87,13 +89,13 @@ export const styles = StyleSheet.create({
   },
   messageText: {
     color: '#D35B4F',
-    marginTop: 10,
+    marginTop: Spacing[10],
   },
   saveButton: {
     alignItems: 'center',
     alignSelf: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     minHeight: 65,
     width: '100%',
@@ -118,10 +120,10 @@ export const styles = StyleSheet.create({
   },
   profileSheet: {
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 24,
-    paddingTop: 32,
+    borderTopLeftRadius: Radius.xxl,
+    borderTopRightRadius: Radius.xxl,
+    paddingHorizontal: Spacing.screenHorizontal,
+    paddingTop: Spacing.xxl,
   },
   sheetTitle: {
     color: '#10161F',
@@ -129,26 +131,26 @@ export const styles = StyleSheet.create({
   },
   sheetPreviewWrap: {
     alignItems: 'center',
-    marginTop: 42,
+    marginTop: Spacing[42],
   },
   profileOptionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: Spacing.listGap,
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: Spacing.lg,
   },
   futureImageOption: {
     alignItems: 'center',
     backgroundColor: '#EFEFEF',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 58,
     justifyContent: 'center',
     width: 58,
   },
   profileOptionButton: {
     borderColor: 'transparent',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     borderWidth: 3,
     height: 58,
     overflow: 'hidden',
@@ -163,18 +165,18 @@ export const styles = StyleSheet.create({
   },
   sheetMessageText: {
     color: '#D35B4F',
-    marginTop: 12,
+    marginTop: Spacing.sm,
     textAlign: 'center',
   },
   sheetActionRow: {
     flexDirection: 'row',
-    gap: 16,
-    marginTop: 18,
+    gap: Spacing.md,
+    marginTop: Spacing.actionGap,
   },
   sheetDeleteButton: {
     alignItems: 'center',
     backgroundColor: Brand[200],
-    borderRadius: 18,
+    borderRadius: Radius.lgPlus,
     flex: 1,
     height: 58,
     justifyContent: 'center',
@@ -185,7 +187,7 @@ export const styles = StyleSheet.create({
   sheetSaveButton: {
     alignItems: 'center',
     backgroundColor: Brand[500],
-    borderRadius: 18,
+    borderRadius: Radius.lgPlus,
     flex: 1,
     height: 58,
     justifyContent: 'center',

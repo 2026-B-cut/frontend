@@ -9,6 +9,7 @@ import {
   FontWeight,
   LetterSpacing,
   LineHeight,
+  Spacing,
 } from '@/constants/design';
 import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
@@ -89,7 +90,7 @@ export default function TermsDetailScreen() {
       </Svg>
       <ScrollView
         bounces={false}
-        contentContainerStyle={{ paddingBottom: bottomSafeInset + 38, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 32 }}
+        contentContainerStyle={{ paddingBottom: bottomSafeInset + Spacing.termsBottom, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + Spacing.xxl }}
         showsVerticalScrollIndicator={false}>
         <TopBar onBack={() => router.back()} title="" />
 
@@ -125,37 +126,37 @@ const styles = StyleSheet.create({
     color: '#10161F',
     lineHeight: LineHeight.termsTitle,
     letterSpacing: LetterSpacing.compact,
-    marginBottom: 20,
-    marginTop: 39,
+    marginBottom: Spacing.lg,
+    marginTop: Spacing[39],
   },
   content: {
     color: '#9EA5A9',
-    marginTop: 16,
+    marginTop: Spacing.md,
   },
   documentSection: {
-    paddingTop: 2,
+    paddingTop: Spacing[2],
   },
   documentTitle: {
     color: '#10161F',
     fontWeight: FontWeight.semiBold,
     lineHeight: LineHeight.sheetTitle,
-    marginTop: 22,
+    marginTop: Spacing[22],
   },
   documentDivider: {
     backgroundColor: '#E7ECEE',
     height: 1,
-    marginTop: 30,
+    marginTop: Spacing[30],
   },
   loadingState: {
     alignItems: 'center',
-    paddingTop: 50,
+    paddingTop: Spacing.termsLoadingTop,
   },
   loadingText: {
     color: '#9EA5A9',
-    marginTop: 14,
+    marginTop: Spacing[14],
   },
   errorText: {
     color: '#8A9194',
-    marginTop: 32,
+    marginTop: Spacing.xxl,
   },
 });

@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 import {
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 // active 여행 화면의 미션 시작 팝업 스타일입니다.
@@ -13,13 +15,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   missionStartDialog: {
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    borderTopLeftRadius: Radius.sheet,
+    borderTopRightRadius: Radius.sheet,
     minHeight: 450,
     overflow: 'hidden',
-    paddingBottom: 22,
-    paddingHorizontal: 20,
-    paddingTop: 30,
+    paddingBottom: Spacing.panelPadding,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.dialogPadding,
     position: 'relative',
     width: '100%',
   },
@@ -40,7 +42,7 @@ export const styles = StyleSheet.create({
   },
   missionStartCardIcon: {
     height: 150,
-    marginVertical: 12,
+    marginVertical: Spacing.sm,
     width: 150,
   },
   missionStartQuestion: {
@@ -49,22 +51,22 @@ export const styles = StyleSheet.create({
   },
   missionStartDescription: {
     fontWeight: FontWeight.medium,
-    marginTop: 8,
+    marginTop: Spacing.xs,
     maxWidth: 320,
     textAlign: 'center',
   },
   missionStartMessage: {
     color: '#C94435',
     lineHeight: LineHeight.bodySmall,
-    marginTop: 14,
+    marginTop: Spacing[14],
     textAlign: 'center',
   },
   missionStartButton: {
     alignItems: 'center',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 55,
     justifyContent: 'center',
-    marginTop: 28,
+    marginTop: Spacing[28],
     width: '100%',
   },
   missionStartButtonText: {

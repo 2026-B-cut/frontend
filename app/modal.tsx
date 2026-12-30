@@ -1,6 +1,9 @@
 import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { usePressGuard } from '@/lib/press-guard';
@@ -31,10 +34,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: Spacing.lg,
   },
   link: {
-    marginTop: 15,
-    paddingVertical: 15,
+    marginTop: Spacing[15],
+    paddingVertical: Spacing[15],
   },
 });

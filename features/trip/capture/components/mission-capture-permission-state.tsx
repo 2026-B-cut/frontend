@@ -2,6 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { styles } from '@/features/trip/capture/mission-capture-styles';
@@ -26,7 +29,7 @@ export function MissionCapturePermissionState({ bottomSafeInset, onClose, onRequ
   }
 
   return (
-    <View style={[styles.stateScreen, { paddingBottom: bottomSafeInset + 32, paddingTop: topSafeInset + 24 }]}>
+    <View style={[styles.stateScreen, { paddingBottom: bottomSafeInset + Spacing.sectionBottom, paddingTop: topSafeInset + Spacing.xl }]}>
       <StatusBar hidden />
       <ScalePressable accessibilityLabel="닫기" onPress={onClose} pressedScale={0.86} style={styles.permissionCloseButton}>
         <Ionicons color="#ffffff" name="close" size={34} />

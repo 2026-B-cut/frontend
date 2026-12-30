@@ -3,6 +3,9 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, Modal, View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
@@ -58,8 +61,8 @@ export function ProfileImageSheet({
           style={[
             styles.profileSheet,
             {
-              marginBottom: BOTTOM_NAVIGATION_RESERVED_HEIGHT - 42,
-              paddingBottom: Math.max(bottomActionInset - 20, 18),
+              marginBottom: BOTTOM_NAVIGATION_RESERVED_HEIGHT - Spacing[42],
+              paddingBottom: Math.max(bottomActionInset - Spacing.lg, Spacing[18]),
               transform: [{ translateY: sheetTranslateY }],
             },
           ]}>

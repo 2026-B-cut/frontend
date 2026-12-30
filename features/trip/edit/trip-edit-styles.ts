@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
   TextSymbol,
   Typography,
 } from '@/constants/design';
@@ -21,16 +23,16 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#10161F',
-    marginTop: 28,
+    marginTop: Spacing[28],
   },
   inputBox: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    borderRadius: Radius.input,
     flexDirection: 'row',
     height: 51,
-    marginTop: 18,
-    paddingHorizontal: 22,
+    marginTop: Spacing[18],
+    paddingHorizontal: Spacing[22],
   },
   input: {
     color: '#8A9194',
@@ -39,7 +41,7 @@ export const styles = StyleSheet.create({
   clearText: {
     alignItems: 'center',
     backgroundColor: '#8A9194',
-    borderRadius: 20,
+    borderRadius: Radius.xl,
     color: '#ffffff',
     ...TextSymbol.clearSmall,
     height: 22,
@@ -48,11 +50,11 @@ export const styles = StyleSheet.create({
   },
   inputMessage: {
     color: '#D06958',
-    marginLeft: 12,
-    marginTop: 6,
+    marginLeft: Spacing.sm,
+    marginTop: Spacing[6],
   },
   periodTitle: {
-    marginTop: 38,
+    marginTop: Spacing.formSectionTop,
   },
   periodDisabled: {
     opacity: 0.55,
@@ -60,18 +62,18 @@ export const styles = StyleSheet.create({
   periodRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 18,
+    gap: Spacing[10],
+    marginTop: Spacing[18],
   },
   dateBox: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    borderRadius: Radius.md,
     flex: 1,
     flexDirection: 'row',
     height: 47,
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: Spacing.lg,
   },
   changedDateBox: {
     backgroundColor: Brand[100],
@@ -91,16 +93,16 @@ export const styles = StyleSheet.create({
   },
   durationText: {
     color: '#8A9194',
-    marginLeft: 12,
-    marginTop: 10,
+    marginLeft: Spacing.sm,
+    marginTop: Spacing[10],
   },
   companionTitle: {
-    marginTop: 38,
+    marginTop: Spacing.formSectionTop,
   },
   peopleRow: {
-    gap: 8,
-    paddingBottom: 2,
-    paddingTop: 20,
+    gap: Spacing.xs,
+    paddingBottom: Spacing[2],
+    paddingTop: Spacing.lg,
   },
   personItem: {
     alignItems: 'center',
@@ -109,7 +111,7 @@ export const styles = StyleSheet.create({
   addPerson: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
-    borderRadius: 44,
+    borderRadius: Radius.avatar,
     height: 56,
     justifyContent: 'center',
     width: 56,
@@ -121,7 +123,7 @@ export const styles = StyleSheet.create({
   avatar: {
     alignItems: 'center',
     backgroundColor: Brand[100],
-    borderRadius: 44,
+    borderRadius: Radius.avatar,
     height: 56,
     justifyContent: 'center',
     position: 'relative',
@@ -140,7 +142,7 @@ export const styles = StyleSheet.create({
   removePerson: {
     alignItems: 'center',
     backgroundColor: '#10161F',
-    borderRadius: 15,
+    borderRadius: Radius.removePerson,
     elevation: 6,
     height: 20,
     justifyContent: 'center',
@@ -156,7 +158,7 @@ export const styles = StyleSheet.create({
   },
   personName: {
     color: '#8A9194',
-    marginTop: 8,
+    marginTop: Spacing.xs,
     maxWidth: 82,
     textAlign: 'center',
   },
@@ -164,7 +166,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 18,
+    marginTop: Spacing[18],
   },
   missionHeaderText: {
     color: '#10161F',
@@ -173,30 +175,30 @@ export const styles = StyleSheet.create({
   missionChevron: {
     color: '#10161F',
     ...TextSymbol.missionChevron,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   missionSubtitle: {
     color: '#8A9194',
-    marginTop: 8,
+    marginTop: Spacing.xs,
   },
   missionList: {
     backgroundColor: '#F8FAFB',
-    borderRadius: 18,
-    gap: 10,
-    marginTop: 18,
-    padding: 12,
+    borderRadius: Radius.lgPlus,
+    gap: Spacing[10],
+    marginTop: Spacing[18],
+    padding: Spacing.sm,
   },
   emptyMission: {
     color: '#8A9194',
-    padding: 14,
+    padding: Spacing[14],
   },
   missionItem: {
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 14,
+    borderRadius: Radius.cardSmall,
     flexDirection: 'row',
-    gap: 8,
-    padding: 12,
+    gap: Spacing.xs,
+    padding: Spacing.sm,
   },
   missionCopy: {
     flex: 1,
@@ -207,11 +209,11 @@ export const styles = StyleSheet.create({
   },
   missionDate: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   missionAction: {
     alignItems: 'center',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     height: 34,
     justifyContent: 'center',
     width: 34,
@@ -225,7 +227,7 @@ export const styles = StyleSheet.create({
   },
   message: {
     color: '#D06958',
-    marginTop: 18,
+    marginTop: Spacing[18],
   },
   bottomBar: {
     backgroundColor: '#fff',
@@ -237,7 +239,7 @@ export const styles = StyleSheet.create({
   saveButton: {
     alignItems: 'center',
     backgroundColor: Brand[100],
-    borderRadius: 42,
+    borderRadius: Radius.buttonLarge,
     height: 63,
     justifyContent: 'center',
   },

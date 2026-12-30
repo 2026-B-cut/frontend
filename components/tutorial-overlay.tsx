@@ -5,6 +5,8 @@ import { useMemo, useState } from 'react';
 import {
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -37,7 +39,7 @@ type TutorialOverlayProps = {
   target?: TutorialTarget | null;
 };
 
-export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message, messageGap = 40, messageOffsetY = 0, messagePlacement = 'below', nextLabel, onNext, onPrev, onSkip, onTargetSwipe, onTargetPress, shape = 'roundedRect', startButton = false, target }: TutorialOverlayProps) {
+export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message, messageGap = Spacing.xxxl, messageOffsetY = 0, messagePlacement = 'below', nextLabel, onNext, onPrev, onSkip, onTargetSwipe, onTargetPress, shape = 'roundedRect', startButton = false, target }: TutorialOverlayProps) {
   const [overlaySize, setOverlaySize] = useState({ height: 0, width: 0 });
   const targetSwipeResponder = useMemo(
     () => PanResponder.create({
@@ -60,12 +62,12 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
   );
   const messageHeight = onNext || onPrev ? (message ? 106 : 52) : 72;
   const messageTop = (messagePlacement === 'center'
-    ? Math.max(24, overlaySize.height / 2 - messageHeight / 2)
+    ? Math.max(Spacing.xl, overlaySize.height / 2 - messageHeight / 2)
     : messagePlacement === 'above' && target
-      ? Math.max(24, target.y - messageHeight - messageGap)
+      ? Math.max(Spacing.xl, target.y - messageHeight - messageGap)
       : target
-        ? Math.min(target.y + target.height + messageGap, Math.max(24, overlaySize.height - messageHeight - messageGap))
-        : Math.max(24, overlaySize.height / 2 - messageHeight / 2)) + messageOffsetY;
+        ? Math.min(target.y + target.height + messageGap, Math.max(Spacing.xl, overlaySize.height - messageHeight - messageGap))
+        : Math.max(Spacing.xl, overlaySize.height / 2 - messageHeight / 2)) + messageOffsetY;
   const shouldPlaceSkipOnLeft = avoidSkipOverlap && Boolean(
     target
     && overlaySize.width > 0
@@ -107,8 +109,8 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
                     <Rect
                       fill="#000000"
                       height={target.height}
-                      rx={shape === 'roundedRect' ? 18 : 0}
-                      ry={shape === 'roundedRect' ? 18 : 0}
+                      rx={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
+                      ry={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
                       width={target.width}
                       x={target.x}
                       y={target.y}
@@ -139,8 +141,8 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
               <Rect
                 fill="none"
                 height={target.height}
-                rx={shape === 'roundedRect' ? 18 : 0}
-                ry={shape === 'roundedRect' ? 18 : 0}
+                rx={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
+                ry={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
                 stroke="#FFFFFF"
                 strokeDasharray="6, 6"
                 strokeWidth="2"
@@ -251,8 +253,8 @@ const styles = StyleSheet.create({
     right: 24,
   },
   skipButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 5,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing[5],
     position: 'absolute',
     top: 52,
   },
@@ -275,7 +277,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 24,
+    marginTop: Spacing.xl,
     width: '100%',
   },
   navigationRowNextOnly: {
@@ -285,19 +287,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   prevButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   nextButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   startButton: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     minWidth: 176,
-    paddingHorizontal: 24,
-    paddingVertical: 13,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing[13],
   },
   prevButtonContent: {
     alignItems: 'flex-start',
@@ -319,13 +321,13 @@ const styles = StyleSheet.create({
   nextButtonUnderline: {
     backgroundColor: '#FFFFFF',
     height: 0.5,
-    marginTop: 1,
+    marginTop: Spacing[1],
     width: '100%',
   },
   swipeHint: {
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.88)',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 68,
     justifyContent: 'center',
     position: 'absolute',

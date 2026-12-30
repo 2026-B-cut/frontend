@@ -2,6 +2,9 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
@@ -45,7 +48,7 @@ export function ProfileMenu({
   onPasswordReset,
 }: ProfileMenuProps) {
   return (
-    <View style={[styles.menuSection, { paddingBottom: 30, paddingHorizontal: horizontalPadding }]}>
+    <View style={[styles.menuSection, { paddingBottom: Spacing[30], paddingHorizontal: horizontalPadding }]}>
       <View style={[styles.menuCard, { maxWidth: contentMaxWidth }]}>
         {menuItems.map((item) => (
           <ScalePressable

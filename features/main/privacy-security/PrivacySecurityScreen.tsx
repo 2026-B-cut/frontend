@@ -13,6 +13,8 @@ import {
 
 import {
   Brand,
+  Radius,
+  Spacing,
   Typography,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -173,7 +175,7 @@ export default function PrivacySecurityScreen() {
   return (
     <View style={styles.container}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding, paddingTop: topInset }}
+        contentContainerStyle={{ paddingBottom: bottomActionInset + Spacing.scrollBottom, paddingHorizontal: horizontalPadding, paddingTop: topInset }}
         showsVerticalScrollIndicator={false}>
         <View style={[styles.inner, { maxWidth: contentMaxWidth }]}>
           <TopBar onBack={() => router.back()} title="개인정보 / 보안" />
@@ -336,7 +338,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   body: {
-    paddingHorizontal: 8,
+    paddingHorizontal: Spacing.xs,
   },
   header: {
     alignItems: 'center',
@@ -359,24 +361,24 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#53666D',
-    marginBottom: 9,
-    marginTop: 26,
+    marginBottom: Spacing.sectionTitleGap,
+    marginTop: Spacing.sectionTop,
   },
   settingCard: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 0,
+    paddingHorizontal: Spacing.none,
   },
   settingRow: {
     alignItems: 'center',
     flexDirection: 'row',
     minHeight: 72,
-    paddingVertical: 14,
+    paddingVertical: Spacing[14],
   },
   settingIconWrap: {
     alignItems: 'center',
     height: 25,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: Spacing.md,
     width: 25,
   },
   settingTextGroup: {
@@ -389,7 +391,7 @@ const styles = StyleSheet.create({
   },
   settingDescription: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   rowDivider: {
     borderBottomColor: '#E7ECEE',
@@ -397,17 +399,17 @@ const styles = StyleSheet.create({
   },
   helperText: {
     color: '#8A9194',
-    paddingVertical: 14,
+    paddingVertical: Spacing[14],
   },
   toggleGroup: {
     alignItems: 'flex-end',
-    marginLeft: 10,
+    marginLeft: Spacing[10],
   },
   disabledToggle: {
     opacity: 0.5,
   },
   toggle: {
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 28,
     justifyContent: 'center',
     width: 48,
@@ -420,7 +422,7 @@ const styles = StyleSheet.create({
   },
   toggleThumb: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 22,
     position: 'absolute',
     top: 3,
@@ -433,7 +435,7 @@ const styles = StyleSheet.create({
     left: 3,
   },
   toggleState: {
-    marginTop: 3,
+    marginTop: Spacing[3],
   },
   toggleStateOn: {
     color: Brand[600],

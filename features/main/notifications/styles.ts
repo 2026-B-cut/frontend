@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 
 import {
   Brand,
+  Radius,
+  Spacing,
   Typography,
 } from '@/constants/design';
 
@@ -15,7 +17,7 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   body: {
-    paddingHorizontal: 8,
+    paddingHorizontal: Spacing.xs,
   },
   header: {
     alignItems: 'center',
@@ -40,15 +42,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
-    marginTop: 36,
+    marginTop: Spacing[36],
     minHeight: 92,
-    paddingHorizontal: 0,
+    paddingHorizontal: Spacing.none,
   },
   masterIconWrap: {
     alignItems: 'center',
     height: 25,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: Spacing.md,
     width: 25,
   },
   masterTextGroup: {
@@ -59,28 +61,28 @@ export const styles = StyleSheet.create({
   },
   masterDescription: {
     color: '#8A9194',
-    marginTop: 5,
+    marginTop: Spacing.descriptionGap,
   },
   sectionTitle: {
     color: '#53666D',
-    marginBottom: 9,
-    marginTop: 26,
+    marginBottom: Spacing.sectionTitleGap,
+    marginTop: Spacing.sectionTop,
   },
   settingCard: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 0,
+    paddingHorizontal: Spacing.none,
   },
   settingRow: {
     alignItems: 'center',
     flexDirection: 'row',
     minHeight: 72,
-    paddingVertical: 14,
+    paddingVertical: Spacing[14],
   },
   settingIconWrap: {
     alignItems: 'center',
     height: 25,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: Spacing.md,
     width: 25,
   },
   settingTextGroup: {
@@ -90,7 +92,7 @@ export const styles = StyleSheet.create({
   settingLabelRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 6,
+    gap: Spacing.iconGap,
   },
   settingLabel: {
     color: '#10161F',
@@ -101,17 +103,17 @@ export const styles = StyleSheet.create({
   },
   settingDescription: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   toggleGroup: {
     alignItems: 'flex-end',
-    marginLeft: 10,
+    marginLeft: Spacing[10],
   },
   disabledToggle: {
     opacity: 0.5,
   },
   toggle: {
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 28,
     justifyContent: 'center',
     width: 48,
@@ -124,7 +126,7 @@ export const styles = StyleSheet.create({
   },
   toggleThumb: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 22,
     position: 'absolute',
     top: 3,
@@ -137,7 +139,7 @@ export const styles = StyleSheet.create({
     left: 3,
   },
   toggleState: {
-    marginTop: 3,
+    marginTop: Spacing[3],
   },
   toggleStateOn: {
     color: Brand[600],
@@ -150,11 +152,11 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
     minHeight: 76,
-    paddingHorizontal: 0,
+    paddingHorizontal: Spacing.none,
   },
   systemSettingStatus: {
     color: Brand[400],
     ...Typography.helper,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
 });

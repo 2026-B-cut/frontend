@@ -2,6 +2,9 @@
 
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
@@ -67,7 +70,7 @@ export default function MissionDetailScreen() {
         contentContainerStyle={[
           styles.content,
           {
-            paddingBottom: bottomActionInset + 28,
+            paddingBottom: bottomActionInset + Spacing.scrollBottom,
             paddingHorizontal: horizontalPadding,
             paddingTop: topInset,
           },

@@ -8,6 +8,8 @@ import {
   Brand,
   FontWeight,
   LetterSpacing,
+  Radius,
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -136,7 +138,7 @@ export default function TermsAgreementScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.sheet, { height: Math.min(Math.max(height * 0.58, 480), 580), paddingBottom: Math.max(bottomSafeInset + 20, 38) }]}>
+      <View style={[styles.sheet, { height: Math.min(Math.max(height * 0.58, 480), 580), paddingBottom: Math.max(bottomSafeInset + Spacing.lg, Spacing.termsBottom) }]}>
         <View style={[styles.sheetContent, { paddingHorizontal: horizontalPadding }]}>
           <View style={styles.headingRow}>
               <View style={styles.sheetTitleLine}>
@@ -206,7 +208,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   errorText: {
     color: '#8A9194',
@@ -214,15 +216,15 @@ const styles = StyleSheet.create({
   },
   sheet: {
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 27,
-    borderTopRightRadius: 27,
+    borderTopLeftRadius: Radius.termsSheet,
+    borderTopRightRadius: Radius.termsSheet,
   },
   sheetContent: {
     flex: 1,
-    paddingTop: 27,
+    paddingTop: Spacing[27],
   },
   headingRow: {
-    marginBottom: 25,
+    marginBottom: Spacing[25],
   },
   sheetTitleLine: {
     alignItems: 'center',
@@ -235,10 +237,10 @@ const styles = StyleSheet.create({
   selectAllButton: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    borderRadius: Radius.md,
     flexDirection: 'row',
     minHeight: 56,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.buttonHorizontal,
   },
   checkIcon: {
     height: 24,
@@ -246,18 +248,18 @@ const styles = StyleSheet.create({
   },
   selectAllText: {
     color: '#8A9194',
-    marginLeft: 14,
+    marginLeft: Spacing[14],
   },
   selectAllTextSelected: {
     color: '#667276',
   },
   groupLabel: {
     color: '#6F7376',
-    marginTop: 38,
-    marginBottom: 13,
+    marginTop: Spacing.formSectionTop,
+    marginBottom: Spacing[13],
   },
   termList: {
-    gap: 1,
+    gap: Spacing[1],
   },
   termRow: {
     alignItems: 'center',
@@ -278,7 +280,7 @@ const styles = StyleSheet.create({
     color: '#6F7376',
     flex: 1,
     fontWeight: FontWeight.medium,
-    marginLeft: 11,
+    marginLeft: Spacing[11],
   },
   detailButton: {
     alignItems: 'center',
@@ -293,9 +295,9 @@ const styles = StyleSheet.create({
   completeButton: {
     alignItems: 'center',
     backgroundColor: Brand[100],
-    borderRadius: 10,
+    borderRadius: Radius.buttonSmall,
     justifyContent: 'center',
-    marginTop: 24,
+    marginTop: Spacing.xl,
     minHeight: 63,
   },
   completeButtonSelected: {

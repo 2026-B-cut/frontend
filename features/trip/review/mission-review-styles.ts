@@ -4,6 +4,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
   Typography,
 } from '@/constants/design';
 
@@ -17,7 +19,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingBottom: 12,
+    paddingBottom: Spacing.sm,
   },
   backButton: {
     alignItems: 'center',
@@ -44,7 +46,7 @@ export const styles = StyleSheet.create({
   centerState: {
     alignItems: 'center',
     flex: 1,
-    gap: 10,
+    gap: Spacing[10],
     justifyContent: 'center',
   },
   stateText: {
@@ -66,12 +68,12 @@ export const styles = StyleSheet.create({
   },
   readyCard: {
     backgroundColor: '#ffffff',
-    borderRadius: 18,
-    padding: 22,
+    borderRadius: Radius.lgPlus,
+    padding: Spacing.panelPadding,
   },
   memberList: {
-    gap: 10,
-    marginVertical: 22,
+    gap: Spacing[10],
+    marginVertical: Spacing[22],
   },
   memberRow: {
     alignItems: 'center',
@@ -79,7 +81,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 10,
+    paddingVertical: Spacing[10],
   },
   memberName: {
     color: '#111820',
@@ -110,12 +112,12 @@ export const styles = StyleSheet.create({
     color: Brand[500],
     ...Typography.body,
     fontWeight: FontWeight.medium,
-    marginTop: 32,
+    marginTop: Spacing.xxl,
     textAlign: 'center',
   },
   content: {
     flexGrow: 1,
-    paddingBottom: 14,
+    paddingBottom: Spacing[14],
   },
   reviewStage: {
     flex: 1
@@ -123,14 +125,14 @@ export const styles = StyleSheet.create({
   pageDots: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 8,
+    gap: Spacing.xs,
     height: 27,
     justifyContent: 'center',
-    paddingTop: 4
+    paddingTop: Spacing.xxs
   },
   pageDot: {
     backgroundColor: '#D0D3D5',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 8,
     width: 8
   },
@@ -139,8 +141,8 @@ export const styles = StyleSheet.create({
   },
   progressBox: {
     backgroundColor: Brand[100],
-    borderRadius: 14,
-    padding: 14,
+    borderRadius: Radius.cardSmall,
+    padding: Spacing[14],
   },
   progressTitle: {
     color: '#111820',
@@ -151,7 +153,7 @@ export const styles = StyleSheet.create({
     color: '#D86C59',
     ...Typography.subtitle,
     fontWeight: FontWeight.black,
-    marginTop: 6,
+    marginTop: Spacing[6],
   },
   timerDangerText: {
     color: '#C94435',
@@ -162,7 +164,7 @@ export const styles = StyleSheet.create({
   progressText: {
     color: '#5C737D',
     ...Typography.message,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   photoCard: {
     alignItems: 'center',
@@ -172,7 +174,7 @@ export const styles = StyleSheet.create({
   photoTransitionOverlay: {
     alignItems: 'center',
     backgroundColor: 'rgba(12, 24, 30, 0.52)',
-    borderRadius: 20,
+    borderRadius: Radius.xl,
     bottom: 0,
     justifyContent: 'center',
     left: '5%',
@@ -183,11 +185,11 @@ export const styles = StyleSheet.create({
   transitionCheck: {
     alignItems: 'center',
     borderColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     borderWidth: 2,
     height: 30,
     justifyContent: 'center',
-    marginBottom: 12,
+    marginBottom: Spacing.sm,
     width: 30,
   },
   transitionTitle: {
@@ -196,7 +198,7 @@ export const styles = StyleSheet.create({
   },
   transitionDescription: {
     color: '#FFFFFF',
-    marginTop: 3,
+    marginTop: Spacing[3],
     textAlign: 'center',
   },
   keyboardPhotoCard: {
@@ -205,17 +207,17 @@ export const styles = StyleSheet.create({
   },
   photo: {
     aspectRatio: 3 / 4,
-    borderRadius: 20,
+    borderRadius: Radius.xl,
     width: '90%',
   },
   anonymousLabel: {
     color: '#7D868C',
     ...Typography.text,
-    marginTop: 10,
+    marginTop: Spacing[10],
   },
   commentPanel: {
-    gap: 9,
-    paddingTop: 10,
+    gap: Spacing[9],
+    paddingTop: Spacing[10],
   },
   sectionTitle: {
     color: '#111820',
@@ -226,31 +228,31 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     backgroundColor: '#F6F9FB',
-    borderRadius: 20,
+    borderRadius: Radius.xl,
     flexDirection: 'row',
     maxWidth: '96%',
     minHeight: 58,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: Spacing[14],
+    paddingVertical: Spacing.xs,
   },
   avatar: {
     alignItems: 'center',
     backgroundColor: '#D7DADD',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 35,
     justifyContent: 'center',
-    marginRight: 12,
+    marginRight: Spacing.sm,
     overflow: 'hidden',
     width: 35
   },
   commentCopy: {
     flexShrink: 1,
-    paddingRight: 5
+    paddingRight: Spacing[5]
   },
   commentAuthor: {
     color: '#30363A',
     fontWeight: FontWeight.semiBold,
-    marginBottom: 2,
+    marginBottom: Spacing.inlineGap,
   },
   commentText: {
     color: '#8A9194',
@@ -266,29 +268,29 @@ export const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: '#10161F',
-    marginBottom: 8,
+    marginBottom: Spacing.xs,
   },
   inputPanel: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
-    paddingBottom: 14,
-    paddingHorizontal: 30,
-    paddingTop: 8,
+    paddingBottom: Spacing[14],
+    paddingHorizontal: Spacing[30],
+    paddingTop: Spacing.xs,
   },
   input: {
     backgroundColor: '#F5F7F8',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     color: '#111820',
     flex: 1,
     height: 58,
-    paddingLeft: 22,
-    paddingRight: 58,
+    paddingLeft: Spacing[22],
+    paddingRight: Spacing.reviewInputRight,
   },
   sendButton: {
     alignItems: 'center',
     backgroundColor: Brand[300],
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 38,
     justifyContent: 'center',
     position: 'absolute',
@@ -302,10 +304,10 @@ export const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 14,
+    borderRadius: Radius.button,
     justifyContent: 'center',
     minHeight: 52,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.buttonHorizontal,
   },
   primaryButtonText: {
     color: '#ffffff',
@@ -318,12 +320,12 @@ export const styles = StyleSheet.create({
   message: {
     alignSelf: 'center',
     backgroundColor: '#111820',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     color: '#ffffff',
     maxWidth: '90%',
     overflow: 'hidden',
-    paddingHorizontal: 14,
-    paddingVertical: 9,
+    paddingHorizontal: Spacing[14],
+    paddingVertical: Spacing[9],
     position: 'absolute',
   },
 });

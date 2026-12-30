@@ -2,6 +2,9 @@ import { useIsFocused } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 
 import { TripInviteSheet } from '@/components/trip-invite-sheet';
@@ -139,9 +142,9 @@ export default function ActiveTripScreen() {
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingBottom: missionState.missions.length > 0 ? 24 : 0,
+            paddingBottom: missionState.missions.length > 0 ? Spacing.xl : Spacing.none,
             paddingHorizontal: horizontalPadding,
-            paddingTop: topSafeInset + 28,
+            paddingTop: topSafeInset + Spacing[28],
           },
         ]}
         scrollEnabled={missionState.missions.length > 0 || isLoading || Boolean(message)}

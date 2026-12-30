@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 
@@ -12,7 +14,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: Spacing.sm,
   },
   sectionLabel: {
     color: '#8A9194',
@@ -20,9 +22,9 @@ export const styles = StyleSheet.create({
   routeLink: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 2,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
+    gap: Spacing.inlineGap,
+    paddingHorizontal: Spacing.xxs,
+    paddingVertical: Spacing[2],
   },
   routeLinkText: {
     color: Brand[500],
@@ -34,14 +36,14 @@ export const styles = StyleSheet.create({
   },
   photoStrip: {
     alignItems: 'center',
-    gap: 8,
-    paddingRight: 24,
+    gap: Spacing.xs,
+    paddingRight: Spacing.xl,
   },
   inviteTile: {
     alignItems: 'center',
     backgroundColor: '#ffffff',
     borderColor: '#E7EAEB',
-    borderRadius: 24,
+    borderRadius: Radius.xxl,
     borderWidth: 3,
     height: 98,
     justifyContent: 'center',
@@ -58,7 +60,7 @@ export const styles = StyleSheet.create({
   addTileText: {
     color: '#8A9194',
     fontWeight: FontWeight.medium,
-    marginTop: 8,
+    marginTop: Spacing.xs,
   },
   photoTile: {
     alignItems: 'center',
@@ -76,15 +78,15 @@ export const styles = StyleSheet.create({
   },
   photoTileInner: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 20,
+    borderRadius: Radius.xl,
     height: 86,
     overflow: 'hidden',
-    padding: 4,
+    padding: Spacing.xxs,
     width: 72,
   },
   missionTileContent: {
     alignItems: 'center',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     flex: 1,
     justifyContent: 'center',
     overflow: 'hidden',

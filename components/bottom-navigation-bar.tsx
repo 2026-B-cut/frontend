@@ -3,7 +3,11 @@ import { router, usePathname, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useTutorialTarget, type TutorialTargetId } from '@/components/tutorial-provider';
 
@@ -137,7 +141,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: BOTTOM_NAVIGATION_RESERVED_HEIGHT,
     justifyContent: 'space-between',
-    paddingHorizontal: 28,
+    paddingHorizontal: Spacing[28],
   },
   item: {
     alignItems: 'center',
@@ -158,7 +162,7 @@ const styles = StyleSheet.create({
   searchButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 52,
     justifyContent: 'center',
     width: 52,

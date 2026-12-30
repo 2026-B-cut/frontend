@@ -1,6 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 
 // 미션 투표 화면의 선택 카드와 하단 버튼 스타일입니다.
 export const styles = StyleSheet.create({
@@ -14,7 +18,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
-    paddingTop: 16,
+    paddingTop: Spacing.md,
   },
   title: {
     color: '#2D3C43',
@@ -22,18 +26,18 @@ export const styles = StyleSheet.create({
   },
   description: {
     color: '#8A9194',
-    marginTop: 8,
+    marginTop: Spacing.xs,
     textAlign: 'center',
   },
   photoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
-    marginTop: 52,
+    gap: Spacing.listGap,
+    marginTop: Spacing.voteGridTop,
   },
   photoCard: {
     borderColor: 'transparent',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     borderWidth: 4,
     overflow: 'hidden',
     position: 'relative',
@@ -52,7 +56,7 @@ export const styles = StyleSheet.create({
   selectedBadge: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 32,
     justifyContent: 'center',
     position: 'absolute',
@@ -62,21 +66,21 @@ export const styles = StyleSheet.create({
   },
   message: {
     color: '#D06958',
-    marginTop: 18,
+    marginTop: Spacing[18],
     textAlign: 'center',
   },
   footer: {
     backgroundColor: '#FFFFFF',
     bottom: 0,
     left: 0,
-    paddingTop: 10,
+    paddingTop: Spacing[10],
     position: 'absolute',
     right: 0,
   },
   voteButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 100,
+    borderRadius: Radius.voteButton,
     height: 63,
     justifyContent: 'center',
   },

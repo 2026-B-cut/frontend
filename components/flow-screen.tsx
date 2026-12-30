@@ -1,7 +1,11 @@
 import { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/app-text';
-import { FontWeight } from '@/constants/design';
+import {
+  FontWeight,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -41,8 +45,8 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 16,
-    paddingVertical: 24,
+    gap: Spacing.md,
+    paddingVertical: Spacing.xl,
   },
   title: {
     textAlign: 'center',
@@ -53,15 +57,15 @@ const styles = StyleSheet.create({
   },
   actions: {
     width: '100%',
-    gap: 10,
-    marginTop: 8,
+    gap: Spacing.buttonGap,
+    marginTop: Spacing.xs,
   },
   button: {
     alignItems: 'center',
-    borderRadius: 8,
+    borderRadius: Radius.sm,
     backgroundColor: '#222222',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingHorizontal: Spacing.buttonHorizontal,
+    paddingVertical: Spacing.buttonVertical,
   },
   buttonText: {
     color: '#ffffff',

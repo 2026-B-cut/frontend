@@ -5,6 +5,8 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 
@@ -18,17 +20,17 @@ export const styles = StyleSheet.create({
   },
   stepText: {
     color: Brand[500],
-    marginBottom: 8,
+    marginBottom: Spacing.xs,
   },
   heading: {
     color: '#10161F',
   },
   description: {
     color: '#8A9194',
-    marginTop: 2,
+    marginTop: Spacing.inlineGap,
   },
   calendarSection: {
-    marginTop: 38,
+    marginTop: Spacing.formSectionTop,
   },
   calendarHeader: {
     alignItems: 'center',
@@ -40,7 +42,7 @@ export const styles = StyleSheet.create({
   },
   monthButtons: {
     flexDirection: 'row',
-    gap: 16,
+    gap: Spacing.md,
   },
   monthButton: {
     alignItems: 'center',
@@ -57,7 +59,7 @@ export const styles = StyleSheet.create({
   },
   weekdayRow: {
     flexDirection: 'row',
-    marginTop: 24,
+    marginTop: Spacing.xl,
   },
   weekdayText: {
     color: '#10161F',
@@ -67,7 +69,7 @@ export const styles = StyleSheet.create({
   calendarGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 2,
+    marginTop: Spacing.inlineGap,
     minHeight: 264,
   },
   dayCell: {
@@ -78,7 +80,7 @@ export const styles = StyleSheet.create({
   },
   rangeFill: {
     backgroundColor: Brand[200],
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 40,
     position: 'absolute',
     width: 40,
@@ -98,11 +100,11 @@ export const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
   },
   tripSetupSection: {
-    marginTop: 58,
+    marginTop: Spacing.tripSetupTop,
   },
   formLabel: {
     color: '#8A9194',
-    marginBottom: 4,
+    marginBottom: Spacing.xxs,
   },
   inputLine: {
     alignItems: 'center',
@@ -117,7 +119,7 @@ export const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     height: 42,
     includeFontPadding: false,
-    padding: 0,
+    padding: Spacing.none,
     textAlignVertical: 'center',
   },
   clearButton: {
@@ -132,13 +134,13 @@ export const styles = StyleSheet.create({
   },
   messageText: {
     color: '#D06958',
-    marginBottom: 10,
+    marginBottom: Spacing[10],
     textAlign: 'center',
   },
   nextButton: {
     alignItems: 'center',
     backgroundColor: Brand[500],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     shadowColor: Brand[500],
     shadowOffset: { height: 8, width: 0 },
@@ -163,25 +165,25 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.24)',
     flex: 1,
     justifyContent: 'flex-end',
-    paddingBottom: 63,
-    paddingHorizontal: 18,
+    paddingBottom: Spacing.inviteModalBottom,
+    paddingHorizontal: Spacing[18],
   },
   invitePanel: {
     backgroundColor: '#ffffff',
-    borderRadius: 22,
+    borderRadius: Radius.panel,
     overflow: 'hidden',
-    paddingBottom: 24,
-    paddingTop: 28,
+    paddingBottom: Spacing.xl,
+    paddingTop: Spacing.sheetPadding,
     width: '100%',
   },
   invitePanelTitle: {
     color: '#10161F',
-    paddingHorizontal: 32,
+    paddingHorizontal: Spacing.xxl,
   },
   inviteTopDivider: {
     backgroundColor: '#E8ECEF',
     height: 1,
-    marginTop: 22,
+    marginTop: Spacing[22],
   },
   inviteMiddleDivider: {
     backgroundColor: '#E8ECEF',
@@ -189,20 +191,20 @@ export const styles = StyleSheet.create({
   },
   inviteOptionsRow: {
     flexDirection: 'row',
-    gap: 8,
-    paddingBottom: 14,
-    paddingHorizontal: 32,
-    paddingTop: 14,
+    gap: Spacing.xs,
+    paddingBottom: Spacing[14],
+    paddingHorizontal: Spacing.xxl,
+    paddingTop: Spacing[14],
   },
   inviteOption: {
     alignItems: 'center',
-    gap: 7,
+    gap: Spacing.optionGap,
     width: 66,
   },
   kakaoInviteAvatar: {
     alignItems: 'center',
     backgroundColor: '#FBE339',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 56,
     justifyContent: 'center',
     width: 56,
@@ -212,7 +214,7 @@ export const styles = StyleSheet.create({
     ...TextSymbol.kakaoSmall,
   },
   inviteContactAvatar: {
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 56,
     position: 'relative',
     width: 56,
@@ -221,7 +223,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FBE339',
     borderColor: '#ffffff',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     borderWidth: 2,
     bottom: 4,
     height: 23,
@@ -241,12 +243,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     backgroundColor: '#E9EDF0',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     flexDirection: 'row',
     height: 56,
     justifyContent: 'space-between',
-    marginTop: 18,
-    paddingHorizontal: 34,
+    marginTop: Spacing.actionGap,
+    paddingHorizontal: Spacing[34],
     width: '81%',
   },
   copyInviteText: {
@@ -259,7 +261,7 @@ export const styles = StyleSheet.create({
   },
   copyIconBack: {
     borderColor: '#54676F',
-    borderRadius: 2,
+    borderRadius: Radius.dot,
     borderWidth: 2,
     height: 20,
     left: 4,
@@ -270,7 +272,7 @@ export const styles = StyleSheet.create({
   copyIconFront: {
     backgroundColor: '#E9EDF0',
     borderColor: '#54676F',
-    borderRadius: 2,
+    borderRadius: Radius.dot,
     borderWidth: 2,
     height: 20,
     left: 10,
@@ -280,7 +282,7 @@ export const styles = StyleSheet.create({
   },
   inviteMessageText: {
     color: Brand[500],
-    marginTop: 10,
-    paddingHorizontal: 32,
+    marginTop: Spacing[10],
+    paddingHorizontal: Spacing.xxl,
   },
 });

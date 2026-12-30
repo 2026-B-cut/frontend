@@ -1,7 +1,10 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { AppTextInput } from '@/components/ui/app-text-input';
@@ -102,7 +105,7 @@ export function TripEditForm({
   return (
     <View style={styles.container}>
       <View style={{ paddingHorizontal: horizontalPadding, paddingTop: topInset }}><TopBar title="여행 수정" /></View>
-      <ScrollView contentContainerStyle={{ paddingBottom: bottomSafeInset + 120, paddingHorizontal: horizontalPadding }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: bottomSafeInset + Spacing.tripEditBottom, paddingHorizontal: horizontalPadding }} showsVerticalScrollIndicator={false}>
         <AppText variant="listTitle" style={styles.sectionTitle}>일정 이름</AppText>
         <View style={styles.inputBox}>
           <AppTextInput variant="textLarge" accessibilityLabel="일정 이름" onChangeText={setScheduleName} placeholder="우정 여행" placeholderTextColor="#A3AAAE" style={styles.input} value={scheduleName} />
@@ -156,7 +159,7 @@ export function TripEditForm({
         {message ? <AppText variant="message" style={styles.message}>{message}</AppText> : null}
       </ScrollView>
 
-      <View style={[styles.bottomBar, { paddingBottom: bottomSafeInset + 10, paddingHorizontal: horizontalPadding }]}>
+      <View style={[styles.bottomBar, { paddingBottom: bottomSafeInset + Spacing[10], paddingHorizontal: horizontalPadding }]}>
         <ScalePressable accessibilityRole="button" disabled={isSaving || !canSubmit} onPress={() => void handleSave()} pressedScale={0.98} style={[styles.saveButton, canSubmit && styles.activeSaveButton]}>{isSaving ? <ActivityIndicator color={canSubmit ? '#FFFFFF' : Brand[500]} /> : <AppText variant="button" style={[styles.saveText, canSubmit && styles.activeSaveText]}>수정 완료</AppText>}</ScalePressable>
       </View>
 

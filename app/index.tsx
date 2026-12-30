@@ -7,6 +7,8 @@ import { AppText } from '@/components/ui/app-text';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -176,13 +178,13 @@ const styles = StyleSheet.create({
   },
   brandGroup: {
     alignItems: 'center',
-    gap: 28,
+    gap: Spacing[28],
     transform: [{ translateY: -36 }],
   },
   retryGroup: {
     alignItems: 'center',
-    marginTop: 36,
-    paddingHorizontal: 28,
+    marginTop: Spacing[36],
+    paddingHorizontal: Spacing[28],
   },
   retryMessage: {
     color: '#8A9194',
@@ -191,11 +193,11 @@ const styles = StyleSheet.create({
   retryButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
-    marginTop: 18,
+    borderRadius: Radius.pill,
+    marginTop: Spacing.actionGap,
     minWidth: 132,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.sm,
   },
   retryButtonText: {
     color: '#FFFFFF',

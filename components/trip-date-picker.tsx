@@ -4,6 +4,8 @@ import { Modal, StyleSheet, View } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
@@ -141,7 +143,7 @@ export function TripDatePicker({ endDate, maxDate, minDate, onClose, onConfirm, 
     <Modal animationType="slide" transparent visible={visible} onRequestClose={onClose}>
       <View style={styles.overlay}>
         <Pressable accessibilityLabel="날짜 선택 닫기" onPress={onClose} style={StyleSheet.absoluteFill} />
-        <View style={[styles.sheet, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding }]}>
+        <View style={[styles.sheet, { paddingBottom: bottomSafeInset + Spacing.lg, paddingHorizontal: horizontalPadding }]}>
           <AppText variant="title" style={styles.sheetTitle}>날짜 선택</AppText>
           <View style={styles.calendarHeader}>
             <AppText variant="listTitle" style={styles.monthTitle}>{calendarMonth.year}년 {calendarMonth.month}월</AppText>
@@ -199,13 +201,13 @@ const styles = StyleSheet.create({
   },
   sheet: {
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    paddingTop: 26,
+    borderTopLeftRadius: Radius.sheet,
+    borderTopRightRadius: Radius.sheet,
+    paddingTop: Spacing.sectionTop,
   },
   sheetTitle: {
     color: '#10161F',
-    marginBottom: 26,
+    marginBottom: Spacing[26],
   },
   calendarHeader: {
     alignItems: 'center',
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   },
   monthButtons: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Spacing.sm,
   },
   monthButton: {
     alignItems: 'center',
@@ -234,7 +236,7 @@ const styles = StyleSheet.create({
   },
   weekdayRow: {
     flexDirection: 'row',
-    marginTop: 20,
+    marginTop: Spacing.lg,
   },
   weekdayText: {
     color: '#303940',
@@ -244,7 +246,7 @@ const styles = StyleSheet.create({
   calendarGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
     minHeight: 264,
   },
   dayCell: {
@@ -262,13 +264,13 @@ const styles = StyleSheet.create({
     top: 3,
   },
   rangeStart: {
-    borderBottomLeftRadius: 28,
-    borderTopLeftRadius: 28,
+    borderBottomLeftRadius: Radius.calendarRange,
+    borderTopLeftRadius: Radius.calendarRange,
     left: 0,
   },
   rangeEnd: {
-    borderBottomRightRadius: 28,
-    borderTopRightRadius: 28,
+    borderBottomRightRadius: Radius.calendarRange,
+    borderTopRightRadius: Radius.calendarRange,
     right: 0,
   },
   dayText: {
@@ -287,10 +289,10 @@ const styles = StyleSheet.create({
   },
   confirmButton: {
     alignItems: 'center',
-    borderRadius: 42,
+    borderRadius: Radius.buttonLarge,
     height: 63,
     justifyContent: 'center',
-    marginTop: 18,
+    marginTop: Spacing.actionGap,
   },
   activeConfirmButton: {
     backgroundColor: Brand[400],

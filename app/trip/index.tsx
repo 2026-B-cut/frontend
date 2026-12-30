@@ -3,6 +3,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import {
+  Spacing,
   TripHeadingSize,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
@@ -22,10 +23,10 @@ export default function TripCreateScreen() {
   const params = useLocalSearchParams<{ pendingMissionId?: string | string[] }>();
   const pendingMissionId = getParamValue(params.pendingMissionId);
   const { bottomActionInset, horizontalPadding, isCompactWidth, isTallScreen, topInset } = useResponsiveLayout();
-  const contentTopGap = isTallScreen ? 36 : 22;
-  const nextButtonPadding = isTallScreen ? 18 : 15;
-  const bottomButtonInset = Math.max(bottomActionInset - 8, 0);
-  const nextButtonOffset = 32;
+  const contentTopGap = isTallScreen ? Spacing[36] : Spacing[22];
+  const nextButtonPadding = isTallScreen ? Spacing.tripButtonVerticalTall : Spacing.tripButtonVertical;
+  const bottomButtonInset = Math.max(bottomActionInset - Spacing.xs, Spacing.none);
+  const nextButtonOffset = Spacing.xxl;
   const titleSize = isCompactWidth ? TripHeadingSize.create.compact : TripHeadingSize.create.regular;
   const {
     calendarDays,
@@ -77,7 +78,7 @@ export default function TripCreateScreen() {
       ]}>
       <TopBar title="여행 시작하기" onBack={handleBack} />
 
-      <View style={[styles.content, { paddingBottom: 14, paddingTop: contentTopGap }]}>
+      <View style={[styles.content, { paddingBottom: Spacing[14], paddingTop: contentTopGap }]}>
         {step === 'date' ? (
           <>
             <View>

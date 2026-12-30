@@ -2,7 +2,10 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { TopBar } from '@/components/top-bar';
@@ -64,7 +67,7 @@ export default function AnnouncementsScreen() {
         <ActivityIndicator color={Brand[400]} style={styles.message} />
       ) : (
         <FlatList
-          contentContainerStyle={[styles.listContent, { paddingBottom: bottomActionInset + 28, paddingHorizontal: horizontalPadding }]}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomActionInset + Spacing.scrollBottom, paddingHorizontal: horizontalPadding }]}
           data={items}
           keyExtractor={(item) => String(item.id)}
           ListEmptyComponent={

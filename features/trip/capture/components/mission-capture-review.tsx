@@ -3,6 +3,9 @@ import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { formatRemainingTime } from '@/features/trip/capture/mission-capture-data';
@@ -55,7 +58,7 @@ export function MissionCaptureReview({
 }: MissionCaptureReviewProps) {
   if (needsRetakeAfterJudgement) {
     return (
-      <View style={[styles.failureContainer, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]}>
+      <View style={[styles.failureContainer, { paddingBottom: bottomSafeInset + Spacing.lg, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + Spacing.missionScreenTop }]}>
         <StatusBar style="dark" />
         <View style={styles.failureHeader}>
           <AppText variant="heading" style={styles.failureTitle}>거의 다 왔어요</AppText>
@@ -83,7 +86,7 @@ export function MissionCaptureReview({
   }
 
   return (
-    <View style={[styles.reviewContainer, { paddingBottom: bottomSafeInset + 25, paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + 90 }]}>
+    <View style={[styles.reviewContainer, { paddingBottom: bottomSafeInset + Spacing[25], paddingHorizontal: horizontalPadding, paddingTop: topSafeInset + Spacing.missionScreenTop }]}>
       <StatusBar style="dark" />
       <View style={styles.reviewHeader}>
         <AppText variant="heading" style={styles.previewTitle}>{isMissionComplete ? '미션 완료!' : isWaitingForJudgement ? `사진을 확인하고 있어요${'.'.repeat(judgementDotCount)}` : '사진을 확인해 주세요'}</AppText>

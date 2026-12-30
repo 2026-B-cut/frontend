@@ -1,6 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 
 // 미션 결과 화면의 결과 카드와 이동 버튼 스타일입니다.
 export const styles = StyleSheet.create({
@@ -14,15 +18,15 @@ export const styles = StyleSheet.create({
   },
   subtitle: {
     color: '#8A9194',
-    marginTop: 7,
+    marginTop: Spacing[7],
     textAlign: 'center',
   },
   centerState: {
     alignItems: 'center',
     flex: 1,
-    gap: 10,
+    gap: Spacing[10],
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   emptyContent: {
     flex: 1,
@@ -30,12 +34,12 @@ export const styles = StyleSheet.create({
   toast: {
     alignSelf: 'center',
     backgroundColor: 'rgba(24, 31, 35, 0.9)',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     color: '#FFFFFF',
     left: 24,
     overflow: 'hidden',
-    paddingHorizontal: 18,
-    paddingVertical: 11,
+    paddingHorizontal: Spacing[18],
+    paddingVertical: Spacing[11],
     position: 'absolute',
     right: 24,
     textAlign: 'center',
@@ -78,8 +82,8 @@ export const styles = StyleSheet.create({
   },
   photo: {
     aspectRatio: 3 / 4,
-    borderRadius: 20,
-    marginTop: 32,
+    borderRadius: Radius.xl,
+    marginTop: Spacing.xxl,
     width: '78%',
     zIndex: 1,
   },
@@ -91,12 +95,12 @@ export const styles = StyleSheet.create({
   },
   savedText: {
     color: '#8A9194',
-    marginBottom: 17,
+    marginBottom: Spacing[17],
   },
   tripButton: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 63,
     justifyContent: 'center',
     width: '100%',

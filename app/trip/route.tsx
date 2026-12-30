@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { TopBar } from '@/components/top-bar';
 import { ActiveRouteRecommendation, type ActiveRouteMissionGroup } from '@/features/trip/active/components/active-route-recommendation';
@@ -115,7 +118,7 @@ export default function RouteRecommendationScreen() {
   return (
     <View style={styles.container}>
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomSafeInset + 32, paddingHorizontal: horizontalPadding, paddingTop: topInset }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomSafeInset + Spacing.sectionBottom, paddingHorizontal: horizontalPadding, paddingTop: topInset }]}
         showsVerticalScrollIndicator={false}>
         <TopBar title="날짜별 경로" />
         <View style={styles.intro}>

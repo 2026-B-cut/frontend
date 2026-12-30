@@ -1,7 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, Modal, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { INVITE_COMPANIONS } from '@/features/trip/invite/trip-invite-data';
@@ -94,7 +97,7 @@ export function TripInviteCreate({
 
       <Modal animationType="fade" transparent visible={inviteSheetVisible} onRequestClose={onCloseInviteSheet}>
         <Pressable accessibilityLabel="초대 닫기" onPress={onCloseInviteSheet} style={styles.modalBackdrop}>
-          <Pressable style={[styles.invitePanel, { paddingBottom: bottomActionInset + 18 }]}>
+          <Pressable style={[styles.invitePanel, { paddingBottom: bottomActionInset + Spacing[18] }]}>
             <AppText variant="cardTitle" style={styles.invitePanelTitle}>동행자 추가하기</AppText>
             <View style={styles.inviteOptionsRow}>
               <Pressable accessibilityRole="button" accessibilityLabel="카카오톡으로 초대하기" onPress={onShareInvite} style={styles.inviteOption}>

@@ -1,6 +1,7 @@
 import Animated from 'react-native-reanimated';
 
 import {
+  Spacing,
   TextSymbol,
 } from '@/constants/design';
 
@@ -9,7 +10,7 @@ export function HelloWave() {
     <Animated.Text
       style={{
         ...TextSymbol.wave,
-        marginTop: -6,
+        marginTop: -Spacing[6],
         animationName: {
           '50%': { transform: [{ rotate: '25deg' }] },
         },

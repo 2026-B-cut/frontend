@@ -2,7 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, StyleSheet, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 
@@ -25,7 +29,7 @@ export function TripInviteSheet({ bottomSafeInset, invite, isSharing, message, o
   return (
     <Modal animationType="fade" transparent visible={visible && Boolean(invite)} onRequestClose={onClose}>
       <Pressable accessibilityLabel="초대 닫기" onPress={onClose} style={styles.backdrop}>
-        <Pressable style={[styles.panel, { marginBottom: bottomSafeInset + 8, paddingBottom: 22 }]}>
+        <Pressable style={[styles.panel, { marginBottom: bottomSafeInset + Spacing.xs, paddingBottom: Spacing[22] }]}>
           <AppText variant="header" style={styles.title}>동행자 추가하기</AppText>
           <View style={styles.titleDivider} />
           <View style={styles.optionsRow}>
@@ -54,39 +58,39 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.24)',
     flex: 1,
     justifyContent: 'flex-end',
-    paddingHorizontal: 18,
+    paddingHorizontal: Spacing[18],
   },
   panel: {
     backgroundColor: '#ffffff',
-    borderRadius: 24,
+    borderRadius: Radius.modal,
     overflow: 'hidden',
-    paddingTop: 20,
+    paddingTop: Spacing.lg,
     width: '100%',
   },
   title: {
     color: '#000000',
-    paddingHorizontal: 32,
+    paddingHorizontal: Spacing.xxl,
   },
   titleDivider: {
     backgroundColor: '#E8ECEF',
     height: 1,
-    marginTop: 13,
+    marginTop: Spacing.dividerGap,
   },
   optionsRow: {
     flexDirection: 'row',
-    gap: 18,
-    paddingHorizontal: 32,
-    paddingTop: 13,
+    gap: Spacing.actionGap,
+    paddingHorizontal: Spacing.xxl,
+    paddingTop: Spacing[13],
   },
   option: {
     alignItems: 'center',
-    gap: 7,
+    gap: Spacing.optionGap,
     width: 72,
   },
   kakaoAvatar: {
     alignItems: 'center',
     backgroundColor: '#FBE339',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 56,
     justifyContent: 'center',
     width: 56,
@@ -101,18 +105,18 @@ const styles = StyleSheet.create({
   divider: {
     backgroundColor: '#E7ECEE',
     height: 1,
-    marginTop: 13,
+    marginTop: Spacing.dividerGap,
   },
   copyButton: {
     alignItems: 'center',
     alignSelf: 'center',
     backgroundColor: '#E7ECEE',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     flexDirection: 'row',
     height: 56,
     justifyContent: 'space-between',
-    marginTop: 13,
-    paddingHorizontal: 28,
+    marginTop: Spacing[13],
+    paddingHorizontal: Spacing[28],
     width: '85%',
   },
   copyText: {
@@ -120,8 +124,8 @@ const styles = StyleSheet.create({
   },
   message: {
     color: Brand[500],
-    marginTop: 10,
-    paddingHorizontal: 32,
+    marginTop: Spacing[10],
+    paddingHorizontal: Spacing.xxl,
   },
   disabled: {
     opacity: 0.6,

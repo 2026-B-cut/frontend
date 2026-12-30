@@ -1,5 +1,8 @@
 // 검색 결과에서 선택한 관광지 상세 화면입니다.
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { MissionCard } from '@/components/mission-card';
 import { TopBar } from '@/components/top-bar';
@@ -94,7 +97,7 @@ function MissionRecommendationCard({
   const { width } = useResponsiveLayout();
   const cardWidth = Math.min(width * 0.84, 344);
   const cardHeight = cardWidth / MISSION_FRAME_ASPECT_RATIO;
-  const cardVisualGap = 8 - cardWidth * (42 / 164);
+  const cardVisualGap = Spacing.xs - cardWidth * (42 / 164);
   const missionData = isRecommendation ? {
     description: mission.description,
     iconUrl: getMissionImageUrl(mission.emoji_url),
@@ -112,7 +115,7 @@ function MissionRecommendationCard({
     <Pressable
       accessibilityRole="button"
       onPress={() => onPress(mission)}
-      style={[styles.mapMissionCard, { height: cardHeight, marginRight: isLast ? 0 : cardVisualGap, width: cardWidth }]}
+      style={[styles.mapMissionCard, { height: cardHeight, marginRight: isLast ? Spacing.none : cardVisualGap, width: cardWidth }]}
     >
       <MissionCard mission={missionData} />
     </Pressable>

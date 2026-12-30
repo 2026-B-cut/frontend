@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import {
   LineHeight,
+  Spacing,
 } from '@/constants/design';
 
 export const styles = StyleSheet.create({
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   intro: {
-    marginTop: 28,
+    marginTop: Spacing[28],
   },
   tripName: {
     color: '#10161F',
@@ -21,19 +22,19 @@ export const styles = StyleSheet.create({
   },
   introDescription: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   permissionHint: {
     color: '#8A9194',
-    marginTop: 18,
+    marginTop: Spacing[18],
     textAlign: 'center',
   },
   stateBox: {
     alignItems: 'center',
-    gap: 10,
+    gap: Spacing[10],
     justifyContent: 'center',
     minHeight: 180,
-    paddingHorizontal: 20,
+    paddingHorizontal: Spacing.lg,
   },
   stateText: {
     color: '#6F7E84',

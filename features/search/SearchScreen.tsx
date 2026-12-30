@@ -1,5 +1,8 @@
 // 관광지 검색 화면의 검색 전, 입력 중, 검색 후 상태를 조립합니다.
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { AppTextInput } from '@/components/ui/app-text-input';
 import { useLanguage } from '@/hooks/use-language';
@@ -222,7 +225,7 @@ export default function SearchScreen() {
   const showResults = hasQuery && hasSearched && !isSearching;
 
   return (
-    <View style={[styles.container, { paddingTop: topSafeInset + 48 }]}>
+    <View style={[styles.container, { paddingTop: topSafeInset + Spacing.contentTop }]}>
       <AppText variant="header" style={styles.title}>관광지 검색</AppText>
 
       <View style={styles.searchField}>

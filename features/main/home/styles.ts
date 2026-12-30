@@ -4,6 +4,8 @@ import { StyleSheet } from 'react-native';
 import {
   Brand,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 export const styles = StyleSheet.create({
@@ -15,7 +17,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 27,
+    marginBottom: Spacing[27],
   },
   logoText: {
     height: 23,
@@ -26,20 +28,20 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   profileButton: {
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 56,
     overflow: 'hidden',
     width: 56,
   },
   magazineCard: {
     backgroundColor: Brand[900],
-    borderRadius: 20,
+    borderRadius: Radius.card,
     flex: 1,
     flexDirection: 'row',
-    gap: 16,
+    gap: Spacing.cardGap,
     overflow: 'hidden',
-    paddingHorizontal: 32,
-    paddingVertical: 32,
+    paddingHorizontal: Spacing.xxl,
+    paddingVertical: Spacing.xxl,
     width: '100%',
   },
   homeScroll: {
@@ -47,10 +49,10 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   homeScrollContent: {
-    paddingBottom: 32,
+    paddingBottom: Spacing.sectionBottom,
   },
   magazineList: {
-    gap: 32,
+    gap: Spacing.xxl,
     width: '100%',
   },
   magazineItem: {
@@ -58,12 +60,12 @@ export const styles = StyleSheet.create({
   },
   singleMagazineFrame: {
     backgroundColor: '#EAEAEA',
-    gap: 0,
-    padding: 0,
+    gap: Spacing.none,
+    padding: Spacing.none,
   },
   singleMagazineInner: {
     backgroundColor: '#EAEAEA',
-    borderRadius: 20,
+    borderRadius: Radius.card,
     flex: 1,
     overflow: 'hidden',
     position: 'relative',
@@ -97,7 +99,7 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
   singleMagazinePhotoBubble: {
-    borderRadius: 999,
+    borderRadius: Radius.full,
     bottom: '1%',
     height: 60,
     left: '2%',
@@ -128,7 +130,7 @@ export const styles = StyleSheet.create({
   },
   emptyMagazineCopy: {
     alignItems: 'center',
-    marginTop: 40,
+    marginTop: Spacing.xxxl,
     width: '100%',
   },
   emptyMagazineTitle: {
@@ -139,7 +141,7 @@ export const styles = StyleSheet.create({
   emptyMagazineDescription: {
     color: '#8A9194',
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
     textAlign: 'center',
   },
   magazineCopy: {
@@ -158,7 +160,7 @@ export const styles = StyleSheet.create({
     width: 120,
   },
   magazinePhotos: {
-    gap: 10,
+    gap: Spacing[10],
     width: '37%',
   },
   magazinePhoto: {
@@ -173,7 +175,7 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   magazinePreview: {
-    borderRadius: 10,
+    borderRadius: Radius.smPlus,
     flex: 1,
     width: '37%',
   },

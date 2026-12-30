@@ -2,7 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { getMissionCardLevel } from '@/components/mission-card';
 import { AppText } from '@/components/ui/app-text';
@@ -41,7 +44,7 @@ export function ActiveMissionStartModal({
       transparent
       visible={Boolean(pendingMission)}>
       <Pressable accessibilityLabel="미션 시작 팝업 닫기" disabled={isSessionBusy} onPress={onClose} style={styles.missionStartOverlay}>
-        <Pressable style={[styles.missionStartDialog, { paddingBottom: bottomSafeInset + 22 }]}>
+        <Pressable style={[styles.missionStartDialog, { paddingBottom: bottomSafeInset + Spacing[22] }]}>
           <Image contentFit="fill" source={pendingMissionLevel.frame} style={styles.missionStartFrame} />
           <View style={styles.missionStartContent}>
             <AppText variant="title" numberOfLines={2} style={[styles.missionStartQuestion, { color: pendingMissionLevel.titleColor }]}>{pendingMission?.title ?? '미션'}</AppText>

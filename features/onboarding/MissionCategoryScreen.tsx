@@ -8,6 +8,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -202,8 +204,8 @@ export default function MissionCategoryScreen() {
         style={[
           styles.content,
           {
-            paddingBottom: bottomSafeInset + 28,
-            paddingTop: Math.max(topSafeInset + 52, height * 0.145),
+            paddingBottom: bottomSafeInset + Spacing[28],
+            paddingTop: Math.max(topSafeInset + Spacing.onboardingTop, height * 0.145),
           },
         ]}>
         <View style={styles.copy}>
@@ -217,7 +219,7 @@ export default function MissionCategoryScreen() {
           cachePolicy="memory-disk"
           contentFit="contain"
           source={currentStep.image}
-          style={[styles.image, { height: imageHeight, marginTop: Math.max(26, height * 0.035), width: imageWidth }]}
+          style={[styles.image, { height: imageHeight, marginTop: Math.max(Spacing.sectionTop, height * 0.035), width: imageWidth }]}
           transition={0}
         />
 
@@ -249,7 +251,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   copy: {
     alignItems: 'flex-start',
@@ -257,7 +259,7 @@ const styles = StyleSheet.create({
   stepLabel: {
     color: '#8A9194',
     lineHeight: LineHeight.caption,
-    marginBottom: 6,
+    marginBottom: Spacing[6],
   },
   title: {
     color: '#10161F',
@@ -266,7 +268,7 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#8A9194',
     fontWeight: FontWeight.medium,
-    marginTop: 21,
+    marginTop: Spacing[21],
   },
   image: {
     alignSelf: 'center',
@@ -274,13 +276,13 @@ const styles = StyleSheet.create({
   progress: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 6,
+    gap: Spacing.iconGap,
     justifyContent: 'center',
-    marginTop: 14,
+    marginTop: Spacing[14],
   },
   progressDot: {
     backgroundColor: '#D5E0E4',
-    borderRadius: 2,
+    borderRadius: Radius.dot,
     height: 4,
     width: 4,
   },
@@ -293,7 +295,7 @@ const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 63,
     justifyContent: 'center',
     width: '100%',
@@ -303,7 +305,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: '#D26A6A',
-    marginTop: 12,
+    marginTop: Spacing.sm,
     textAlign: 'center',
   },
 });

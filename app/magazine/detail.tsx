@@ -7,6 +7,8 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import {
   Brand,
   FontWeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
@@ -145,10 +147,10 @@ export default function MagazineDetailScreen() {
   return (
     <View style={styles.container}>
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, paddingBottom: bottomSafeInset + 96, paddingTop: topInset }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: bottomSafeInset + Spacing.magazineBottom, paddingTop: topInset }}
         removeClippedSubviews={false}
         showsVerticalScrollIndicator={false}>
-        <View style={{ marginBottom: 0, paddingHorizontal: horizontalPadding }}>
+        <View style={{ marginBottom: Spacing.none, paddingHorizontal: horizontalPadding }}>
           <TopBar onBack={() => router.back()} title="매거진" />
         </View>
 
@@ -167,7 +169,7 @@ export default function MagazineDetailScreen() {
             />
           ))
         ) : candidates.length > 0 && selectionRequired ? (
-          <View style={[styles.selectionContent, { paddingBottom: bottomSafeInset + 32, paddingHorizontal: horizontalPadding }]}>
+          <View style={[styles.selectionContent, { paddingBottom: bottomSafeInset + Spacing.sectionBottom, paddingHorizontal: horizontalPadding }]}>
             <AppText variant="listTitle" style={styles.selectionTitle}>매거진에 넣을 미션을 선택해주세요</AppText>
             <AppText variant="meta" style={styles.selectionSubtitle}>최대 {maxSelectable}개까지 선택할 수 있어요.</AppText>
             {candidates.map((candidate) => {
@@ -214,9 +216,9 @@ const styles = StyleSheet.create({
   centerState: {
     alignItems: 'center',
     flex: 1,
-    gap: 12,
+    gap: Spacing.sm,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   message: {
     color: '#6E767B',
@@ -227,33 +229,33 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   selectionContent: {
-    paddingTop: 36,
+    paddingTop: Spacing[36],
   },
   selectionTitle: {
     color: '#252B30',
   },
   selectionSubtitle: {
     color: '#6E767B',
-    marginBottom: 16,
-    marginTop: 6,
+    marginBottom: Spacing.md,
+    marginTop: Spacing[6],
   },
   candidateCard: {
     alignItems: 'center',
     borderColor: '#E2E7E9',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     borderWidth: 1,
     flexDirection: 'row',
-    gap: 12,
-    marginBottom: 10,
+    gap: Spacing.sm,
+    marginBottom: Spacing[10],
     minHeight: 76,
-    padding: 10,
+    padding: Spacing[10],
   },
   selectedCandidateCard: {
     backgroundColor: Brand[50],
     borderColor: Brand[500],
   },
   candidatePhoto: {
-    borderRadius: 10,
+    borderRadius: Radius.smPlus,
     height: 56,
     width: 56,
   },
@@ -266,12 +268,12 @@ const styles = StyleSheet.create({
   },
   candidateMeta: {
     color: '#8A9194',
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   check: {
     alignItems: 'center',
     borderColor: '#B8C2C6',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     borderWidth: 1,
     height: 24,
     justifyContent: 'center',
@@ -288,9 +290,9 @@ const styles = StyleSheet.create({
   createButton: {
     alignItems: 'center',
     backgroundColor: Brand[500],
-    borderRadius: 999,
-    marginTop: 20,
-    paddingVertical: 16,
+    borderRadius: Radius.pill,
+    marginTop: Spacing.lg,
+    paddingVertical: Spacing.md,
   },
   disabledCreateButton: {
     backgroundColor: '#B8C2C6',

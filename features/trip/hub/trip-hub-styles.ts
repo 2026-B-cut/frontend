@@ -4,6 +4,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
   TextSymbol,
   Typography,
 } from '@/constants/design';
@@ -18,7 +20,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingTop: 34,
+    paddingTop: Spacing[34],
   },
   topBar: {
     alignItems: 'center',
@@ -48,17 +50,17 @@ export const styles = StyleSheet.create({
   },
   createCard: {
     backgroundColor: Brand[50],
-    borderRadius: 32,
+    borderRadius: Radius.cardLarge,
     minHeight: 174,
-    paddingHorizontal: 24,
-    paddingVertical: 18,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing[18],
   },
   createTopRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 20,
+    gap: Spacing.lg,
     justifyContent: 'center',
-    marginBottom: 18,
+    marginBottom: Spacing[18],
   },
   birdIcon: {
     height: 88,
@@ -75,13 +77,13 @@ export const styles = StyleSheet.create({
   createSubtitle: {
     color: '#8A9194',
     lineHeight: LineHeight.helper,
-    marginTop: 10,
+    marginTop: Spacing[10],
   },
   createButton: {
     alignItems: 'center',
     alignSelf: 'stretch',
     backgroundColor: Brand[400],
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     height: 46,
     justifyContent: 'center',
   },
@@ -93,7 +95,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 48,
+    marginTop: Spacing.contentTop,
     minHeight: 34,
   },
   sectionTitle: {
@@ -103,7 +105,7 @@ export const styles = StyleSheet.create({
   sectionActions: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 10,
+    gap: Spacing.buttonGap,
   },
   moreButton: {
     alignItems: 'center',
@@ -111,7 +113,7 @@ export const styles = StyleSheet.create({
     height: 30,
     justifyContent: 'center',
     minWidth: 26,
-    paddingTop: 0,
+    paddingTop: Spacing.none,
   },
   moreIcon: {
     color: '#8A9194',
@@ -126,8 +128,8 @@ export const styles = StyleSheet.create({
     lineHeight: LineHeight.bodySmall,
   },
   scheduleList: {
-    gap: 12,
-    marginTop: 18,
+    gap: Spacing.listGap,
+    marginTop: Spacing[18],
   },
   scheduleCardWrap: {
     position: 'relative',
@@ -139,17 +141,17 @@ export const styles = StyleSheet.create({
   },
   crownBadge: {
     height: 15,
-    marginLeft: 8,
+    marginLeft: Spacing.xs,
     width: 15,
   },
   scheduleCard: {
     alignItems: 'center',
     backgroundColor: Brand[50],
-    borderRadius: 20,
+    borderRadius: Radius.card,
     flexDirection: 'row',
     minHeight: 88,
-    paddingHorizontal: 24,
-    paddingVertical: 20,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.lg,
   },
   creatorScheduleCard: {
     backgroundColor: Brand[100],
@@ -170,7 +172,7 @@ export const styles = StyleSheet.create({
   scheduleThumb: {
     alignItems: 'center',
     backgroundColor: Brand[200],
-    borderRadius: 18,
+    borderRadius: Radius.lgPlus,
     height: 48,
     justifyContent: 'center',
     width: 48,
@@ -180,7 +182,7 @@ export const styles = StyleSheet.create({
   },
   scheduleInfo: {
     flex: 1,
-    marginLeft: 18,
+    marginLeft: Spacing[18],
     minWidth: 0,
   },
   scheduleTitleRow: {
@@ -197,32 +199,32 @@ export const styles = StyleSheet.create({
   scheduleDate: {
     color: '#7A909A',
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
   },
   chevron: {
     color: '#8A9194',
     ...TextSymbol.scheduleChevron,
-    marginLeft: 16,
+    marginLeft: Spacing.md,
   },
   galleryIcon: {
     height: 22,
-    marginLeft: 16,
+    marginLeft: Spacing.md,
     width: 22,
   },
   editActions: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 12,
-    marginLeft: 12,
+    gap: Spacing.sm,
+    marginLeft: Spacing.sm,
   },
   deletePill: {
     alignItems: 'center',
     backgroundColor: '#FFF0EC',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     minHeight: 38,
     minWidth: 58,
-    paddingHorizontal: 12,
+    paddingHorizontal: Spacing.sm,
   },
   deletePillText: {
     color: '#D06958',
@@ -241,15 +243,15 @@ export const styles = StyleSheet.create({
   pinnedLabel: {
     color: Brand[500],
     fontWeight: FontWeight.bold,
-    marginLeft: 12,
+    marginLeft: Spacing.sm,
   },
   emptyBox: {
     alignItems: 'center',
     backgroundColor: '#F6F9FB',
-    borderRadius: 18,
-    marginTop: 18,
-    paddingHorizontal: 24,
-    paddingVertical: 24,
+    borderRadius: Radius.lgPlus,
+    marginTop: Spacing[18],
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.xl,
   },
   emptyTitle: {
     color: '#10161F',
@@ -257,13 +259,13 @@ export const styles = StyleSheet.create({
   emptyDescription: {
     color: '#8A9194',
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 2,
+    marginTop: Spacing.inlineGap,
     textAlign: 'center',
   },
   messageText: {
     color: '#D06958',
     fontWeight: FontWeight.semiBold,
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 14,
+    marginTop: Spacing[14],
   },
 });

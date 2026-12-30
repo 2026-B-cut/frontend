@@ -1,5 +1,8 @@
 // 프로필 편집 화면을 조립하는 화면 컴포넌트입니다.
 import { router } from 'expo-router';
+import {
+  Spacing,
+} from '@/constants/design';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, View } from 'react-native';
@@ -24,7 +27,7 @@ export default function ProfileEditScreen() {
         style={[
           styles.container,
           {
-            paddingBottom: bottomActionInset - 48,
+            paddingBottom: bottomActionInset - Spacing.contentBottom,
             paddingHorizontal: horizontalPadding,
             paddingTop: topInset,
           },

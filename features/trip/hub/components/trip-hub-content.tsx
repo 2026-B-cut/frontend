@@ -1,7 +1,10 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -68,7 +71,7 @@ export function TripHubContent({
     <View style={[styles.container, { paddingHorizontal: horizontalPadding, paddingTop: topInset }]}>
       <TopBar onBack={onGoBack} title="일정 관리" />
 
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + 28 }]} keyboardShouldPersistTaps="handled" removeClippedSubviews={false} scrollEnabled={!isEditing} showsVerticalScrollIndicator={false} style={styles.scrollArea}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomActionInset + Spacing.scrollBottom }]} keyboardShouldPersistTaps="handled" removeClippedSubviews={false} scrollEnabled={!isEditing} showsVerticalScrollIndicator={false} style={styles.scrollArea}>
         <View style={styles.createCard}>
           <View style={styles.createTopRow}>
             <Image source={birdIcon} style={styles.birdIcon} contentFit="contain" />

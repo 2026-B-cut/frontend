@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import {
   FontWeight,
+  Spacing,
 } from '@/constants/design';
 
 // 투표 대기 화면의 결과 안내와 장식 스타일입니다.
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#2D3C43',
-    marginTop: 100,
+    marginTop: Spacing.voteWaitingTop,
     textAlign: 'center',
   },
   effects: {

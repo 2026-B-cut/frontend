@@ -1,6 +1,9 @@
 import { PropsWithChildren, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import {
+  Spacing,
+} from '@/constants/design';
 import { GuardedTouchableOpacity as TouchableOpacity } from '@/components/guarded-pressable';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -37,10 +40,10 @@ const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: Spacing.iconGap,
   },
   content: {
-    marginTop: 6,
-    marginLeft: 24,
+    marginTop: Spacing[6],
+    marginLeft: Spacing.sectionGap,
   },
 });

@@ -4,6 +4,8 @@ import {
   Brand,
   FontWeight,
   LineHeight,
+  Radius,
+  Spacing,
 } from '@/constants/design';
 
 // active 여행 화면의 날짜별 미션 관리 모달 스타일입니다.
@@ -13,33 +15,33 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.28)',
     flex: 1,
     justifyContent: 'flex-end',
-    paddingHorizontal: 18,
-    paddingVertical: 34,
+    paddingHorizontal: Spacing[18],
+    paddingVertical: Spacing[34],
   },
   missionPanel: {
     backgroundColor: '#ffffff',
-    borderRadius: 22,
+    borderRadius: Radius.panel,
     maxHeight: '72%',
-    paddingHorizontal: 20,
-    paddingVertical: 24,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xl,
     width: '100%',
   },
   panelTitle: {
     color: '#10161F',
-    marginBottom: 16,
+    marginBottom: Spacing.md,
   },
   missionListMessage: {
     color: Brand[500],
     fontWeight: FontWeight.bold,
     lineHeight: LineHeight.caption,
-    marginBottom: 12,
+    marginBottom: Spacing.sm,
   },
   panelMissionList: {
-    gap: 12,
+    gap: Spacing.listGap,
   },
   panelEmptyBox: {
     alignItems: 'center',
-    paddingVertical: 26,
+    paddingVertical: Spacing[26],
   },
   emptyTitle: {
     color: '#2D3C43',
@@ -47,22 +49,22 @@ export const styles = StyleSheet.create({
   emptyText: {
     color: '#8A9194',
     lineHeight: LineHeight.captionRelaxed,
-    marginTop: 4,
+    marginTop: Spacing.xxs,
     textAlign: 'center',
   },
   missionDateGroup: {
-    gap: 8,
+    gap: Spacing.xs,
   },
   missionDateTitle: {
     color: '#53626A',
     fontWeight: FontWeight.extraBold,
-    marginBottom: 2,
+    marginBottom: Spacing.inlineGap,
   },
   emptyDateBox: {
     backgroundColor: '#F4F7F8',
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 16,
+    borderRadius: Radius.cardSmall,
+    paddingHorizontal: Spacing[14],
+    paddingVertical: Spacing.md,
   },
   emptyDateText: {
     color: '#9AA3A8',
@@ -70,13 +72,13 @@ export const styles = StyleSheet.create({
   },
   panelMissionItem: {
     backgroundColor: '#F4F7F8',
-    borderRadius: 16,
-    gap: 10,
-    padding: 12,
+    borderRadius: Radius.lg,
+    gap: Spacing[10],
+    padding: Spacing.sm,
   },
   panelMissionOpenArea: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Spacing.sm,
   },
   blockedMissionOpenArea: {
     opacity: 0.45,
@@ -84,13 +86,13 @@ export const styles = StyleSheet.create({
   panelMissionActions: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 8,
+    gap: Spacing.xs,
     justifyContent: 'flex-end',
   },
   iconActionButton: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.full,
     height: 36,
     justifyContent: 'center',
     width: 36,
@@ -101,15 +103,15 @@ export const styles = StyleSheet.create({
   dateEditorGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: Spacing.xs,
   },
   dateEditorOption: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     justifyContent: 'center',
     minHeight: 38,
-    paddingHorizontal: 12,
+    paddingHorizontal: Spacing.sm,
   },
   selectedDateEditorOption: {
     backgroundColor: Brand[500],
@@ -123,13 +125,13 @@ export const styles = StyleSheet.create({
   },
   panelMissionPhoto: {
     backgroundColor: '#E3E9EC',
-    borderRadius: 12,
+    borderRadius: Radius.md,
     height: 74,
     width: 74,
   },
   panelMissionPhotoPlaceholder: {
     backgroundColor: '#E3E9EC',
-    borderRadius: 12,
+    borderRadius: Radius.md,
     height: 74,
     width: 74,
   },
@@ -141,10 +143,10 @@ export const styles = StyleSheet.create({
   },
   panelMissionDescription: {
     color: '#8A9194',
-    marginTop: 5,
+    marginTop: Spacing.descriptionGap,
   },
   panelMissionStatus: {
     color: Brand[500],
-    marginTop: 6,
+    marginTop: Spacing[6],
   },
 });

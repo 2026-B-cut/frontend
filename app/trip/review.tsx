@@ -2,7 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
-import { Brand } from '@/constants/design';
+import {
+  Brand,
+  Spacing,
+} from '@/constants/design';
 import { AppText } from '@/components/ui/app-text';
 import { AppTextInput } from '@/components/ui/app-text-input';
 
@@ -110,7 +113,7 @@ export default function MissionReviewScreen() {
             )) : <View style={styles.emptyComments}><AppText variant="sectionTitle" style={styles.emptyTitle}>아직 댓글이 없어요</AppText><AppText variant="meta" style={styles.emptyText}>익명으로 한마디 남겨보세요.</AppText></View>}
           </View>
           </ScrollView>
-          <View style={[styles.inputPanel, { paddingBottom: Math.max(14, bottomSafeInset + 8), transform: [{ translateY: keyboardHeight > 0 ? -(keyboardHeight) : -8 }] }]}>
+          <View style={[styles.inputPanel, { paddingBottom: Math.max(Spacing[14], bottomSafeInset + Spacing.xs), transform: [{ translateY: keyboardHeight > 0 ? -(keyboardHeight) : -8 }] }]}>
             <AppTextInput
               editable={!hasCommentedCurrentPhoto && !isSubmitting && !isCommentExpired && Boolean(currentSubmission)}
               onChangeText={setCommentText}
