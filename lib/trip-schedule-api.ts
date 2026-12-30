@@ -1,6 +1,8 @@
-import { API_BASE_URL, fetchWithAuth } from '@/lib/auth-api';
+import { API_BASE_URL, resolveApiAssetUrl } from '@/lib/api-config';
+import { fetchWithAuth } from '@/lib/auth-api';
 import { getAuthItem, setAuthItem } from '@/lib/auth-storage';
 import { getCurrentLanguage, getLanguageHeaders } from '@/lib/language';
+import { normalizeMissionLocations, type MissionLocation } from '@/lib/mission-location';
 
 type ScheduleInput = {
   endDate: string;
@@ -17,7 +19,33 @@ type UpdateScheduleInput = ScheduleInput & {
 
 type JsonBodyValue = JsonBodyValue[] | number | string | null;
 
-type ApiMission = {
+type ApiMissionLocation = {
+  allowedRadius?: number | string | null;
+  allowed_radius?: number | string | null;
+  coordinates?: [number | string, number | string] | null;
+  locations?: unknown[];
+  latitude?: number | string | null;
+  lat?: number | string | null;
+  location?: ApiMissionLocation | null;
+  locationTarget?: ApiMissionLocation | null;
+  location_target?: ApiMissionLocation | null;
+  location_latitude?: number | string | null;
+  location_longitude?: number | string | null;
+  location_radius?: number | string | null;
+  longitude?: number | string | null;
+  lng?: number | string | null;
+  mission_location?: ApiMissionLocation | null;
+  geometry?: { coordinates?: [number | string, number | string] | null } | null;
+  radius?: number | string | null;
+  targetLatitude?: number | string | null;
+  target_location?: ApiMissionLocation | null;
+  targetLongitude?: number | string | null;
+  target_latitude?: number | string | null;
+  target_longitude?: number | string | null;
+  verification_type?: string | null;
+};
+
+type ApiMission = ApiMissionLocation & {
   code?: string;
   description?: string;
   district_code?: string;
@@ -34,7 +62,7 @@ type ApiMission = {
   verification_type?: string | null;
 };
 
-type ApiScheduleMission = {
+type ApiScheduleMission = ApiMissionLocation & {
   created_at?: string;
   id?: string | number;
   mission?: ApiMission;
@@ -139,6 +167,7 @@ export type TripScheduleMission = {
   emojiUrl?: string | null;
   missionCode?: string | null;
   missionId: string;
+  locations: MissionLocation[];
   photoUrl?: string | null;
   placeLabel?: string | null;
   plannedDate?: string | null;
@@ -281,12 +310,13 @@ async function requestAuthenticatedJson<T>(path: string, method: 'GET' | 'POST' 
   return readJson<T>(res, fallbackMessage);
 }
 
-function normalizePhotoUrl(photoUrl: string | null | undefined) {
-  if (!photoUrl) {
+function normalizeFiniteNumber(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === '') {
     return null;
   }
 
-  return photoUrl.startsWith('http') ? photoUrl : `${API_BASE_URL}${photoUrl}`;
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : null;
 }
 
 function normalizeScheduleMission(data: ApiScheduleMission): TripScheduleMission {
@@ -304,10 +334,13 @@ function normalizeScheduleMission(data: ApiScheduleMission): TripScheduleMission
   return {
     description: data.mission?.description ?? '미션 설명이 아직 없습니다.',
     districtLabel: data.mission?.district_label,
-    emojiUrl: normalizePhotoUrl(data.mission?.emoji_url ?? data.mission?.mission_emoji_url),
+    emojiUrl: resolveApiAssetUrl(data.mission?.emoji_url ?? data.mission?.mission_emoji_url),
     missionCode: data.mission?.code ?? null,
     missionId: String(missionId),
-    photoUrl: normalizePhotoUrl(data.mission?.target_photo_url),
+    locations: normalizeMissionLocations(data.mission).length > 0
+      ? normalizeMissionLocations(data.mission)
+      : normalizeMissionLocations(data),
+    photoUrl: resolveApiAssetUrl(data.mission?.target_photo_url),
     placeLabel: data.mission?.place_label,
     plannedDate: data.planned_date ?? null,
     rewardItemIcon: data.mission?.reward_item_icon ?? null,
@@ -316,7 +349,7 @@ function normalizeScheduleMission(data: ApiScheduleMission): TripScheduleMission
     theme: data.mission?.theme ?? null,
     title: data.mission?.title ?? '미션명',
     type: data.mission?.type ?? null,
-    verificationType: data.mission?.verification_type ?? null,
+    verificationType: data.mission?.verification_type ?? data.verification_type ?? null,
     visitOrder: data.visit_order ?? null,
   };
 }
@@ -385,7 +418,7 @@ function normalizeScheduleUser(data: ApiScheduleUser | null | undefined): TripSc
   const id = profile.id === undefined || profile.id === null ? undefined : String(profile.id);
   const nickname = profile.nickname ?? null;
   const email = profile.email ?? null;
-  const profileImageUrl = normalizePhotoUrl(profile.profile_image_url ?? profile.profile_image ?? profile.profileImageUrl ?? profile.avatar_url ?? profile.avatarUrl);
+  const profileImageUrl = resolveApiAssetUrl(profile.profile_image_url ?? profile.profile_image ?? profile.profileImageUrl ?? profile.avatar_url ?? profile.avatarUrl);
   const profileEmoji = profile.profile_emoji ?? profile.profileEmoji ?? null;
 
   if (!id && !nickname && !email) {
@@ -463,7 +496,7 @@ function normalizeScheduleList(data: ApiScheduleList) {
   return schedules.map((item) => normalizeSchedule(item, '이름 없는 여행'));
 }
 
-export function getCachedTripSchedules() {
+export function getCachedTripSchedules(): TripSchedule[] {
   const raw = getAuthItem(SCHEDULE_CACHE_KEY);
 
   if (!raw) {
@@ -472,7 +505,22 @@ export function getCachedTripSchedules() {
 
   try {
     const parsed = JSON.parse(raw) as TripSchedule[];
-    return Array.isArray(parsed) ? parsed.filter((item) => item.scheduleId && item.roomName).map((item) => ({ ...item, missions: item.missions ?? [], participants: item.participants ?? [], permissions: item.permissions ?? DEFAULT_MEMBER_PERMISSIONS })) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item) => item.scheduleId && item.roomName)
+      .map((item) => ({
+        ...item,
+        missions: (item.missions ?? []).map((mission) => ({
+          ...mission,
+          emojiUrl: resolveApiAssetUrl(mission.emojiUrl),
+          photoUrl: resolveApiAssetUrl(mission.photoUrl),
+        })),
+        participants: (item.participants ?? []).map((user) => ({
+          ...user,
+          profileImageUrl: resolveApiAssetUrl(user.profileImageUrl),
+        })),
+        permissions: item.permissions ?? DEFAULT_MEMBER_PERMISSIONS,
+      }));
   } catch {
     return [];
   }

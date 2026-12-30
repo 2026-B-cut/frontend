@@ -2,7 +2,10 @@ import { useIsFocused } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Spacing,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 import { TripInviteSheet } from '@/components/trip-invite-sheet';
 import { ActiveMissionFeed } from '@/features/trip/active/components/active-mission-feed';
@@ -43,7 +46,7 @@ export default function ActiveTripScreen() {
   const [message, setMessage] = useState('');
   const requiredScheduleMemberCount = schedule?.participants.length ?? 0;
   const isScheduleCreator = Boolean(schedule?.creatorId && currentUserId && schedule.creatorId === currentUserId);
-  const missionState = useActiveMissionState({ currentUserId, ignoredSessionId: cancelledSessionId, requiredScheduleMemberCount, schedule, scheduleId });
+  const missionState = useActiveMissionState({ currentUserId, requiredScheduleMemberCount, schedule, scheduleId });
   const {
     handleScheduleMissing: resetMissionState,
     handleScheduleSessionCacheLoaded: loadMissionSessionCache,
@@ -139,9 +142,9 @@ export default function ActiveTripScreen() {
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingBottom: missionState.missions.length > 0 ? 24 : 0,
+            paddingBottom: missionState.missions.length > 0 ? Spacing.xl : Spacing.none,
             paddingHorizontal: horizontalPadding,
-            paddingTop: topSafeInset + 28,
+            paddingTop: topSafeInset + Spacing[28],
           },
         ]}
         scrollEnabled={missionState.missions.length > 0 || isLoading || Boolean(message)}
@@ -172,7 +175,7 @@ export default function ActiveTripScreen() {
           }}
           onOpenMissionSession={actions.openMissionSession}
         />
-        {inviteMessage && !inviteSheetVisible ? <Text style={styles.inlineMessage}>{inviteMessage}</Text> : null}
+        {inviteMessage && !inviteSheetVisible ? <AppText variant="label" style={styles.inlineMessage}>{inviteMessage}</AppText> : null}
 
         <ActiveMissionFeed
           currentUserId={currentUserId}
@@ -220,6 +223,7 @@ export default function ActiveTripScreen() {
       <ActiveMissionStartModal
         bottomSafeInset={bottomSafeInset}
         isSessionBusy={actions.isSessionBusy}
+        missionStartMessage={actions.missionStartMessage}
         onClose={actions.onClosePendingMission}
         onStart={actions.startPendingMission}
         pendingMission={actions.pendingMission}

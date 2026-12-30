@@ -1,15 +1,17 @@
 // 미션 화면의 표시 데이터와 날짜 계산에 사용하는 순수 유틸리티입니다.
 
+import {
+  Icons,
+} from '@/constants/design';
 import type { MissionItem } from '@/lib/mission-api';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
 
 import type { MissionTheme, MissionThemeItem } from './types';
 
 export const themeItems: MissionThemeItem[] = [
-  { icon: require('@/assets/svg/mission_theme/mountain.svg'), label: '산', value: 'MOUNTAIN' },
-  { icon: require('@/assets/svg/mission_theme/sea.svg'), label: '바다', value: 'SEA' },
-  { icon: require('@/assets/svg/mission_theme/city.svg'), label: '도시', value: 'CITY' },
-  { icon: require('@/assets/svg/theme_icon/flag.svg'), label: '데모', value: 'DEMO' },
+  { icon: Icons.mission.mountain, label: '산', value: 'MOUNTAIN' },
+  { icon: Icons.mission.sea, label: '바다', value: 'SEA' },
+  { icon: Icons.mission.city, label: '도시', value: 'CITY' },
 ];
 
 const districtCodeByLabel: Record<string, string> = {
@@ -46,7 +48,7 @@ export function normalizeValue(value: string | null | undefined) {
 export function getValidTheme(value: string | string[] | undefined): MissionTheme {
   const theme = normalizeValue(getParamValue(value));
 
-  return theme === 'SEA' || theme === 'CITY' || theme === 'DEMO' ? theme : 'MOUNTAIN';
+  return theme === 'SEA' || theme === 'CITY' ? theme : 'MOUNTAIN';
 }
 
 export function getSortedMissions(

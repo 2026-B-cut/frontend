@@ -2,7 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  IconSize,
+  Spacing,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { styles } from '@/features/trip/capture/mission-capture-styles';
 
@@ -26,16 +30,16 @@ export function MissionCapturePermissionState({ bottomSafeInset, onClose, onRequ
   }
 
   return (
-    <View style={[styles.stateScreen, { paddingBottom: bottomSafeInset + 32, paddingTop: topSafeInset + 24 }]}>
+    <View style={[styles.stateScreen, { paddingBottom: bottomSafeInset + Spacing.sectionBottom, paddingTop: topSafeInset + Spacing.xl }]}>
       <StatusBar hidden />
       <ScalePressable accessibilityLabel="닫기" onPress={onClose} pressedScale={0.86} style={styles.permissionCloseButton}>
-        <Ionicons color="#ffffff" name="close" size={34} />
+        <Ionicons color="#ffffff" name="close" size={IconSize.closeLarge} />
       </ScalePressable>
       <View style={styles.permissionContent}>
-        <Text style={styles.permissionTitle}>카메라 권한이 필요해요</Text>
-        <Text style={styles.permissionText}>미션 인증 사진을 촬영하려면 카메라 접근을 허용해 주세요.</Text>
+        <AppText variant="dialogTitle" style={styles.permissionTitle}>카메라 권한이 필요해요</AppText>
+        <AppText variant="body" style={styles.permissionText}>미션 인증 사진을 촬영하려면 카메라 접근을 허용해 주세요.</AppText>
         <ScalePressable onPress={onRequestPermission} pressedScale={0.96} style={styles.permissionButton}>
-          <Text style={styles.permissionButtonText}>권한 허용</Text>
+          <AppText variant="buttonMedium" style={styles.permissionButtonText}>권한 허용</AppText>
         </ScalePressable>
       </View>
     </View>

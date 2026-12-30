@@ -3,17 +3,17 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, PanResponder, View } from 'react-native';
 
+import {
+  Icons,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useEffect, useRef } from 'react';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripSchedule } from '@/lib/trip-schedule-api';
 
 import { formatDateRange, isClosedSchedule } from '../trip-hub-data';
 import { styles } from '../trip-hub-styles';
-
-const crownIcon = require('@/assets/svg/active/crown.svg');
-const galleryIcon = require('@/assets/svg/active/gallery.svg');
 
 type ScheduleCardProps = {
   deletingScheduleId: string | null;
@@ -87,14 +87,14 @@ export function ScheduleCard({
     <>
       <View style={styles.scheduleBody}>
         <View style={styles.scheduleThumb}>
-          <Text style={styles.scheduleThumbText}>{schedule.roomName.slice(0, 1)}</Text>
+          <AppText variant="listTitle" style={styles.scheduleThumbText}>{schedule.roomName.slice(0, 1)}</AppText>
         </View>
         <View style={styles.scheduleInfo}>
           <View style={styles.scheduleTitleRow}>
-            <Text numberOfLines={1} style={styles.scheduleTitle}>{schedule.roomName}</Text>
-            {isCreator ? <Image source={crownIcon} style={styles.crownBadge} contentFit="contain" /> : null}
+            <AppText variant="listLabel" numberOfLines={1} style={styles.scheduleTitle}>{schedule.roomName}</AppText>
+            {isCreator ? <Image source={Icons.trip.crown} style={styles.crownBadge} contentFit="contain" /> : null}
           </View>
-          <Text numberOfLines={1} style={styles.scheduleDate}>{formatDateRange(schedule)}</Text>
+          <AppText variant="caption" numberOfLines={1} style={styles.scheduleDate}>{formatDateRange(schedule)}</AppText>
         </View>
       </View>
 
@@ -102,13 +102,13 @@ export function ScheduleCard({
         <View style={styles.editActions}>
           {canDelete ? (
             <Pressable accessibilityLabel={`${schedule.roomName} 삭제`} disabled={isDeleting} onPress={() => onDelete(schedule)} style={styles.deletePill}>
-              {isDeleting ? <ActivityIndicator color="#D06958" /> : <Text style={styles.deletePillText}>삭제</Text>}
+              {isDeleting ? <ActivityIndicator color="#D06958" /> : <AppText variant="message" style={styles.deletePillText}>삭제</AppText>}
             </Pressable>
           ) : null}
-          {isPinned ? <Text style={styles.pinnedLabel}>진행 중</Text> : <View style={styles.dragHandleBox} {...panResponder.panHandlers}><Text style={styles.dragHandle}>≡</Text></View>}
+          {isPinned ? <AppText variant="label" style={styles.pinnedLabel}>진행 중</AppText> : <View style={styles.dragHandleBox} {...panResponder.panHandlers}><AppText variant="inherit" style={styles.dragHandle}>≡</AppText></View>}
         </View>
       ) : (
-        isClosed ? <Image accessibilityLabel="결과 보기" source={galleryIcon} style={styles.galleryIcon} contentFit="contain" /> : <Text style={styles.chevron}>›</Text>
+        isClosed ? <Image accessibilityLabel="결과 보기" source={Icons.trip.gallery} style={styles.galleryIcon} contentFit="contain" /> : <AppText variant="inherit" style={styles.chevron}>›</AppText>
       )}
     </>
   );

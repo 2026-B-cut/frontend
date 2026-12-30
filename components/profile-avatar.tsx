@@ -1,6 +1,12 @@
 import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Images,
+  Size,
+  TextSymbol,
+  avatarEmojiSize,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 import { getProfileImageUrl } from '@/lib/auth-api';
 
@@ -12,12 +18,12 @@ export type ProfileIconOption = {
 };
 
 export const profileIconOptions: ProfileIconOption[] = [
-  { key: 'people1', source: require('@/assets/svg/profile_icon/people1.svg') },
-  { key: 'people2', source: require('@/assets/svg/profile_icon/people2.svg') },
-  { key: 'people3', source: require('@/assets/svg/profile_icon/people3.svg') },
-  { key: 'people4', source: require('@/assets/svg/profile_icon/people4.svg') },
-  { key: 'people5', source: require('@/assets/svg/profile_icon/people5.svg') },
-  { key: 'people6', source: require('@/assets/svg/profile_icon/people6.svg') },
+  { key: 'people1', source: Images.profile.people1 },
+  { key: 'people2', source: Images.profile.people2 },
+  { key: 'people3', source: Images.profile.people3 },
+  { key: 'people4', source: Images.profile.people4 },
+  { key: 'people5', source: Images.profile.people5 },
+  { key: 'people6', source: Images.profile.people6 },
 ];
 
 let profileIconPrefetchPromise: Promise<void> | null = null;
@@ -44,7 +50,7 @@ export function isProfileIconKey(value: string | null | undefined): value is Pro
   return Boolean(value && profileIconSourceByKey.has(value as ProfileIconKey));
 }
 
-export function ProfileAvatar({ profileEmoji, profileImageUrl, size = 110 }: ProfileAvatarProps) {
+export function ProfileAvatar({ profileEmoji, profileImageUrl, size = Size.profileAvatar }: ProfileAvatarProps) {
   const iconSource = isProfileIconKey(profileEmoji) ? profileIconSourceByKey.get(profileEmoji) : null;
   const imageUrl = getProfileImageUrl(profileImageUrl);
   const borderRadius = size / 2;
@@ -53,7 +59,7 @@ export function ProfileAvatar({ profileEmoji, profileImageUrl, size = 110 }: Pro
     <View style={[styles.avatar, { borderRadius, height: size, width: size }]}>
       {imageUrl ? <Image source={{ uri: imageUrl }} style={styles.fill} contentFit="cover" /> : null}
       {!imageUrl && iconSource ? <Image source={iconSource} style={styles.fill} contentFit="cover" /> : null}
-      {!imageUrl && !iconSource && profileEmoji ? <Text style={[styles.emoji, { fontSize: size * 0.5 }]}>{profileEmoji}</Text> : null}
+      {!imageUrl && !iconSource && profileEmoji ? <AppText variant="inherit" style={[styles.emoji, { fontSize: avatarEmojiSize(size) }]}>{profileEmoji}</AppText> : null}
     </View>
   );
 }
@@ -66,7 +72,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   emoji: {
-    lineHeight: 62,
+    ...TextSymbol.avatar,
   },
   fill: {
     height: '100%',

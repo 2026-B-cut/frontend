@@ -12,25 +12,42 @@ import { BottomNavigationBar } from '@/components/bottom-navigation-bar';
 import { TutorialOverlayHost, TutorialProvider } from '@/components/tutorial-provider';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { LanguageProvider } from '@/hooks/use-language';
-import { saveAuthTokens } from '@/lib/auth-api';
-import { getAuthItem, getPersistentAuthItem } from '@/lib/auth-storage';
-import { hasAcceptedTerms } from '@/lib/terms-storage';
-import { hasSeenWelcomeScreen } from '@/lib/tutorial-storage';
+import { resolveAuthenticatedRoute, saveAuthTokens } from '@/lib/auth-api';
+import { subscribeToMissionNotificationResponses } from '@/lib/mission-notification';
 function getKakaoInviteToken(url: string) {
   try {
     const parsedUrl = new URL(url);
-    const scheme = parsedUrl.protocol.replace(':', '');
-    const isKakaoLink = scheme.startsWith('kakao') && parsedUrl.hostname === 'kakaolink';
+    const queryToken = parsedUrl.searchParams.get('inviteToken') ?? parsedUrl.searchParams.get('invite_token');
 
-    if (!isKakaoLink) {
-      return null;
+    if (queryToken) {
+      return queryToken;
     }
 
-    return parsedUrl.searchParams.get('inviteToken') ?? parsedUrl.searchParams.get('invite_token');
-  } catch {
-    const match = url.match(/[?&](?:inviteToken|invite_token)=([^&]+)/);
+    // Kakao templates may use a path-based HTTPS link such as
+    // /invitations/{token} instead of putting the token in query params.
+    const pathSegments = parsedUrl.pathname.split('/').filter(Boolean);
+    const inviteSegmentIndex = pathSegments.findIndex((segment) => {
+      const normalizedSegment = segment.toLowerCase();
+      return normalizedSegment === 'invite' || normalizedSegment === 'invitations';
+    });
 
-    return match ? decodeURIComponent(match[1]) : null;
+    if (inviteSegmentIndex >= 0 && pathSegments[inviteSegmentIndex + 1]) {
+      return decodeURIComponent(pathSegments[inviteSegmentIndex + 1]);
+    }
+
+    const hashParams = new URLSearchParams(parsedUrl.hash.replace(/^#\??/, ''));
+
+    return hashParams.get('inviteToken') ?? hashParams.get('invite_token');
+  } catch {
+    const match = url.match(/[?&#](?:inviteToken|invite_token)=([^&#]+)/);
+
+    if (match) {
+      return decodeURIComponent(match[1]);
+    }
+
+    const pathMatch = url.match(/\/(?:invitations?|trip\/invite)\/([^/?#]+)/i);
+
+    return pathMatch ? decodeURIComponent(pathMatch[1]) : null;
   }
 }
 
@@ -49,6 +66,30 @@ function openKakaoInvite(url: string | null) {
     pathname: '/trip/invite',
     params: { inviteToken },
   });
+}
+
+function useNotificationObserver() {
+  useEffect(() => {
+    let isActive = true;
+    let unsubscribe: () => void = () => undefined;
+
+    void subscribeToMissionNotificationResponses((url) => {
+      if (isActive) {
+        router.push(url as never);
+      }
+    }).then((cleanup) => {
+      if (isActive) {
+        unsubscribe = cleanup;
+      } else {
+        cleanup();
+      }
+    });
+
+    return () => {
+      isActive = false;
+      unsubscribe();
+    };
+  }, []);
 }
 
 async function openKakaoAuth(url: string | null) {
@@ -72,15 +113,14 @@ async function openKakaoAuth(url: string | null) {
       user_id: userId ?? undefined,
     });
 
-    const currentUserId = getAuthItem('user_id') ?? await getPersistentAuthItem('user_id');
+    const authenticatedRoute = await resolveAuthenticatedRoute();
 
-    if (currentUserId && !(await hasAcceptedTerms(currentUserId))) {
-      router.replace('/terms');
+    if (authenticatedRoute === '/terms') {
+      router.replace({ pathname: '/login', params: { showTerms: 'true' } });
       return;
     }
 
-    const shouldShowWelcome = currentUserId ? !(await hasSeenWelcomeScreen(currentUserId)) : false;
-    router.replace(shouldShowWelcome ? '/welcome' : '/main');
+    router.replace(authenticatedRoute);
   } catch {
     // Ignore unrelated deep links and malformed OAuth callback URLs.
   }
@@ -88,6 +128,7 @@ async function openKakaoAuth(url: string | null) {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  useNotificationObserver();
   const [iconFontLoaded, iconFontError] = useFonts({
     'material-community': MaterialCommunityIcons.font['material-community'],
   });
@@ -138,6 +179,7 @@ export default function RootLayout() {
                 <Stack.Screen name="trip" />
                 <Stack.Screen name="collection" />
                 <Stack.Screen name="search" />
+                <Stack.Screen name="search-detail" />
               </Stack>
             </View>
             <BottomNavigationBar />

@@ -2,16 +2,13 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
+import {
+  Images,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { ClipPath, Defs, Ellipse, Image as SvgImage, Svg } from 'react-native-svg';
 
 import { styles } from '../styles';
-
-const magazineTitle = require('@/assets/svg/magazine/JUST THE TWO OF US.svg');
-const magazineNumber = require('@/assets/svg/magazine/No.05.svg');
-const singleMagazineTitle = require('@/assets/svg/magazine/THE Starry Night.svg');
-const singleMagazineNumber = require('@/assets/svg/magazine/No.02.svg');
-const magazineBlackEllipse = require('@/assets/svg/magazine/black_ellipse.svg');
 
 type MagazineCardProps = {
   isLoading: boolean;
@@ -22,17 +19,17 @@ type MagazineCardProps = {
 };
 
 export function MagazineCard({ isLoading, magazinePreviewUrl, onPress, photoUrls, scheduleId }: MagazineCardProps) {
-  const isSingleMagazine = photoUrls.length === 1;
+  const usesSingleMagazineCover = photoUrls.length >= 1 && photoUrls.length <= 2;
   const magazinePhotoSlots = [0, 1, 2].map((index) => photoUrls[index] ?? null);
 
   return (
     <Pressable
       disabled={isLoading || !scheduleId}
       onPress={onPress}
-      style={[styles.magazineCard, isSingleMagazine && styles.singleMagazineFrame]}>
-      {isSingleMagazine ? (
+      style={[styles.magazineCard, usesSingleMagazineCover && styles.singleMagazineFrame]}>
+      {usesSingleMagazineCover ? (
         <View style={styles.singleMagazineInner}>
-          <Image source={singleMagazineTitle} style={styles.singleMagazineTitle} contentFit="contain" />
+          <Image source={Images.magazine.theStarryNight} style={styles.singleMagazineTitle} contentFit="contain" />
           <Svg height="100%" style={styles.singleMagazinePhoto} viewBox="0 0 100 100" width="100%">
             <Defs>
               <ClipPath id="singleMagazinePhotoClip">
@@ -49,16 +46,16 @@ export function MagazineCard({ isLoading, magazinePreviewUrl, onPress, photoUrls
               y="0"
             />
           </Svg>
-          <Image source={magazineBlackEllipse} style={styles.singleMagazineDotTop} />
-          <Image source={magazineBlackEllipse} style={styles.singleMagazineDotBottom} />
+          <Image source={Images.magazine.blackEllipse} style={styles.singleMagazineDotTop} />
+          <Image source={Images.magazine.blackEllipse} style={styles.singleMagazineDotBottom} />
           <Image cachePolicy="memory-disk" source={{ uri: photoUrls[0] }} style={styles.singleMagazinePhotoBubble} contentFit="cover" />
-          <Image source={singleMagazineNumber} style={styles.singleMagazineNumber} contentFit="contain" />
+          <Image source={Images.magazine.issue02} style={styles.singleMagazineNumber} contentFit="contain" />
         </View>
       ) : (
         <>
           <View style={styles.magazineCopy}>
-            <Image source={magazineTitle} style={styles.magazineTitle} contentFit="contain" />
-            <Image source={magazineNumber} style={styles.magazineNumber} contentFit="contain" />
+            <Image source={Images.magazine.justTheTwoOfUs} style={styles.magazineTitle} contentFit="contain" />
+            <Image source={Images.magazine.issue05} style={styles.magazineNumber} contentFit="contain" />
           </View>
           {photoUrls.length > 0 ? (
             <View style={styles.magazinePhotos}>

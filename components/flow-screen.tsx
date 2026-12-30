@@ -1,6 +1,11 @@
 import { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import {
+  FontWeight,
+  Radius,
+  Spacing,
+} from '@/constants/design';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -20,8 +25,8 @@ export function FlowScreen({ title, subtitle, children }: FlowScreenProps) {
 
   return (
     <View style={[styles.container, { paddingHorizontal: horizontalPadding }]}>
-      <Text style={styles.title}>{title}</Text>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+      <AppText variant="display" style={styles.title}>{title}</AppText>
+      {subtitle ? <AppText variant="bodyLarge" style={styles.subtitle}>{subtitle}</AppText> : null}
       <View style={[styles.actions, { maxWidth: contentMaxWidth }]}>{children}</View>
     </View>
   );
@@ -30,7 +35,7 @@ export function FlowScreen({ title, subtitle, children }: FlowScreenProps) {
 export function FlowButton({ label, onPress }: FlowButtonProps) {
   return (
     <ScalePressable style={styles.button} onPress={onPress}>
-      <Text style={styles.buttonText}>{label}</Text>
+      <AppText variant="button" style={styles.buttonText}>{label}</AppText>
     </ScalePressable>
   );
 }
@@ -40,36 +45,31 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 16,
-    paddingVertical: 24,
+    gap: Spacing.md,
+    paddingVertical: Spacing.xl,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '700',
     textAlign: 'center',
   },
   subtitle: {
     color: '#555555',
-    fontSize: 16,
-    lineHeight: 24,
     textAlign: 'center',
   },
   actions: {
     width: '100%',
-    gap: 10,
-    marginTop: 8,
+    gap: Spacing.buttonGap,
+    marginTop: Spacing.xs,
   },
   button: {
     alignItems: 'center',
-    borderRadius: 8,
+    borderRadius: Radius.sm,
     backgroundColor: '#222222',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingHorizontal: Spacing.buttonHorizontal,
+    paddingVertical: Spacing.buttonVertical,
   },
   buttonText: {
     color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
 });
 

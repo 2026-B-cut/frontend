@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { chooseMissionParticipation, cancelMissionSession, connectMissionSessionSocket, connectScheduleMissionSessionSocket, getActiveMissionSession, getMissionSession, isMissionSessionNotFoundError, startMissionSession, type MissionSession } from '@/lib/mission-session-api';
-import { getCurrentParticipationLocation } from '@/lib/mission-location';
+import { chooseMissionParticipation, cancelMissionSession, connectMissionSessionSocket, connectScheduleMissionSessionSocket, getActiveMissionSession, getMissionSession, getPassedMissionSubmissions, isMissionSessionNotFoundError, startMissionSession, type MissionSession } from '@/lib/mission-session-api';
 import { getParticipationErrorMessage, hasLeftParticipation, isParticipating } from '../mission-participation-data';
 
 type UseMissionParticipationOptions = {
@@ -17,7 +16,6 @@ type UseMissionParticipationOptions = {
 export function useMissionParticipation({
   currentUserId,
   isFocused,
-  routeVerificationType,
   scheduleId,
   sessionId,
 }: UseMissionParticipationOptions) {
@@ -41,7 +39,6 @@ export function useMissionParticipation({
   )).length ?? 0;
   const isMyParticipationActive = isParticipating(myMember?.participationStatus);
   const canChangeParticipation = Boolean(!isMissionLeader && session && ['WAITING', 'READY'].includes(session.status) && myMember && myMember.participationStatus !== 'LOCKED_OUT');
-  const requiresGps = (session?.verificationType ?? routeVerificationType)?.toUpperCase() === 'GPS_PHOTO';
 
   const goBack = useCallback((suppressParticipationSession = true, isCancellation = false, refreshSessionId?: string) => {
     if (scheduleId) {
@@ -109,6 +106,7 @@ export function useMissionParticipation({
       pathname: '/trip/review',
       params: {
         scheduleId,
+        ...(nextSession.scheduleMissionId ? { scheduleMissionId: nextSession.scheduleMissionId } : {}),
         sessionId: nextSession.id,
         ...(nextSession.members.length === 1 ? { mode: 'mission-timeout' } : {}),
       },
@@ -123,7 +121,11 @@ export function useMissionParticipation({
     }
     const nextMember = nextSession.members.find((member) => member.userId === currentUserId);
     if (nextMember?.participationStatus === 'TIMED_OUT') {
-      navigateToReview(nextSession);
+      if (getPassedMissionSubmissions(nextSession).length > 0) {
+        navigateToReview(nextSession);
+      } else {
+        returnToActiveAfterMissingSession();
+      }
       return;
     }
     if (nextSession.status === 'COMPLETED') {
@@ -170,8 +172,7 @@ export function useMissionParticipation({
           let nextSession = session;
 
           if (!isParticipating(myMember.participationStatus)) {
-            const location = requiresGps ? await getCurrentParticipationLocation() : undefined;
-            nextSession = await chooseMissionParticipation(sessionId, 'PARTICIPATE', location);
+            nextSession = await chooseMissionParticipation(sessionId, 'PARTICIPATE');
             applySession(nextSession);
           }
 
@@ -205,8 +206,7 @@ export function useMissionParticipation({
     setMessage('');
 
     void (async () => {
-      const location = requiresGps ? await getCurrentParticipationLocation() : undefined;
-      return chooseMissionParticipation(sessionId, 'PARTICIPATE', location);
+      return chooseMissionParticipation(sessionId, 'PARTICIPATE');
     })()
       .then((nextSession) => {
         applySession(nextSession);
@@ -222,7 +222,7 @@ export function useMissionParticipation({
       .finally(() => {
         setIsSubmitting(false);
       });
-  }, [applySession, isMissionLeader, myMember, navigateToCapture, requiresGps, returnToActiveAfterMissingSession, session, sessionId]);
+  }, [applySession, isMissionLeader, myMember, navigateToCapture, returnToActiveAfterMissingSession, session, sessionId]);
 
   useEffect(() => {
     if (!sessionId) {
@@ -343,10 +343,7 @@ export function useMissionParticipation({
     try {
       setIsSubmitting(true);
       setMessage('');
-      const location = decision === 'PARTICIPATE' && requiresGps
-        ? await getCurrentParticipationLocation()
-        : undefined;
-      const nextSession = await chooseMissionParticipation(sessionId, decision, location);
+      const nextSession = await chooseMissionParticipation(sessionId, decision);
       applySession(nextSession);
     } catch (error) {
       if (isMissionSessionNotFoundError(error)) {

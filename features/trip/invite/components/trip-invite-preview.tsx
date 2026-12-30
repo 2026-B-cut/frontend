@@ -1,9 +1,10 @@
 import { ActivityIndicator, View } from 'react-native';
 
+import { Brand } from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 
 import { FlowButton } from '@/components/flow-screen';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { getDateRangeLabel, type TripInviteStatus } from '@/features/trip/invite/trip-invite-data';
 import type { TripInvite } from '@/lib/trip-invite-api';
 
@@ -25,20 +26,20 @@ export function TripInvitePreview({ invitePreview, message, onAccept, onBack, on
 
   return (
     <View style={styles.centerContainer}>
-      {isBusy ? <ActivityIndicator color="#409CB7" /> : null}
-      <Text style={styles.previewTitle}>{title}</Text>
+      {isBusy ? <ActivityIndicator color={Brand[500]} /> : null}
+      <AppText variant="previewTitle" style={styles.previewTitle}>{title}</AppText>
 
       {invitePreview && status !== 'success' ? (
         <View style={styles.previewCard}>
-          <Text style={styles.roomName}>{invitePreview.roomName}</Text>
-          <Text style={styles.previewText}>{invitePreview.inviterName}님이 함께 여행하자고 초대했어요.</Text>
+          <AppText variant="subtitle" style={styles.roomName}>{invitePreview.roomName}</AppText>
+          <AppText variant="body" style={styles.previewText}>{invitePreview.inviterName}님이 함께 여행하자고 초대했어요.</AppText>
           {invitePreview.startDate || invitePreview.endDate ? (
-            <Text style={styles.previewText}>여행 기간: {getDateRangeLabel(invitePreview.startDate, invitePreview.endDate)}</Text>
+            <AppText variant="body" style={styles.previewText}>여행 기간: {getDateRangeLabel(invitePreview.startDate, invitePreview.endDate)}</AppText>
           ) : null}
         </View>
       ) : null}
 
-      {message ? <Text style={styles.centerMessage}>{message}</Text> : null}
+      {message ? <AppText variant="body" style={styles.centerMessage}>{message}</AppText> : null}
 
       {status === 'ready' || status === 'error' || status === 'acceptError' ? (
         <Pressable
@@ -46,7 +47,7 @@ export function TripInvitePreview({ invitePreview, message, onAccept, onBack, on
           disabled={!invitePreview || status === 'error' || status === 'acceptError'}
           onPress={onAccept}
           style={[styles.primaryButton, (!invitePreview || status === 'error' || status === 'acceptError') && styles.disabledButton]}>
-          <Text style={styles.primaryButtonText}>입장하기</Text>
+          <AppText variant="buttonMedium" style={styles.primaryButtonText}>입장하기</AppText>
         </Pressable>
       ) : null}
 

@@ -3,40 +3,63 @@
 # dependencies
 node_modules/
 
+# Local editor and assistant settings
+/.vscode/
+/.idea/
+/.claude/
+/.codex/
+*.code-workspace
+
 # Expo
 .expo/
+.expo-shared/
 dist/
 web-build/
 expo-env.d.ts
+/coverage/
+/.eslintcache
+/asset-archive/
 
 # Native
 .kotlin/
+*.apk
+*.aab
+*.ipa
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
+/credentials.json
+**/service-account*.json
+**/*-firebase-adminsdk-*.json
 
 # Metro
 .metro-health-check*
 
 # debug
+*.log
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*-login-log.txt
 
-# macOS
+# OS
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
 
 # typescript
 *.tsbuildinfo
-
-app-example
 
 # generated native folders
 /ios

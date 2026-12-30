@@ -4,6 +4,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 
+import {
+  Size,
+} from '@/constants/design';
 import { TUTORIAL_AUTO_START_ENABLED, useTutorial } from '@/components/tutorial-provider';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -53,11 +56,11 @@ export default function MapScreen() {
   const hasClosedReturnedMissionDeck = useRef(false);
   const mapWidth = Math.min(width - 16, mediaMaxWidth, 400);
   const mapHeight = mapWidth / MAP_ASPECT_RATIO;
-  const frameWidth = Math.min(width * 0.84, 344);
+  const frameWidth = Math.min(width * Size.frameWidthFraction, Size.frameMaxWidth);
   const frameHeight = frameWidth / MISSION_FRAME_ASPECT_RATIO;
   const map = useMapScreen({
     frameWidth,
-    initialCategory: tutorialMissionCode || tutorialRestoreDeck === 'true' ? 'DEMO' : undefined,
+    initialCategory: tutorialMissionCode || tutorialRestoreDeck === 'true' ? 'MOUNTAIN' : undefined,
     language,
     tutorialMissionCode,
   });

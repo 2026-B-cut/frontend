@@ -1,96 +1,75 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  Brand,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 export const styles = StyleSheet.create({
   container: {
-    marginTop: 24,
-  },
-  sectionHeader: {
-    marginBottom: 10,
-  },
-  sectionTitle: {
-    color: '#10161F',
-    fontSize: 17,
-    fontWeight: '800',
-  },
-  sectionDescription: {
-    color: '#8A9194',
-    fontSize: 12,
-    marginTop: 4,
+    marginTop: Spacing.routeTop,
   },
   dayCard: {
-    backgroundColor: '#F4F7F8',
-    borderRadius: 18,
-    gap: 12,
-    marginBottom: 10,
-    padding: 14,
+    marginBottom: Spacing[18],
   },
   dayHeader: {
     alignItems: 'center',
+    backgroundColor: Brand[100],
+    borderRadius: Radius.sm,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    minHeight: Size.controlSmall,
+    paddingHorizontal: Spacing.md,
+  },
+  dayToggle: {
+    alignItems: 'center',
+    flex: 1,
+    flexDirection: 'row',
+    minHeight: Size.controlSmall,
   },
   dayTitle: {
-    color: '#53626A',
-    fontSize: 13,
-    fontWeight: '800',
+    color: '#10161F',
+    marginLeft: Spacing[23],
+  },
+  dayDate: {
+    color: '#8A9194',
+    marginLeft: Spacing.sm,
   },
   routeButton: {
     alignItems: 'center',
-    backgroundColor: '#409CB7',
-    borderRadius: 999,
     flexDirection: 'row',
-    gap: 5,
     justifyContent: 'center',
-    minHeight: 34,
-    paddingHorizontal: 13,
-  },
-  routeButtonBusy: {
-    backgroundColor: '#83B9C8',
+    minHeight: Size.controlSmall,
+    paddingLeft: Spacing[10],
   },
   routeButtonText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
+    color: Brand[600],
   },
   disabledButton: {
     opacity: 0.45,
   },
   missionList: {
-    gap: 8,
+    gap: Spacing[22],
+    marginLeft: Spacing.routeMissionIndent,
+    marginTop: Spacing[22],
   },
   missionRow: {
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    flexDirection: 'row',
-    gap: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 9,
-  },
-  orderBadge: {
-    alignItems: 'center',
-    backgroundColor: '#D8EEF4',
-    borderRadius: 999,
-    height: 26,
+    backgroundColor: '#F5F5F5',
+    borderRadius: Radius.card,
     justifyContent: 'center',
-    width: 26,
-  },
-  orderText: {
-    color: '#267C96',
-    fontSize: 12,
-    fontWeight: '800',
+    minHeight: Size.missionRowHeight,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.sm,
   },
   missionCopy: {
     flex: 1,
   },
   missionTitle: {
     color: '#10161F',
-    fontSize: 13,
-    fontWeight: '700',
   },
   missionLocation: {
     color: '#8A9194',
-    fontSize: 11,
-    marginTop: 3,
+    marginTop: Spacing.descriptionGap,
   },
 });

@@ -1,5 +1,14 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  FontWeight,
+  IconSize,
+  LineHeight,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 // active 여행 화면의 미션 시작 팝업 스타일입니다.
 export const styles = StyleSheet.create({
   missionStartOverlay: {
@@ -8,13 +17,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   missionStartDialog: {
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    minHeight: 450,
+    borderTopLeftRadius: Radius.sheet,
+    borderTopRightRadius: Radius.sheet,
+    minHeight: Size.missionDialogMinHeight,
     overflow: 'hidden',
-    paddingBottom: 22,
-    paddingHorizontal: 20,
-    paddingTop: 30,
+    paddingBottom: Spacing.panelPadding,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.dialogPadding,
     position: 'relative',
     width: '100%',
   },
@@ -34,35 +43,36 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
   missionStartCardIcon: {
-    height: 150,
-    marginVertical: 12,
-    width: 150,
+    height: IconSize.missionStart,
+    marginVertical: Spacing.sm,
+    width: IconSize.missionStart,
   },
   missionStartQuestion: {
-    fontSize: 20,
-    fontWeight: '600',
-    lineHeight: 36,
+    lineHeight: LineHeight.chip,
     textAlign: 'center',
   },
   missionStartDescription: {
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
-    marginTop: 8,
-    maxWidth: 320,
+    fontWeight: FontWeight.medium,
+    marginTop: Spacing.xs,
+    maxWidth: Size.missionDescriptionMaxWidth,
+    textAlign: 'center',
+  },
+  missionStartMessage: {
+    color: '#C94435',
+    lineHeight: LineHeight.bodySmall,
+    marginTop: Spacing[14],
     textAlign: 'center',
   },
   missionStartButton: {
     alignItems: 'center',
-    borderRadius: 999,
-    height: 55,
+    borderRadius: Radius.pill,
+    height: Size.missionStartButtonHeight,
     justifyContent: 'center',
-    marginTop: 28,
+    marginTop: Spacing[28],
     width: '100%',
   },
   missionStartButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
+    fontWeight: FontWeight.bold,
   },
 });

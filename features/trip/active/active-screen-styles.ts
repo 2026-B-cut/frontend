@@ -1,5 +1,11 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  Brand,
+  FontWeight,
+  Spacing,
+} from '@/constants/design';
+
 // active 화면의 기본 컨테이너와 스크롤 영역 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -8,12 +14,11 @@ export const styles = StyleSheet.create({
   },
   scrollContent: {
     backgroundColor: '#ffffff',
-    paddingTop: 28,
+    paddingTop: Spacing[28],
   },
   inlineMessage: {
-    color: '#409CB7',
-    fontSize: 12,
-    fontWeight: '700',
-    marginTop: 10,
+    color: Brand[500],
+    fontWeight: FontWeight.bold,
+    marginTop: Spacing[10],
   },
 });

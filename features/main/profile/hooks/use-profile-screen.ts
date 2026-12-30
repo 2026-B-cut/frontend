@@ -15,9 +15,14 @@ type UseProfileScreenOptions = {
 export function useProfileScreen({ onSignedOut }: UseProfileScreenOptions) {
   const [nickname, setNickname] = useState('사용자');
   const [email, setEmail] = useState('');
+  const [provider, setProvider] = useState('email');
+  const [createdAt, setCreatedAt] = useState('');
+  const [completedMissionCount, setCompletedMissionCount] = useState(0);
+  const [createdMagazineCount, setCreatedMagazineCount] = useState(0);
   const [profileImageUrl, setProfileImageUrl] = useState<string | null>(null);
   const [profileEmoji, setProfileEmoji] = useState<string | null>(null);
   const [isAccountActionInProgress, setIsAccountActionInProgress] = useState(false);
+  const [isProfileLoading, setIsProfileLoading] = useState(true);
 
   const handleLogout = () => {
     confirmAction('로그아웃', '현재 기기에서 로그아웃할까요?', () => {
@@ -34,22 +39,20 @@ export function useProfileScreen({ onSignedOut }: UseProfileScreenOptions) {
   };
 
   const handleDeleteAccount = () => {
-    confirmAction('계정 탈퇴', '계정을 탈퇴하면 프로필과 서비스 이용 정보가 삭제됩니다. 계속할까요?', () => {
-      void (async () => {
-        setIsAccountActionInProgress(true);
-        try {
-          await deleteCurrentAccount();
-          if (email) {
-            markDeletedAccountEmail(email);
-          }
-          onSignedOut();
-        } catch (error) {
-          showActionError('탈퇴 실패', error instanceof Error ? error.message : '계정 탈퇴에 실패했습니다.');
-        } finally {
-          setIsAccountActionInProgress(false);
+    void (async () => {
+      setIsAccountActionInProgress(true);
+      try {
+        await deleteCurrentAccount();
+        if (email) {
+          markDeletedAccountEmail(email);
         }
-      })();
-    });
+        onSignedOut();
+      } catch (error) {
+        showActionError('탈퇴 실패', error instanceof Error ? error.message : '계정 탈퇴에 실패했습니다.');
+      } finally {
+        setIsAccountActionInProgress(false);
+      }
+    })();
   };
 
   useEffect(() => {
@@ -63,17 +66,22 @@ export function useProfileScreen({ onSignedOut }: UseProfileScreenOptions) {
       fetchMe()
         .then((user) => {
           if (isActive) {
+            setCompletedMissionCount(user.completed_mission_count ?? 0);
+            setCreatedAt(user.created_at);
+            setCreatedMagazineCount(user.created_magazine_count ?? 0);
             setEmail(user.email?.trim() || '');
             setNickname(user.nickname?.trim() || '사용자');
+            setProvider(user.provider?.trim().toLowerCase() || 'email');
             setProfileImageUrl(user.profile_image_url);
             setProfileEmoji(user.profile_emoji);
           }
         })
         .catch(() => {
+          // Keep the last known profile values when a background refresh fails.
+        })
+        .finally(() => {
           if (isActive) {
-            setNickname('사용자');
-            setProfileImageUrl(null);
-            setProfileEmoji(null);
+            setIsProfileLoading(false);
           }
         });
 
@@ -85,9 +93,14 @@ export function useProfileScreen({ onSignedOut }: UseProfileScreenOptions) {
 
   return {
     email,
+    provider,
+    createdAt,
+    completedMissionCount,
+    createdMagazineCount,
     handleDeleteAccount,
     handleLogout,
     isAccountActionInProgress,
+    isProfileLoading,
     nickname,
     profileEmoji,
     profileImageUrl,

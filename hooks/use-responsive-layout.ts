@@ -2,6 +2,11 @@ import { useMemo } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import {
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 export function useResponsiveLayout() {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -11,15 +16,15 @@ export function useResponsiveLayout() {
     const isCompactWidth = width < 390;
     const isTallScreen = screenRatio >= 1.9;
     const isWideScreen = screenRatio < 1.55;
-    const horizontalPadding = isCompactWidth ? 20 : 24;
+    const horizontalPadding = isCompactWidth ? Spacing.screenHorizontalCompact : Spacing.screenHorizontal;
     const availableWidth = width - horizontalPadding * 2;
-    const contentMaxWidth = isWideScreen ? 520 : 360;
-    const mediaMaxWidth = isWideScreen ? 620 : 520;
-    const centerContentOffset = isTallScreen ? -24 : isWideScreen ? 12 : 0;
+    const contentMaxWidth = isWideScreen ? Size.contentMaxWide : Size.contentMax;
+    const mediaMaxWidth = isWideScreen ? Size.mediaMaxWide : Size.mediaMax;
+    const centerContentOffset = isTallScreen ? -Spacing.xl : isWideScreen ? Spacing.sm : Spacing.none;
     const bottomSafeInset = Math.max(insets.bottom, 0);
     const topSafeInset = Math.max(insets.top, 0);
-    const bottomActionInset = bottomSafeInset + (isTallScreen ? 40 : 24);
-    const topInset = topSafeInset + (isTallScreen ? 32 : 24);
+    const bottomActionInset = bottomSafeInset + (isTallScreen ? Spacing.xxxl : Spacing.xl);
+    const topInset = topSafeInset + (isTallScreen ? Spacing.xxl : Spacing.xl);
 
     return {
       width,

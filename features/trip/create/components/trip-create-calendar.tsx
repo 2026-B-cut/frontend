@@ -2,8 +2,8 @@
 
 import { View } from 'react-native';
 
-import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { GuardedPressable } from '@/components/guarded-pressable';
+import { AppText } from '@/components/ui/app-text';
 
 import { createDateValue, weekdayLabels, type CalendarDay, type DateParts } from '../trip-create-data';
 import { styles } from '../trip-create-styles';
@@ -34,34 +34,34 @@ export function TripCreateCalendar({
   return (
     <View style={styles.calendarSection}>
       <View style={styles.calendarHeader}>
-        <Text style={styles.monthTitle}>
+        <AppText variant="listTitle" style={styles.monthTitle}>
           {calendarMonth.year}년 {calendarMonth.month}월
-        </Text>
+        </AppText>
         <View style={styles.monthButtons}>
-          <Pressable
+          <GuardedPressable
             accessibilityRole="button"
             accessibilityLabel="이전 달"
             disabled={!canGoPrevMonth}
             onPress={() => onChangeMonth(-1)}
             style={styles.monthButton}>
-            <Text style={[styles.monthButtonText, !canGoPrevMonth && styles.disabledMonthButtonText]}>‹</Text>
-          </Pressable>
-          <Pressable
+            <AppText variant="inherit" style={[styles.monthButtonText, !canGoPrevMonth && styles.disabledMonthButtonText]}>‹</AppText>
+          </GuardedPressable>
+          <GuardedPressable
             accessibilityRole="button"
             accessibilityLabel="다음 달"
             disabled={!canGoNextMonth}
             onPress={() => onChangeMonth(1)}
             style={styles.monthButton}>
-            <Text style={[styles.monthButtonText, !canGoNextMonth && styles.disabledMonthButtonText]}>›</Text>
-          </Pressable>
+            <AppText variant="inherit" style={[styles.monthButtonText, !canGoNextMonth && styles.disabledMonthButtonText]}>›</AppText>
+          </GuardedPressable>
         </View>
       </View>
 
       <View style={styles.weekdayRow}>
         {weekdayLabels.map((day) => (
-          <Text key={day} style={styles.weekdayText}>
+          <AppText variant="meta" key={day} style={styles.weekdayText}>
             {day}
-          </Text>
+          </AppText>
         ))}
       </View>
 
@@ -72,7 +72,7 @@ export function TripCreateCalendar({
           const isDayDisabled = !day.isSelectable || isOccupied;
 
           return (
-            <Pressable
+            <GuardedPressable
               accessibilityRole="button"
               accessibilityState={{ disabled: isDayDisabled, selected: isSelected }}
               disabled={isDayDisabled}
@@ -80,7 +80,8 @@ export function TripCreateCalendar({
               onPress={() => onSelectDate(day)}
               style={styles.dayCell}>
               {isSelected ? <View style={styles.rangeFill} /> : null}
-              <Text
+              <AppText
+                variant="text"
                 style={[
                   styles.dayText,
                   !day.isCurrentMonth && styles.outsideMonthText,
@@ -88,8 +89,8 @@ export function TripCreateCalendar({
                   isSelected && styles.selectedDayText,
                 ]}>
                 {day.day}
-              </Text>
-            </Pressable>
+              </AppText>
+            </GuardedPressable>
           );
         })}
       </View>

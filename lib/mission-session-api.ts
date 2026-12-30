@@ -1,10 +1,38 @@
 import { Platform } from 'react-native';
 
-import { API_BASE_URL, fetchWithAuth } from '@/lib/auth-api';
+import { API_BASE_URL, resolveApiAssetUrl, WS_BASE_URL } from '@/lib/api-config';
+import { fetchWithAuth } from '@/lib/auth-api';
 import { getAuthItem } from '@/lib/auth-storage';
 import { getCurrentLanguage, getLanguageHeaders } from '@/lib/language';
+import { normalizeMissionLocations, type MissionLocation } from '@/lib/mission-location';
 
-type ApiMission = {
+type ApiMissionLocation = {
+  allowedRadius?: number | string | null;
+  allowed_radius?: number | string | null;
+  coordinates?: [number | string, number | string] | null;
+  locations?: unknown[];
+  latitude?: number | string | null;
+  lat?: number | string | null;
+  location?: ApiMissionLocation | null;
+  locationTarget?: ApiMissionLocation | null;
+  location_target?: ApiMissionLocation | null;
+  location_latitude?: number | string | null;
+  location_longitude?: number | string | null;
+  location_radius?: number | string | null;
+  longitude?: number | string | null;
+  lng?: number | string | null;
+  mission_location?: ApiMissionLocation | null;
+  geometry?: { coordinates?: [number | string, number | string] | null } | null;
+  radius?: number | string | null;
+  targetLatitude?: number | string | null;
+  target_location?: ApiMissionLocation | null;
+  targetLongitude?: number | string | null;
+  target_latitude?: number | string | null;
+  target_longitude?: number | string | null;
+  verification_type?: string | null;
+};
+
+type ApiMission = ApiMissionLocation & {
   code?: string;
   description?: string;
   id?: number | string;
@@ -52,7 +80,7 @@ type ApiMissionSubmission = {
   user_id?: number | string;
 };
 
-type ApiMissionSession = {
+type ApiMissionSession = ApiMissionLocation & {
   comment_deadline_at?: string | null;
   comment_ends_at?: string | null;
   commenting_ends_at?: string | null;
@@ -100,6 +128,7 @@ export type MissionSubmission = {
 };
 
 export type MissionSession = {
+  locations: MissionLocation[];
   completedAt?: string | null;
   createdAt?: string;
   createdByUserId: string;
@@ -208,10 +237,6 @@ function getAccessToken() {
   return token;
 }
 
-function normalizePhotoUrl(photoUrl: string) {
-  return photoUrl.startsWith('http') ? photoUrl : `${API_BASE_URL}${photoUrl}`;
-}
-
 function createRequestTimeout(ms: number) {
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -273,6 +298,15 @@ function pickFirstDateValue(...values: (string | null | undefined)[]) {
   return values.find((value) => typeof value === 'string' && value.trim()) ?? null;
 }
 
+function normalizeFiniteNumber(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === '') {
+    return null;
+  }
+
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : null;
+}
+
 function normalizeSimilarityScore(value: number | string | null | undefined) {
   if (value === null || value === undefined || value === '') {
     return null;
@@ -292,7 +326,7 @@ function normalizeSubmission(submission: ApiMissionSubmission): MissionSubmissio
       userId: String(comment.user_id ?? comment.user?.id ?? ''),
     })).filter((comment) => comment.content),
     id: String(submission.id ?? ''),
-    imageUrl: normalizePhotoUrl(submission.photo_url ?? ''),
+    imageUrl: resolveApiAssetUrl(submission.photo_url) ?? '',
     judgeReason: submission.judge_reason ?? null,
     judgeStatus: submission.judge_status ?? null,
     likeCount: Number(submission.like_count ?? submission.likes_count ?? 0),
@@ -337,6 +371,33 @@ export function hasAllPassedMissionParticipants(session: MissionSession | null |
   );
 
   return Array.from(participantIds).every((userId) => passedUserIds.has(userId));
+}
+
+export function hasResolvedMissionParticipants(session: MissionSession | null | undefined) {
+  if (!session) {
+    return false;
+  }
+
+  const participantMembers = session.members.filter((member) => (
+    member.participationStatus === 'PARTICIPATING'
+    || member.participationStatus === 'COMPLETED'
+    || member.participationStatus === 'TIMED_OUT'
+  ));
+
+  if (participantMembers.length === 0) {
+    return false;
+  }
+
+  return participantMembers.every((member) => {
+    if (member.participationStatus === 'COMPLETED' || member.participationStatus === 'TIMED_OUT') {
+      return true;
+    }
+
+    return session.submissions.some((submission) => (
+      submission.userId === member.userId
+      && ['PASSED', 'REJECTED', 'ERROR'].includes(submission.judgeStatus ?? '')
+    ));
+  });
 }
 
 export function getReviewMissionSubmissions(session: MissionSession | null | undefined) {
@@ -419,12 +480,15 @@ function normalizeSession(data: ApiMissionSession): MissionSession {
     createdAt: data.created_at,
     createdByUserId: String(data.created_by_user_id ?? ''),
     id: String(sessionId),
+    locations: normalizeMissionLocations(data.mission).length > 0
+      ? normalizeMissionLocations(data.mission)
+      : normalizeMissionLocations(data),
     members: (data.members ?? []).map((member) => ({
       joinedAt: member.joined_at,
       participationStatus: member.participation_status ?? null,
       nickname: member.user?.nickname,
       profileEmoji: member.user?.profile_emoji,
-      profileImageUrl: member.user?.profile_image_url ? normalizePhotoUrl(member.user.profile_image_url) : null,
+      profileImageUrl: resolveApiAssetUrl(member.user?.profile_image_url),
       readyAt: member.ready_at,
       uploadDeadlineAt: member.upload_deadline_at,
       userId: String(member.user_id ?? member.user?.id ?? ''),
@@ -437,23 +501,19 @@ function normalizeSession(data: ApiMissionSession): MissionSession {
     startedAt: data.started_at,
     status: status as MissionSessionStatus,
     submissions: (data.submissions ?? []).map(normalizeSubmission).filter((submission) => submission.photoUrl),
-    verificationType: data.mission?.verification_type ?? null,
+    verificationType: data.mission?.verification_type ?? data.verification_type ?? null,
     winnerUserId: data.winner_user_id === null || data.winner_user_id === undefined ? null : String(data.winner_user_id),
   };
 }
 
 function getWebSocketUrl(sessionId: string) {
   const token = getAccessToken();
-  const wsBaseUrl = API_BASE_URL.replace(/^http/, 'ws');
-
-  return `${wsBaseUrl}/mission-sessions/${encodeURIComponent(sessionId)}/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
+  return `${WS_BASE_URL}/mission-sessions/${encodeURIComponent(sessionId)}/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
 }
 
 function getScheduleWebSocketUrl(scheduleId: string) {
   const token = getAccessToken();
-  const wsBaseUrl = API_BASE_URL.replace(/^http/, 'ws');
-
-  return `${wsBaseUrl}/schedules/${encodeURIComponent(scheduleId)}/mission-sessions/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
+  return `${WS_BASE_URL}/schedules/${encodeURIComponent(scheduleId)}/mission-sessions/ws?token=${encodeURIComponent(token)}&lang=${encodeURIComponent(getCurrentLanguage())}`;
 }
 
 export function connectMissionSessionSocket(
@@ -563,24 +623,11 @@ export async function readyMissionSession(sessionId: string) {
   return normalizeSession(data);
 }
 
-export type MissionParticipationLocation = {
-  accuracy_m: number;
-  latitude: number;
-  longitude: number;
-  measured_at: string;
-};
-
 export async function chooseMissionParticipation(
   sessionId: string,
   decision: 'PARTICIPATE' | 'PASS',
-  location?: MissionParticipationLocation,
 ) {
-  const body: Record<string, string | number> = { decision };
-  if (decision === 'PARTICIPATE' && location) {
-    Object.assign(body, location);
-  }
-
-  const data = await requestJson<ApiMissionSession>(`/mission-sessions/${encodeURIComponent(sessionId)}/participation`, 'POST', body);
+  const data = await requestJson<ApiMissionSession>(`/mission-sessions/${encodeURIComponent(sessionId)}/participation`, 'POST', { decision });
   return normalizeSession(data);
 }
 

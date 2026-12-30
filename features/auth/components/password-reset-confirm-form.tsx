@@ -1,5 +1,5 @@
 // 인증 코드와 새 비밀번호를 입력하는 재설정 완료 폼입니다.
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { AuthInput } from './auth-input';
 import { styles } from '../styles';
@@ -31,7 +31,7 @@ export function PasswordResetConfirmForm({
 }: PasswordResetConfirmFormProps) {
   return (
     <>
-      <Text style={styles.verifyDescription}>이메일로 받은 인증 코드와 새 비밀번호를 입력해주세요.</Text>
+      <AppText variant="text" style={styles.verifyDescription}>이메일로 받은 인증 코드와 새 비밀번호를 입력해주세요.</AppText>
       <AuthInput
         autoCapitalize="none"
         autoCorrect={false}

@@ -3,16 +3,20 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 
+import {
+  Brand,
+  IconSize,
+  Icons,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import type { ReactNode } from 'react';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { styles } from '../styles';
 import { useAuthKeyboard } from '../hooks/use-auth-keyboard';
-
-const kakaoTalk = require('@/assets/svg/kakaotalk.svg');
 
 type AuthFormLayoutProps = {
   autoLogin: boolean;
@@ -51,8 +55,8 @@ export function AuthFormLayout({
 }: AuthFormLayoutProps) {
   const { authScrollRef, keyboardHeight, keepFocusedInputVisible } = useAuthKeyboard();
   const isKeyboardVisible = keyboardHeight > 0;
-  const authBottomInset = isKeyboardVisible ? 0 : Math.max(bottomSafeInset, 12);
-  const keyboardScrollPadding = isKeyboardVisible ? Math.max(keyboardHeight - topInset, 120) : 28;
+  const authBottomInset = isKeyboardVisible ? Spacing.none : Math.max(bottomSafeInset, Spacing.sm);
+  const keyboardScrollPadding = isKeyboardVisible ? Math.max(keyboardHeight - topInset, Spacing.keyboardScrollMin) : Spacing[28];
 
   return (
     <KeyboardAvoidingView
@@ -66,22 +70,22 @@ export function AuthFormLayout({
           {
             paddingHorizontal: horizontalPadding,
             paddingBottom: keyboardScrollPadding,
-            paddingTop: topInset + 8,
+            paddingTop: topInset + Spacing.xs,
           },
         ]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Pressable accessibilityLabel="뒤로가기" disabled={isSubmitting} hitSlop={12} onPress={onBack}>
-            <Ionicons color="#10161F" name="chevron-back" size={27} />
+            <Ionicons color="#10161F" name="chevron-back" size={IconSize.action} />
           </Pressable>
         </View>
 
         <View style={styles.formArea}>
-          <Text style={styles.title}>{title}</Text>
+          <AppText variant="heading" style={styles.title}>{title}</AppText>
           {children(keepFocusedInputVisible)}
 
-          {message ? <Text style={styles.messageText}>{message}</Text> : null}
+          {message ? <AppText variant="bodySmall" style={styles.messageText}>{message}</AppText> : null}
 
           {isLoginMode ? (
             <ScalePressable
@@ -91,9 +95,9 @@ export function AuthFormLayout({
               onPress={onToggleAutoLogin}
               style={styles.autoLoginRow}>
               <View style={[styles.checkbox, autoLogin && styles.checkedBox]}>
-                {autoLogin ? <Ionicons color="#FFFFFF" name="checkmark" size={14} /> : null}
+                {autoLogin ? <Ionicons color="#FFFFFF" name="checkmark" size={IconSize.xs} /> : null}
               </View>
-              <Text style={styles.autoLoginText}>자동 로그인</Text>
+              <AppText variant="text" style={styles.autoLoginText}>자동 로그인</AppText>
             </ScalePressable>
           ) : null}
 
@@ -102,14 +106,14 @@ export function AuthFormLayout({
             disabled={isSubmitting}
             onPress={onSubmit}
             style={[styles.primaryButton, isSubmitting && styles.disabledButton]}>
-            {isSubmitting ? <ActivityIndicator color="#5E9DB8" /> : <Text style={styles.primaryButtonText}>{submitLabel}</Text>}
+            {isSubmitting ? <ActivityIndicator color={Brand[500]} /> : <AppText variant="button" style={styles.primaryButtonText}>{submitLabel}</AppText>}
           </ScalePressable>
 
           {isLoginMode ? (
             <View style={styles.signupPrompt}>
-              <Text style={styles.promptText}>처음이신가요?</Text>
+              <AppText variant="meta" style={styles.promptText}>처음이신가요?</AppText>
               <ScalePressable disabled={isSubmitting} onPress={onOpenRegister} pressedScale={0.95}>
-                <Text style={styles.signupLink}>회원가입하기</Text>
+                <AppText variant="label" style={styles.signupLink}>회원가입하기</AppText>
               </ScalePressable>
             </View>
           ) : null}
@@ -117,13 +121,13 @@ export function AuthFormLayout({
 
         {isLoginMode ? (
           <View style={styles.easyLoginArea}>
-            <Text style={styles.easyLoginText}>간편 로그인</Text>
+            <AppText variant="label" style={styles.easyLoginText}>간편 로그인</AppText>
             <ScalePressable
               accessibilityLabel="카카오 간편 로그인"
               disabled={isSubmitting}
               onPress={onKakaoLogin}
               style={styles.kakaoButton}>
-              <Image source={kakaoTalk} style={styles.kakaoIcon} />
+              <Image source={Icons.auth.kakaoTalk} style={styles.kakaoIcon} />
             </ScalePressable>
           </View>
         ) : null}

@@ -4,8 +4,17 @@ import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import {
+  Brand,
+  FontWeight,
+  IconSize,
+  LineHeight,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { getAuthItem, MISSION_COMPLETION_PENDING_KEY, setAuthItem } from '@/lib/auth-storage';
@@ -161,23 +170,23 @@ export function MissionCompletionAlert() {
       <View style={styles.overlay}>
         <View style={styles.dialog}>
           <Pressable accessibilityLabel="미션 완료 알림 닫기" onPress={closeAlert} style={styles.closeButton}>
-            <Ionicons color="#829198" name="close" size={20} />
+            <Ionicons color="#829198" name="close" size={IconSize.md} />
           </Pressable>
           <View style={styles.badge}>
-            <Ionicons color="#FFFFFF" name="checkmark" size={22} />
+            <Ionicons color="#FFFFFF" name="checkmark" size={IconSize.control} />
           </View>
-          <Text style={styles.title}>사진 찍기 미션 완료!</Text>
-          <Text style={styles.description}>이제 서로의 사진을 감상하고 댓글을 남겨보세요.</Text>
+          <AppText variant="subtitle" style={styles.title}>사진 찍기 미션 완료!</AppText>
+          <AppText variant="caption" style={styles.description}>이제 서로의 사진을 감상하고 댓글을 남겨보세요.</AppText>
           <View style={styles.missionCard}>
-            {alert?.mission.emojiUrl ? <Image source={{ uri: alert.mission.emojiUrl }} style={styles.missionIcon} contentFit="contain" /> : <Ionicons color="#6EA6BF" name="camera-outline" size={38} />}
+            {alert?.mission.emojiUrl ? <Image source={{ uri: alert.mission.emojiUrl }} style={styles.missionIcon} contentFit="contain" /> : <Ionicons color={Brand[400]} name="camera-outline" size={IconSize.status} />}
             <View style={styles.missionCopy}>
-              <Text numberOfLines={1} style={styles.missionTitle}>{alert?.mission.title ?? alert?.session.missionTitle ?? '미션'}</Text>
-              <Text style={styles.missionMeta}>사진 {alert?.session.submissions.length ?? 0}장 제출 완료</Text>
+              <AppText variant="cardTitle" numberOfLines={1} style={styles.missionTitle}>{alert?.mission.title ?? alert?.session.missionTitle ?? '미션'}</AppText>
+              <AppText variant="meta" style={styles.missionMeta}>사진 {alert?.session.submissions.length ?? 0}장 제출 완료</AppText>
             </View>
           </View>
           <ScalePressable onPress={openReview} pressedScale={0.97} style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>확인하러 가기</Text>
-            <Ionicons color="#FFFFFF" name="arrow-forward" size={18} />
+            <AppText variant="buttonMedium" style={styles.primaryButtonText}>확인하러 가기</AppText>
+            <Ionicons color="#FFFFFF" name="arrow-forward" size={IconSize.sm} />
           </ScalePressable>
         </View>
       </View>
@@ -191,17 +200,17 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(8, 21, 29, 0.76)',
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.xl,
   },
   dialog: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 30,
+    borderRadius: Radius.dialog,
     elevation: 18,
-    maxWidth: 420,
-    paddingBottom: 24,
-    paddingHorizontal: 22,
-    paddingTop: 28,
+    maxWidth: Size.dialogMaxWidth,
+    paddingBottom: Spacing.xl,
+    paddingHorizontal: Spacing.panelPadding,
+    paddingTop: Spacing[28],
     shadowColor: '#10212A',
     shadowOffset: { height: 14, width: 0 },
     shadowOpacity: 0.28,
@@ -210,52 +219,50 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     alignItems: 'center',
-    height: 34,
+    height: Size.closeButtonSmall,
     justifyContent: 'center',
     position: 'absolute',
     right: 14,
     top: 14,
-    width: 34,
+    width: Size.closeButtonSmall,
   },
   badge: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
-    height: 48,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    height: Size.badge,
     justifyContent: 'center',
-    width: 48,
+    width: Size.badge,
   },
   title: {
     color: '#20292E',
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 28,
-    marginTop: 18,
+    fontWeight: FontWeight.semiBold,
+    lineHeight: LineHeight.dialogTitle,
+    marginTop: Spacing[18],
     textAlign: 'center',
   },
   description: {
     color: '#7D878C',
-    fontSize: 12,
-    lineHeight: 19,
-    marginTop: 7,
+    lineHeight: LineHeight.description,
+    marginTop: Spacing[7],
     textAlign: 'center',
   },
   missionCard: {
     alignItems: 'center',
-    backgroundColor: '#F1F8FA',
-    borderColor: '#D8ECF2',
-    borderRadius: 18,
+    backgroundColor: Brand[50],
+    borderColor: Brand[100],
+    borderRadius: Radius.lgPlus,
     borderWidth: 1,
     flexDirection: 'row',
-    marginTop: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    marginTop: Spacing.lg,
+    paddingHorizontal: Spacing[14],
+    paddingVertical: Spacing.sm,
     width: '100%',
   },
   missionIcon: {
-    height: 52,
-    marginRight: 12,
-    width: 52,
+    height: IconSize.mission,
+    marginRight: Spacing.sm,
+    width: IconSize.mission,
   },
   missionCopy: {
     flex: 1,
@@ -263,28 +270,23 @@ const styles = StyleSheet.create({
   },
   missionTitle: {
     color: '#26343A',
-    fontSize: 15,
-    fontWeight: '700',
   },
   missionMeta: {
     color: '#7D9BA7',
-    fontSize: 12,
-    marginTop: 5,
+    marginTop: Spacing.descriptionGap,
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
     flexDirection: 'row',
-    gap: 8,
-    height: 54,
+    gap: Spacing.xs,
+    height: Size.primaryButtonMedium,
     justifyContent: 'center',
-    marginTop: 18,
+    marginTop: Spacing.actionGap,
     width: '100%',
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
   },
 });

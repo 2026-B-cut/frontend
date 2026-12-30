@@ -1,45 +1,73 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
-import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+  IconSize,
+  Icons,
+  LetterSpacing,
+  Radius,
+  Size,
+  Spacing,
+  TextSymbol,
+} from '@/constants/design';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
-import { getAuthItem, getPersistentAuthItem } from '@/lib/auth-storage';
-import { markWelcomeScreenCompleted } from '@/lib/tutorial-storage';
-import { markTermsAccepted } from '@/lib/terms-storage';
-
-import { TERMS_DOCUMENTS, type TermsDocumentId } from './terms-data';
-
-const checkIcon = require('@/assets/svg/terms/check.svg');
-const nonCheckIcon = require('@/assets/svg/terms/non_check.svg');
+import {
+  AuthApiError,
+  fetchLegalDocuments,
+  saveTermsConsent,
+  type LegalDocument,
+  type LegalDocumentType,
+} from '@/lib/auth-api';
+import { getAuthItem } from '@/lib/auth-storage';
+import { getRequestErrorMessage } from '@/lib/auth-error';
 
 export default function TermsAgreementScreen() {
   const { bottomSafeInset, height, horizontalPadding } = useResponsiveLayout();
-  const [selectedTerms, setSelectedTerms] = useState<TermsDocumentId[]>([]);
+  const [documents, setDocuments] = useState<LegalDocument[]>([]);
+  const [requiredVersion, setRequiredVersion] = useState<string | null>(null);
+  const [selectedTerms, setSelectedTerms] = useState<LegalDocumentType[]>([]);
   const [isCompleting, setIsCompleting] = useState(false);
-  const [userId, setUserId] = useState<string | null>(() => getAuthItem('user_id'));
-  const allSelected = selectedTerms.length === TERMS_DOCUMENTS.length;
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+  const requiredDocuments = useMemo(() => documents.filter((document) => document.required), [documents]);
+  const allSelected = requiredDocuments.length > 0 && requiredDocuments.every(({ type }) => selectedTerms.includes(type));
 
   useEffect(() => {
     let isActive = true;
 
-    const restoreUserId = async () => {
-      const currentUserId = getAuthItem('user_id') ?? await getPersistentAuthItem('user_id');
-
-      if (!isActive) {
+    const loadScreen = async () => {
+      if (!getAuthItem('access_token')) {
+        router.replace('/login');
         return;
       }
 
-      if (currentUserId) {
-        setUserId(currentUserId);
-      } else {
-        router.replace('/login');
+      try {
+        const response = await fetchLegalDocuments();
+
+        if (!isActive) {
+          return;
+        }
+
+        setRequiredVersion(response.required_version);
+        setDocuments(response.documents);
+        setErrorMessage('');
+      } catch (error) {
+        if (isActive) {
+          setErrorMessage(getRequestErrorMessage(error));
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
       }
     };
 
-    void restoreUserId();
+    void loadScreen();
 
     return () => {
       isActive = false;
@@ -48,63 +76,99 @@ export default function TermsAgreementScreen() {
 
   const selectedSet = useMemo(() => new Set(selectedTerms), [selectedTerms]);
 
-  const toggleTerm = (id: TermsDocumentId) => {
+  const toggleTerm = (id: LegalDocumentType) => {
     setSelectedTerms((current) => (current.includes(id) ? current.filter((termId) => termId !== id) : [...current, id]));
   };
 
   const toggleAll = () => {
-    setSelectedTerms(allSelected ? [] : TERMS_DOCUMENTS.map((document) => document.id));
+    setSelectedTerms(allSelected ? [] : requiredDocuments.map((document) => document.type));
   };
 
   const completeAgreement = async () => {
-    if (!userId || !allSelected || isCompleting) {
+    if (!getAuthItem('access_token') || !allSelected || isCompleting) {
+      return;
+    }
+
+    if (!requiredVersion) {
       return;
     }
 
     setIsCompleting(true);
-    await markTermsAccepted(userId);
-    // 약관 완료 후에는 기존 환영 화면을 건너뛰고 바로 온보딩을 시작합니다.
-    await markWelcomeScreenCompleted(userId);
-    router.replace('/onboarding/step1');
+
+    try {
+      const agreements: Record<LegalDocumentType, boolean> = {
+        location: selectedTerms.includes('location'),
+        privacy: selectedTerms.includes('privacy'),
+        service: selectedTerms.includes('service'),
+      };
+
+      await saveTermsConsent(requiredVersion, agreements);
+      // 기존 약관 완료 후 온보딩 첫 단계로 진입하는 흐름을 유지합니다.
+      router.replace('/onboarding/step1');
+    } catch (error) {
+      if (error instanceof AuthApiError && error.code === 'TERMS_VERSION_MISMATCH') {
+        try {
+          const latest = await fetchLegalDocuments(true);
+          setRequiredVersion(latest.required_version);
+          setDocuments(latest.documents);
+          setSelectedTerms([]);
+          setErrorMessage('약관이 업데이트되어 최신 내용을 다시 확인해 주세요.');
+        } catch (refreshError) {
+          setErrorMessage(getRequestErrorMessage(refreshError));
+        }
+      } else {
+        setErrorMessage(getRequestErrorMessage(error));
+      }
+    } finally {
+      setIsCompleting(false);
+    }
   };
 
-  if (!userId) {
+  if (!getAuthItem('access_token') || isLoading) {
     return <View style={styles.emptyScreen} />;
+  }
+
+  if (errorMessage && documents.length === 0) {
+    return (
+      <View style={styles.errorScreen}>
+        <AppText localize={false} variant="body" style={styles.errorText}>{errorMessage}</AppText>
+      </View>
+    );
   }
 
   return (
     <View style={styles.container}>
-      <View style={[styles.sheet, { height: Math.min(Math.max(height * 0.58, 480), 580), paddingBottom: Math.max(bottomSafeInset + 20, 38) }]}>
+      <View style={[styles.sheet, { height: Math.min(Math.max(height * 0.58, 480), 580), paddingBottom: Math.max(bottomSafeInset + Spacing.lg, Spacing.termsBottom) }]}>
         <View style={[styles.sheetContent, { paddingHorizontal: horizontalPadding }]}>
           <View style={styles.headingRow}>
               <View style={styles.sheetTitleLine}>
-                <TextBlock style={styles.sheetTitle}>약관에 동의해 주세요</TextBlock>
+                <AppText localize={false} variant="title" style={styles.sheetTitle}>약관에 동의해 주세요</AppText>
             </View>
           </View>
 
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: allSelected }} onPress={toggleAll} style={styles.selectAllButton}>
-            <Image source={allSelected ? checkIcon : nonCheckIcon} style={styles.checkIcon} />
-            <TextBlock style={[styles.selectAllText, allSelected && styles.selectAllTextSelected]}>필수 항목 모두 체크하기</TextBlock>
+            <Image source={allSelected ? Icons.terms.checked : Icons.terms.unchecked} style={styles.checkIcon} />
+            <AppText localize={false} variant="sectionTitle" style={[styles.selectAllText, allSelected && styles.selectAllTextSelected]}>필수 항목 모두 체크하기</AppText>
           </Pressable>
 
-          <TextBlock style={styles.groupLabel}>찌그까 서비스 약관</TextBlock>
+          <AppText localize={false} variant="label" style={styles.groupLabel}>찌그까 서비스 약관</AppText>
 
           <View style={styles.termList}>
-            {TERMS_DOCUMENTS.map((document) => {
-              const isSelected = selectedSet.has(document.id);
+            {requiredDocuments.map((document) => {
+              const isSelected = selectedSet.has(document.type);
 
               return (
-                <View key={document.id} style={styles.termRow}>
+                <View key={document.type} style={styles.termRow}>
                   <Pressable
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: isSelected }}
-                    onPress={() => toggleTerm(document.id)}
+                    onPress={() => toggleTerm(document.type)}
                     style={styles.termCheckButton}>
-                    <Image source={isSelected ? checkIcon : nonCheckIcon} style={styles.rowCheck} />
-                    <TextBlock style={styles.termLabel}>{document.listTitle}</TextBlock>
+                    <Image source={isSelected ? Icons.terms.checked : Icons.terms.unchecked} style={styles.rowCheck} />
+                    <AppText localize={false} variant="text" style={styles.termLabel}>{`[필수] ${document.title}`}</AppText>
                   </Pressable>
-                  <Pressable accessibilityLabel={`${document.listTitle} 상세 보기`} onPress={() => router.push({ pathname: '/terms-detail', params: { document: document.id } })} style={styles.detailButton}>
-                    <Text style={styles.detailChevron}>›</Text>
+                  <Pressable accessibilityLabel={`${document.title} 상세 보기`} onPress={() => router.push({ pathname: '/terms-detail', params: { document: document.type } })} style={styles.detailButton}>
+                    <AppText localize={false} variant="inherit" style={styles.detailChevron}>›</AppText>
                   </Pressable>
                 </View>
               );
@@ -115,21 +179,18 @@ export default function TermsAgreementScreen() {
             accessibilityRole="button"
             disabled={!allSelected || isCompleting}
             onPress={completeAgreement}
-            style={[styles.completeButton, !allSelected && styles.completeButtonDisabled]}>
-            {!isCompleting ? (
-              <TextBlock style={[styles.completeButtonTextOverlay, allSelected && styles.completeButtonTextSelected]}>{'\uC644\uB8CC'}</TextBlock>
-            ) : null}
-            {isCompleting ? <ActivityIndicator color="#63B5CD" /> : <TextBlock style={styles.completeButtonText}>완료</TextBlock>}
+            style={[styles.completeButton, allSelected && styles.completeButtonSelected]}>
+            {isCompleting ? (
+              <ActivityIndicator color={allSelected ? '#FFFFFF' : Brand[500]} />
+            ) : (
+              <AppText localize={false} variant="button" style={[styles.completeButtonText, allSelected && styles.completeButtonTextSelected]}>완료</AppText>
+            )}
           </Pressable>
+          {errorMessage ? <AppText localize={false} variant="body" style={styles.errorText}>{errorMessage}</AppText> : null}
         </View>
       </View>
     </View>
   );
-}
-
-function TextBlock({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
-  // 약관 화면은 번역 대상이 아니므로 원문을 그대로 노출합니다.
-  return <Text style={style}>{children}</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -142,17 +203,28 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     flex: 1,
   },
+  errorScreen: {
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.screenHorizontal,
+  },
+  errorText: {
+    color: '#8A9194',
+    textAlign: 'center',
+  },
   sheet: {
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 27,
-    borderTopRightRadius: 27,
+    borderTopLeftRadius: Radius.termsSheet,
+    borderTopRightRadius: Radius.termsSheet,
   },
   sheetContent: {
     flex: 1,
-    paddingTop: 27,
+    paddingTop: Spacing[27],
   },
   headingRow: {
-    marginBottom: 25,
+    marginBottom: Spacing[25],
   },
   sheetTitleLine: {
     alignItems: 'center',
@@ -160,99 +232,79 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.7,
+    letterSpacing: LetterSpacing.tight,
   },
   selectAllButton: {
     alignItems: 'center',
     backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    borderRadius: Radius.md,
     flexDirection: 'row',
-    minHeight: 56,
-    paddingHorizontal: 16,
+    minHeight: Size.buttonRegular,
+    paddingHorizontal: Spacing.buttonHorizontal,
   },
   checkIcon: {
-    height: 24,
-    width: 24,
+    height: IconSize.lg,
+    width: IconSize.lg,
   },
   selectAllText: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '600',
-    marginLeft: 14,
+    marginLeft: Spacing[14],
   },
   selectAllTextSelected: {
     color: '#667276',
   },
   groupLabel: {
     color: '#6F7376',
-    fontSize: 12,
-    fontWeight: '500',
-    marginTop: 38,
-    marginBottom: 13,
+    marginTop: Spacing.formSectionTop,
+    marginBottom: Spacing[13],
   },
   termList: {
-    gap: 1,
+    gap: Spacing[1],
   },
   termRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   termCheckButton: {
     alignItems: 'center',
     flex: 1,
     flexDirection: 'row',
-    minHeight: 34,
+    minHeight: Size.compactRow,
   },
   rowCheck: {
-    height: 24,
-    width: 24,
+    height: Size.check,
+    width: Size.check,
   },
   termLabel: {
     color: '#6F7376',
     flex: 1,
-    fontSize: 14,
-    fontWeight: '500',
-    marginLeft: 11,
+    fontWeight: FontWeight.medium,
+    marginLeft: Spacing[11],
   },
   detailButton: {
     alignItems: 'center',
-    height: 40,
+    height: Size.controlSmall,
     justifyContent: 'center',
-    width: 33,
+    width: Size.detailButtonWidth,
   },
   detailChevron: {
     color: '#8A9194',
-    fontSize: 35,
-    fontWeight: '400',
-    lineHeight: 31,
+    ...TextSymbol.chevron,
   },
   completeButton: {
     alignItems: 'center',
-    backgroundColor: '#E3F0F6',
-    borderRadius: 10,
+    backgroundColor: Brand[100],
+    borderRadius: Radius.buttonSmall,
     justifyContent: 'center',
-    marginTop: 24,
-    minHeight: 63,
+    marginTop: Spacing.xl,
+    minHeight: Size.primaryButtonHeight,
   },
-  completeButtonDisabled: {
-    opacity: 0.82,
+  completeButtonSelected: {
+    backgroundColor: Brand[400],
   },
   completeButtonText: {
-    color: 'transparent',
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  completeButtonTextOverlay: {
-    color: '#409CB7',
-    fontSize: 16,
-    fontWeight: '500',
-    left: 0,
-    position: 'absolute',
-    right: 0,
-    textAlign: 'center',
+    color: Brand[500],
   },
   completeButtonTextSelected: {
     color: '#FFFFFF',

@@ -1,5 +1,6 @@
 // 인증 기능 화면들을 조립하고 라우팅하는 진입점입니다.
 import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
 
 import { AuthFormLayout } from '@/features/auth/components/auth-form-layout';
 import { AuthHome } from '@/features/auth/components/auth-home';
@@ -10,29 +11,35 @@ import { RegisterForm } from '@/features/auth/components/register-form';
 import { VerifyEmailForm } from '@/features/auth/components/verify-email-form';
 import { useAuthFlow } from '@/features/auth/hooks/use-auth-flow';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
-import { getAuthItem } from '@/lib/auth-storage';
-import { hasAcceptedTerms } from '@/lib/terms-storage';
-import { hasSeenWelcomeScreen } from '@/lib/tutorial-storage';
+import { resolveAuthenticatedRoute } from '@/lib/auth-api';
 
 export default function LoginScreen() {
-  const params = useLocalSearchParams<{ mode?: string; returnTo?: string }>();
+  const params = useLocalSearchParams<{ inviteToken?: string; mode?: string; returnTo?: string; showTerms?: string }>();
   const { bottomActionInset, bottomSafeInset, horizontalPadding, topInset } = useResponsiveLayout();
 
   const routeAfterAuthentication = async (isNewUser = false) => {
-    const userId = getAuthItem('user_id');
+    const authenticatedRoute = isNewUser ? '/terms' : await resolveAuthenticatedRoute();
 
-    if (userId && !(await hasAcceptedTerms(userId))) {
-      router.push('/terms');
+    if (authenticatedRoute === '/terms') {
+      router.replace({ pathname: '/login', params: { showTerms: 'true' } });
       return;
     }
 
-    if (isNewUser || (userId && !(await hasSeenWelcomeScreen(userId)))) {
-      router.replace('/welcome');
+    if (params.returnTo === 'trip-invite' && params.inviteToken) {
+      router.replace({ pathname: '/trip/invite', params: { inviteToken: params.inviteToken } });
       return;
     }
 
-    router.replace('/main');
+    router.replace(authenticatedRoute);
   };
+
+  const shouldShowTerms = params.showTerms === 'true';
+
+  useEffect(() => {
+    if (shouldShowTerms) {
+      router.push('/terms');
+    }
+  }, [shouldShowTerms]);
 
   const auth = useAuthFlow({
     initialMode: params.mode === 'reset' ? 'resetRequest' : 'home',

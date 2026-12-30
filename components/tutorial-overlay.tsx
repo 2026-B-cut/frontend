@@ -1,6 +1,17 @@
-import { Modal, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, PanResponder, StyleSheet, View } from 'react-native';
 import { Circle, Defs, Mask, Rect, Svg } from 'react-native-svg';
 import { useMemo, useState } from 'react';
+
+import {
+  FontWeight,
+  LineHeight,
+  Radius,
+  Size,
+  Spacing,
+  TextSymbol,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
+import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 
 export type TutorialTarget = {
   height: number;
@@ -29,7 +40,7 @@ type TutorialOverlayProps = {
   target?: TutorialTarget | null;
 };
 
-export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message, messageGap = 40, messageOffsetY = 0, messagePlacement = 'below', nextLabel, onNext, onPrev, onSkip, onTargetSwipe, onTargetPress, shape = 'roundedRect', startButton = false, target }: TutorialOverlayProps) {
+export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message, messageGap = Spacing.xxxl, messageOffsetY = 0, messagePlacement = 'below', nextLabel, onNext, onPrev, onSkip, onTargetSwipe, onTargetPress, shape = 'roundedRect', startButton = false, target }: TutorialOverlayProps) {
   const [overlaySize, setOverlaySize] = useState({ height: 0, width: 0 });
   const targetSwipeResponder = useMemo(
     () => PanResponder.create({
@@ -52,12 +63,12 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
   );
   const messageHeight = onNext || onPrev ? (message ? 106 : 52) : 72;
   const messageTop = (messagePlacement === 'center'
-    ? Math.max(24, overlaySize.height / 2 - messageHeight / 2)
+    ? Math.max(Spacing.xl, overlaySize.height / 2 - messageHeight / 2)
     : messagePlacement === 'above' && target
-      ? Math.max(24, target.y - messageHeight - messageGap)
+      ? Math.max(Spacing.xl, target.y - messageHeight - messageGap)
       : target
-        ? Math.min(target.y + target.height + messageGap, Math.max(24, overlaySize.height - messageHeight - messageGap))
-        : Math.max(24, overlaySize.height / 2 - messageHeight / 2)) + messageOffsetY;
+        ? Math.min(target.y + target.height + messageGap, Math.max(Spacing.xl, overlaySize.height - messageHeight - messageGap))
+        : Math.max(Spacing.xl, overlaySize.height / 2 - messageHeight / 2)) + messageOffsetY;
   const shouldPlaceSkipOnLeft = avoidSkipOverlap && Boolean(
     target
     && overlaySize.width > 0
@@ -99,8 +110,8 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
                     <Rect
                       fill="#000000"
                       height={target.height}
-                      rx={shape === 'roundedRect' ? 18 : 0}
-                      ry={shape === 'roundedRect' ? 18 : 0}
+                      rx={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
+                      ry={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
                       width={target.width}
                       x={target.x}
                       y={target.y}
@@ -131,8 +142,8 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
               <Rect
                 fill="none"
                 height={target.height}
-                rx={shape === 'roundedRect' ? 18 : 0}
-                ry={shape === 'roundedRect' ? 18 : 0}
+                rx={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
+                ry={shape === 'roundedRect' ? Radius.tutorialHighlight : Radius.none}
                 stroke="#FFFFFF"
                 strokeDasharray="6, 6"
                 strokeWidth="2"
@@ -183,24 +194,24 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
                   }
                 : null,
             ]}>
-            <Text style={styles.swipeHintText}>↔</Text>
+            <AppText localize={false} variant="inherit" style={styles.swipeHintText}>↔</AppText>
           </View>
         ) : null}
 
         {onSkip ? (
           <Pressable accessibilityRole="button" onPress={onSkip} style={[styles.skipButton, shouldPlaceSkipOnLeft ? styles.skipButtonLeft : styles.skipButtonRight]}>
-            <Text style={styles.skipButtonText}>건너뛰기</Text>
+            <AppText localize={false} variant="buttonSmall" style={styles.skipButtonText}>건너뛰기</AppText>
           </Pressable>
         ) : null}
 
         <View pointerEvents="box-none" style={[styles.messageContainer, { top: messageTop }]}>
-          {message ? <Text style={styles.message}>{message}</Text> : null}
+          {message ? <AppText localize={false} variant="listLabel" style={styles.message}>{message}</AppText> : null}
           {onPrev || onNext ? (
             <View style={[styles.navigationRow, !onPrev && styles.navigationRowNextOnly, startButton && styles.navigationRowCentered]}>
               {onPrev ? (
                 <Pressable accessibilityRole="button" onPress={onPrev} style={styles.prevButton}>
                   <View style={styles.prevButtonContent}>
-                    <Text style={styles.nextButtonText}>&lt; Prev</Text>
+                    <AppText localize={false} variant="buttonSmall" style={styles.nextButtonText}>&lt; Prev</AppText>
                     <View style={styles.nextButtonUnderline} />
                   </View>
                 </Pressable>
@@ -208,7 +219,7 @@ export function TutorialOverlay({ avoidSkipOverlap = true, gestureHint, message,
               {onNext ? (
                 <Pressable accessibilityRole="button" onPress={onNext} style={[styles.nextButton, startButton && styles.startButton]}>
                   <View style={[styles.nextButtonContent, startButton && styles.startButtonContent]}>
-                    <Text style={[styles.nextButtonText, startButton && styles.startButtonText]}>{nextLabel ?? 'Next >'}</Text>
+                    <AppText localize={false} variant="buttonSmall" style={[styles.nextButtonText, startButton && styles.startButtonText]}>{nextLabel ?? 'Next >'}</AppText>
                     {!startButton ? <View style={styles.nextButtonUnderline} /> : null}
                   </View>
                 </Pressable>
@@ -243,8 +254,8 @@ const styles = StyleSheet.create({
     right: 24,
   },
   skipButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 5,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing[5],
     position: 'absolute',
     top: 52,
   },
@@ -256,21 +267,18 @@ const styles = StyleSheet.create({
   },
   skipButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '400',
+    fontWeight: FontWeight.regular,
   },
   message: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
-    lineHeight: 23,
+    lineHeight: LineHeight.resultTitle,
     textAlign: 'center',
   },
   navigationRow: {
     alignItems: 'flex-start',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 24,
+    marginTop: Spacing.xl,
     width: '100%',
   },
   navigationRowNextOnly: {
@@ -280,19 +288,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   prevButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   nextButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   startButton: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 999,
-    minWidth: 176,
-    paddingHorizontal: 24,
-    paddingVertical: 13,
+    borderRadius: Radius.pill,
+    minWidth: Size.startButtonMinWidth,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing[13],
   },
   prevButtonContent: {
     alignItems: 'flex-start',
@@ -305,32 +313,29 @@ const styles = StyleSheet.create({
   },
   nextButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '400',
+    fontWeight: FontWeight.regular,
   },
   startButtonText: {
     color: '#5E686D',
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   nextButtonUnderline: {
     backgroundColor: '#FFFFFF',
-    height: 0.5,
-    marginTop: 1,
+    height: Size.underline,
+    marginTop: Spacing[1],
     width: '100%',
   },
   swipeHint: {
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.88)',
-    borderRadius: 999,
-    height: 68,
+    borderRadius: Radius.pill,
+    height: Size.swipeHint,
     justifyContent: 'center',
     position: 'absolute',
-    width: 68,
+    width: Size.swipeHint,
   },
   swipeHintText: {
     color: '#5E686D',
-    fontSize: 36,
-    fontWeight: '500',
-    lineHeight: 40,
+    ...TextSymbol.swipe,
   },
 });

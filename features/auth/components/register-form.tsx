@@ -1,7 +1,7 @@
 // 닉네임·이메일·비밀번호를 입력하는 회원가입 폼입니다.
 import { View } from 'react-native';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import type { PasswordMatchState } from '@/lib/auth-validation';
 
@@ -56,7 +56,7 @@ export function RegisterForm({
         placeholderTextColor="#92989C"
         value={email}
       />
-      <Text style={styles.passwordLabel}>비밀번호를 입력해 주세요</Text>
+      <AppText variant="meta" style={styles.passwordLabel}>비밀번호를 입력해 주세요</AppText>
       <AuthInput
         editable={!isSubmitting}
         onChangeText={onPasswordChange}
@@ -87,9 +87,9 @@ export function RegisterForm({
           value={passwordConfirmation}
         />
         {passwordMatchState !== 'empty' ? (
-          <Text style={[styles.passwordMessage, { color: passwordMatchState === 'match' ? MATCH_COLOR : MISMATCH_COLOR }]}>
+          <AppText variant="meta" style={[styles.passwordMessage, { color: passwordMatchState === 'match' ? MATCH_COLOR : MISMATCH_COLOR }]}>
             {passwordMatchState === 'match' ? '비밀번호가 일치해요' : '비밀번호가 일치하지 않아요'}
-          </Text>
+          </AppText>
         ) : null}
       </View>
     </>

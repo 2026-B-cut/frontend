@@ -1,5 +1,7 @@
+import { useFocusEffect } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackHandler } from 'react-native';
 
 import { MissionCaptureCameraView } from '@/features/trip/capture/components/mission-capture-camera-view';
 import { MissionCapturePermissionState } from '@/features/trip/capture/components/mission-capture-permission-state';
@@ -11,6 +13,7 @@ import { useMissionCaptureUpload } from '@/features/trip/capture/hooks/use-missi
 import { getParamValue, getRemainingMs } from '@/features/trip/trip-data';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import { getAuthItem } from '@/lib/auth-storage';
+import { sanitizeMissionPhoto } from '@/lib/mission-photo';
 import type { MissionSession } from '@/lib/mission-session-api';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 
@@ -28,7 +31,31 @@ export default function MissionCaptureScreen() {
   const [mission, setMission] = useState<TripScheduleMission | null>(null);
   const [isMissionLoading, setIsMissionLoading] = useState(false);
   const [missionError, setMissionError] = useState('');
+  const [locationError, setLocationError] = useState('');
   const [now, setNow] = useState(() => Date.now());
+
+  const goBackToActive = useCallback(() => {
+    if (hasNavigatedAway.current) {
+      return;
+    }
+
+    hasNavigatedAway.current = true;
+    router.replace({
+      pathname: '/trip/active',
+      ...(scheduleId ? { params: { scheduleId } } : {}),
+    });
+  }, [scheduleId]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        goBackToActive();
+        return true;
+      });
+
+      return () => subscription.remove();
+    }, [goBackToActive]),
+  );
 
   const missionDeadline = getMissionDeadline(session?.shootingEndsAt, session?.photoUploadEndsAt);
   const missionRemainingMs = getRemainingMs(missionDeadline, now);
@@ -100,8 +127,15 @@ export default function MissionCaptureScreen() {
     });
   }, [isNonParticipant, isTransitioningToResult, scheduleId]);
 
-  const handlePhotoCaptured = useCallback((uri: string) => {
-    setCapturedPhotoUri(uri);
+  const handlePhotoCaptured = useCallback(async (uri: string) => {
+    try {
+      const sanitizedUri = await sanitizeMissionPhoto(uri);
+      setCapturedPhotoUri(sanitizedUri);
+    } catch {
+      setLocationError('사진을 안전하게 처리하지 못했어요. 다시 촬영해 주세요.');
+      return;
+    }
+
     setIsMissionComplete(false);
     setJudgeReason(null);
     setJudgeStatus(null);
@@ -110,11 +144,11 @@ export default function MissionCaptureScreen() {
   const camera = useMissionCaptureCamera({ bottomSafeInset, height, isShootingExpired, onPhotoCaptured: handlePhotoCaptured });
 
   if (!camera.permission) {
-    return <MissionCapturePermissionState bottomSafeInset={bottomSafeInset} onClose={() => router.back()} topSafeInset={topSafeInset} variant="loading" />;
+    return <MissionCapturePermissionState bottomSafeInset={bottomSafeInset} onClose={goBackToActive} topSafeInset={topSafeInset} variant="loading" />;
   }
 
   if (!camera.permission.granted) {
-    return <MissionCapturePermissionState bottomSafeInset={bottomSafeInset} onClose={() => router.back()} onRequestPermission={camera.requestPermission} topSafeInset={topSafeInset} variant="denied" />;
+    return <MissionCapturePermissionState bottomSafeInset={bottomSafeInset} onClose={goBackToActive} onRequestPermission={camera.requestPermission} topSafeInset={topSafeInset} variant="denied" />;
   }
 
   if (isNonParticipant) {
@@ -162,8 +196,8 @@ export default function MissionCaptureScreen() {
       missionCardCollapsedBottom={camera.missionCardCollapsedBottom}
       missionCardPanResponder={camera.missionCardPanResponder}
       missionCardTranslateY={camera.missionCardTranslateY}
-      missionError={missionError}
-      onClose={() => router.back()}
+      missionError={locationError || missionError}
+      onClose={goBackToActive}
       session={session}
       shootingRemainingMs={shootingRemainingMs}
       toggleFacing={camera.toggleFacing}

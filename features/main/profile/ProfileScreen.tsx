@@ -7,6 +7,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 
 import { ProfileHeader } from './components/profile-header';
+import { ProfileDeleteAccountModal } from './components/profile-delete-account-modal';
 import { ProfileLanguageModal } from './components/profile-language-modal';
 import { ProfileMenu } from './components/profile-menu';
 import { useProfileScreen } from './hooks/use-profile-screen';
@@ -16,8 +17,13 @@ export default function ProfileScreen() {
   const { contentMaxWidth, horizontalPadding, topInset } = useResponsiveLayout();
   const { language, setLanguage } = useLanguage();
   const [isLanguageModalVisible, setIsLanguageModalVisible] = useState(false);
+  const [isDeleteAccountModalVisible, setIsDeleteAccountModalVisible] = useState(false);
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
-  const profile = useProfileScreen({ onSignedOut: () => router.replace('/login') });
+  const handleSignedOut = () => {
+    router.dismissAll();
+    router.replace('/login');
+  };
+  const profile = useProfileScreen({ onSignedOut: handleSignedOut });
 
   const handleSelectLanguage = async (nextLanguage: typeof language) => {
     setIsSavingLanguage(true);
@@ -55,12 +61,26 @@ export default function ProfileScreen() {
         visible={isLanguageModalVisible}
       />
 
+      <ProfileDeleteAccountModal
+        isSubmitting={profile.isAccountActionInProgress}
+        onClose={() => setIsDeleteAccountModalVisible(false)}
+        onConfirm={() => {
+          setIsDeleteAccountModalVisible(false);
+          profile.handleDeleteAccount();
+        }}
+        visible={isDeleteAccountModalVisible}
+      />
+
       <ProfileMenu
         contentMaxWidth={contentMaxWidth}
         horizontalPadding={horizontalPadding}
         isAccountActionInProgress={profile.isAccountActionInProgress}
-        onDeleteAccount={profile.handleDeleteAccount}
+        onDeleteAccount={() => setIsDeleteAccountModalVisible(true)}
         onLogout={profile.handleLogout}
+        onOpenAccountManagement={() => router.push('/main/account-management')}
+        onOpenAnnouncements={() => router.push('/main/announcements')}
+        onOpenNotifications={() => router.push('/main/notifications')}
+        onOpenPrivacySecurity={() => router.push('/main/privacy-security')}
         onPasswordReset={() => router.push({ pathname: '/login', params: { mode: 'reset', returnTo: 'profile' } })}
       />
     </ScrollView>

@@ -1,8 +1,15 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
+import {
+  Brand,
+  Icons,
+  Size,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -14,10 +21,6 @@ import type { TripInvite } from '@/lib/trip-invite-api';
 import type { TripSchedule, TripScheduleMission, TripScheduleUser } from '@/lib/trip-schedule-api';
 
 import { styles } from '@/features/trip/edit/trip-edit-styles';
-
-const crownIcon = require('@/assets/svg/active/crown_black.svg');
-const blackChevronIcon = require('@/assets/svg/active/inv_chevron_black.svg');
-const greyChevronIcon = require('@/assets/svg/active/inv_chevron_grey.svg');
 
 type TripEditFormProps = {
   bottomSafeInset: number;
@@ -100,62 +103,62 @@ export function TripEditForm({
   return (
     <View style={styles.container}>
       <View style={{ paddingHorizontal: horizontalPadding, paddingTop: topInset }}><TopBar title="여행 수정" /></View>
-      <ScrollView contentContainerStyle={{ paddingBottom: bottomSafeInset + 120, paddingHorizontal: horizontalPadding }} showsVerticalScrollIndicator={false}>
-        <Text style={styles.sectionTitle}>일정 이름</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: bottomSafeInset + Spacing.tripEditBottom, paddingHorizontal: horizontalPadding }} showsVerticalScrollIndicator={false}>
+        <AppText variant="listTitle" style={styles.sectionTitle}>일정 이름</AppText>
         <View style={styles.inputBox}>
-          <TextInput accessibilityLabel="일정 이름" onChangeText={setScheduleName} placeholder="우정 여행" placeholderTextColor="#A3AAAE" style={styles.input} value={scheduleName} />
-          {scheduleName ? <Pressable accessibilityLabel="일정 이름 지우기" onPress={() => setScheduleName('')}><Text style={styles.clearText}>×</Text></Pressable> : null}
+          <AppTextInput variant="textLarge" accessibilityLabel="일정 이름" onChangeText={setScheduleName} placeholder="우정 여행" placeholderTextColor="#A3AAAE" style={styles.input} value={scheduleName} />
+          {scheduleName ? <Pressable accessibilityLabel="일정 이름 지우기" onPress={() => setScheduleName('')}><AppText variant="inherit" style={styles.clearText}>×</AppText></Pressable> : null}
         </View>
-        {!scheduleName.trim() ? <Text style={styles.inputMessage}>일정 이름을 입력해 주세요.</Text> : null}
+        {!scheduleName.trim() ? <AppText variant="date" style={styles.inputMessage}>일정 이름을 입력해 주세요.</AppText> : null}
 
-        <Text style={[styles.sectionTitle, styles.periodTitle]}>기간</Text>
+        <AppText variant="listTitle" style={[styles.sectionTitle, styles.periodTitle]}>기간</AppText>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !isCreator || isTripStarted }} disabled={!isCreator || isTripStarted} onPress={() => setDatePickerVisible(true)} style={[styles.periodRow, isTripStarted && styles.periodDisabled]}>
           <View style={[styles.dateBox, isStartDateChanged && styles.changedDateBox]}>
-            <Text style={[styles.dateText, isStartDateChanged && styles.changedDateText]}>{formatDateLabel(startDate, false)}</Text>
-            <Image source={isStartDateChanged ? blackChevronIcon : greyChevronIcon} style={styles.chevronIcon} />
+            <AppText variant="listLabel" style={[styles.dateText, isStartDateChanged && styles.changedDateText]}>{formatDateLabel(startDate, false)}</AppText>
+            <Image source={isStartDateChanged ? Icons.trip.chevronBlack : Icons.trip.chevronGray} style={styles.chevronIcon} />
           </View>
-          <Text style={styles.wave}>~</Text>
+          <AppText variant="textLarge" style={styles.wave}>~</AppText>
           <View style={[styles.dateBox, isEndDateChanged && styles.changedDateBox]}>
-            <Text style={[styles.dateText, isEndDateChanged && styles.changedDateText]}>{formatDateLabel(endDate, false)}</Text>
-            <Image source={isEndDateChanged ? blackChevronIcon : greyChevronIcon} style={styles.chevronIcon} />
+            <AppText variant="listLabel" style={[styles.dateText, isEndDateChanged && styles.changedDateText]}>{formatDateLabel(endDate, false)}</AppText>
+            <Image source={isEndDateChanged ? Icons.trip.chevronBlack : Icons.trip.chevronGray} style={styles.chevronIcon} />
           </View>
         </Pressable>
-        <Text style={styles.durationText}>{dateCount > 0 ? `${dateCount}일간 여행` : '여행 기간을 선택해 주세요.'}</Text>
+        <AppText variant="meta" style={styles.durationText}>{dateCount > 0 ? `${dateCount}일간 여행` : '여행 기간을 선택해 주세요.'}</AppText>
 
-        <Text style={[styles.sectionTitle, styles.companionTitle]}>동행자</Text>
+        <AppText variant="listTitle" style={[styles.sectionTitle, styles.companionTitle]}>동행자</AppText>
         <ScrollView contentContainerStyle={styles.peopleRow} horizontal showsHorizontalScrollIndicator={false}>
           <Pressable accessibilityLabel="동행자 추가" disabled={!isCreator || isCreatingInvite} onPress={() => void handleCreateInvite()} style={styles.personItem}>
-            <View style={styles.addPerson}><Text style={styles.plus}>＋</Text></View><Text style={styles.personName}>추가</Text>
+            <View style={styles.addPerson}><AppText variant="inherit" style={styles.plus}>＋</AppText></View><AppText variant="meta" style={styles.personName}>추가</AppText>
           </Pressable>
           {(schedule?.participants ?? []).map((participant, index) => {
             const isOwner = participant.id === schedule?.creatorId || index === 0;
             const isBusy = busyCompanionId === participant.id;
             return <View key={`${participant.id ?? participant.email ?? index}`} style={styles.personItem}>
-              <View style={styles.avatar}><ProfileAvatar profileEmoji={participant.profileEmoji} profileImageUrl={participant.profileImageUrl} size={56} />{isOwner ? <Image source={crownIcon} style={styles.crown} contentFit="contain" /> : null}{!isOwner && isCreator ? <Pressable accessibilityLabel="동행자 삭제" disabled={isBusy} onPress={() => confirmRemoveCompanion(participant)} style={styles.removePerson}><Text style={styles.removePersonText}>{isBusy ? '…' : '×'}</Text></Pressable> : null}</View>
-              <Text numberOfLines={1} style={styles.personName}>{participant.nickname || participant.email || '동행자'}</Text>
+              <View style={styles.avatar}><ProfileAvatar profileEmoji={participant.profileEmoji} profileImageUrl={participant.profileImageUrl} size={Size.avatarSmall} />{isOwner ? <Image source={Icons.trip.crownBlack} style={styles.crown} contentFit="contain" /> : null}{!isOwner && isCreator ? <Pressable accessibilityLabel="동행자 삭제" disabled={isBusy} onPress={() => confirmRemoveCompanion(participant)} style={styles.removePerson}><AppText variant="inherit" style={styles.removePersonText}>{isBusy ? '…' : '×'}</AppText></Pressable> : null}</View>
+              <AppText variant="meta" numberOfLines={1} style={styles.personName}>{participant.nickname || participant.email || '동행자'}</AppText>
             </View>;
           })}
         </ScrollView>
 
         <Pressable accessibilityRole="button" onPress={() => setMissionListVisible(!missionListVisible)} style={styles.missionHeader}>
-          <Text style={styles.sectionTitle}>미션 리스트</Text><Text style={styles.missionChevron}>{missionListVisible ? '⌃' : '›'}</Text>
+          <AppText variant="listTitle" style={styles.sectionTitle}>미션 리스트</AppText><AppText variant="inherit" style={styles.missionChevron}>{missionListVisible ? '⌃' : '›'}</AppText>
         </Pressable>
-        <Text style={styles.missionSubtitle}>담아둔 미션을 일정별로 관리해 보세요.</Text>
+        <AppText variant="meta" style={styles.missionSubtitle}>담아둔 미션을 일정별로 관리해 보세요.</AppText>
         {missionListVisible ? <View style={styles.missionList}>
-          {(schedule?.missions ?? []).length === 0 ? <Text style={styles.emptyMission}>담아둔 미션이 없어요.</Text> : (schedule?.missions ?? []).map((mission) => {
+          {(schedule?.missions ?? []).length === 0 ? <AppText variant="text" style={styles.emptyMission}>담아둔 미션이 없어요.</AppText> : (schedule?.missions ?? []).map((mission) => {
             const canEdit = canManageMissions && mission.status !== 'COMPLETED';
             return <View key={mission.scheduleMissionId} style={styles.missionItem}>
-              <View style={styles.missionCopy}><Text numberOfLines={1} style={styles.missionTitle}>{mission.title}</Text><Text style={styles.missionDate}>{formatDateLabel(mission.plannedDate, false)}</Text></View>
-              <Pressable accessibilityLabel="미션 날짜 변경" disabled={!canEdit} onPress={() => setMissionDatePickerId(mission.scheduleMissionId)} style={[styles.missionAction, !canEdit && styles.disabledAction]}><Text>▣</Text></Pressable>
-              <Pressable accessibilityLabel="미션 삭제" disabled={!canEdit} onPress={() => confirmRemoveMission(mission)} style={[styles.missionAction, !canEdit && styles.disabledAction]}><Text style={styles.deleteText}>⌫</Text></Pressable>
+              <View style={styles.missionCopy}><AppText variant="cardTitle" numberOfLines={1} style={styles.missionTitle}>{mission.title}</AppText><AppText variant="meta" style={styles.missionDate}>{formatDateLabel(mission.plannedDate, false)}</AppText></View>
+              <Pressable accessibilityLabel="미션 날짜 변경" disabled={!canEdit} onPress={() => setMissionDatePickerId(mission.scheduleMissionId)} style={[styles.missionAction, !canEdit && styles.disabledAction]}><AppText variant="inherit">▣</AppText></Pressable>
+              <Pressable accessibilityLabel="미션 삭제" disabled={!canEdit} onPress={() => confirmRemoveMission(mission)} style={[styles.missionAction, !canEdit && styles.disabledAction]}><AppText variant="inherit" style={styles.deleteText}>⌫</AppText></Pressable>
             </View>;
           })}
         </View> : null}
-        {message ? <Text style={styles.message}>{message}</Text> : null}
+        {message ? <AppText variant="message" style={styles.message}>{message}</AppText> : null}
       </ScrollView>
 
-      <View style={[styles.bottomBar, { paddingBottom: bottomSafeInset + 10, paddingHorizontal: horizontalPadding }]}>
-        <ScalePressable accessibilityRole="button" disabled={isSaving || !canSubmit} onPress={() => void handleSave()} pressedScale={0.98} style={[styles.saveButton, canSubmit && styles.activeSaveButton]}>{isSaving ? <ActivityIndicator color={canSubmit ? '#FFFFFF' : '#6EA4BF'} /> : <Text style={[styles.saveText, canSubmit && styles.activeSaveText]}>수정 완료</Text>}</ScalePressable>
+      <View style={[styles.bottomBar, { paddingBottom: bottomSafeInset + Spacing[10], paddingHorizontal: horizontalPadding }]}>
+        <ScalePressable accessibilityRole="button" disabled={isSaving || !canSubmit} onPress={() => void handleSave()} pressedScale={0.98} style={[styles.saveButton, canSubmit && styles.activeSaveButton]}>{isSaving ? <ActivityIndicator color={canSubmit ? '#FFFFFF' : Brand[500]} /> : <AppText variant="button" style={[styles.saveText, canSubmit && styles.activeSaveText]}>수정 완료</AppText>}</ScalePressable>
       </View>
 
       <TripDatePicker endDate={endDate} onClose={() => setDatePickerVisible(false)} onConfirm={handleDateConfirm} startDate={startDate} visible={datePickerVisible} />

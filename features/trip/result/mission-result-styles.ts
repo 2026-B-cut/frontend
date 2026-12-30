@@ -1,5 +1,13 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  AspectRatio,
+  Brand,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 // 미션 결과 화면의 결과 카드와 이동 버튼 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -8,23 +16,19 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#252B30',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 30,
     textAlign: 'center',
   },
   subtitle: {
     color: '#8A9194',
-    fontSize: 12,
-    marginTop: 7,
+    marginTop: Spacing[7],
     textAlign: 'center',
   },
   centerState: {
     alignItems: 'center',
     flex: 1,
-    gap: 10,
+    gap: Spacing[10],
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   emptyContent: {
     flex: 1,
@@ -32,13 +36,12 @@ export const styles = StyleSheet.create({
   toast: {
     alignSelf: 'center',
     backgroundColor: 'rgba(24, 31, 35, 0.9)',
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     color: '#FFFFFF',
-    fontSize: 13,
     left: 24,
     overflow: 'hidden',
-    paddingHorizontal: 18,
-    paddingVertical: 11,
+    paddingHorizontal: Spacing[18],
+    paddingVertical: Spacing[11],
     position: 'absolute',
     right: 24,
     textAlign: 'center',
@@ -59,30 +62,30 @@ export const styles = StyleSheet.create({
     zIndex: 0,
   },
   pinkEffect: {
-    height: 375,
+    height: Size.pinkEffectHeight,
     left: -8,
     position: 'absolute',
     top: 165,
-    width: 270,
+    width: Size.pinkEffectWidth,
   },
   yellowEffect: {
-    height: 600,
+    height: Size.yellowEffectHeight,
     position: 'absolute',
     right: -80,
     top: 50,
-    width: 500,
+    width: Size.yellowEffectWidth,
   },
   blueEffect: {
     bottom: 72,
-    height: 386,
+    height: Size.blueEffectHeight,
     left: -20,
     position: 'absolute',
-    width: 303,
+    width: Size.blueEffectWidth,
   },
   photo: {
-    aspectRatio: 3 / 4,
-    borderRadius: 20,
-    marginTop: 32,
+    aspectRatio: AspectRatio.portrait,
+    borderRadius: Radius.xl,
+    marginTop: Spacing.xxl,
     width: '78%',
     zIndex: 1,
   },
@@ -94,20 +97,17 @@ export const styles = StyleSheet.create({
   },
   savedText: {
     color: '#8A9194',
-    fontSize: 12,
-    marginBottom: 17,
+    marginBottom: Spacing[17],
   },
   tripButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
-    height: 63,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     width: '100%',
   },
   tripButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
 });

@@ -2,7 +2,7 @@
 
 import { Image } from 'expo-image';
 import { View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 
 import { themeItems } from '../mission-data';
@@ -28,7 +28,7 @@ export function MissionThemeSelector({ selectedTheme, onSelectTheme }: MissionTh
             pressedScale={0.94}
             style={[styles.themeCard, isSelected && styles.selectedThemeCard]}>
             <Image source={item.icon} style={styles.themeIcon} contentFit="contain" />
-            <Text style={[styles.themeLabel, isSelected && styles.selectedThemeLabel]}>{item.label}</Text>
+            <AppText variant="meta" style={[styles.themeLabel, isSelected && styles.selectedThemeLabel]}>{item.label}</AppText>
           </ScalePressable>
         );
       })}

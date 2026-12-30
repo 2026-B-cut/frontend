@@ -1,18 +1,29 @@
 import { Image, type ImageSource } from 'expo-image';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  AspectRatio,
+  Brand,
+  FontWeight,
+  Images,
+  LineHeight,
+  Radius,
+  Size,
+  Spacing,
+  TextSymbol,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 
 const missionLevelFrames = [
-  require('@/assets/svg/mission_level/standard_frame.svg'),
-  require('@/assets/svg/mission_level/rare_frame.svg'),
-  require('@/assets/svg/mission_level/side_frame.svg'),
+  Images.mission.standardFrame,
+  Images.mission.rareFrame,
+  Images.mission.sideFrame,
 ];
 
 const missionLevelByType = {
-  BASIC: { accentColor: '#437084', frame: missionLevelFrames[0], label: '기본 미션', titleColor: '#163745' },
-  RARE: { accentColor: '#83B1C3', frame: missionLevelFrames[1], label: '희귀 미션', titleColor: '#F3F9FC' },
-  SIDE: { accentColor: '#245B6B', frame: missionLevelFrames[2], label: '사이드 미션', titleColor: '#182428' },
+  BASIC: { accentColor: Brand[700], frame: missionLevelFrames[0], label: '기본 미션', titleColor: Brand[950] },
+  RARE: { accentColor: Brand[400], frame: missionLevelFrames[1], label: '희귀 미션', titleColor: Brand[50] },
+  SIDE: { accentColor: Brand[800], frame: missionLevelFrames[2], label: '사이드 미션', titleColor: '#182428' },
 };
 
 export type MissionCardData = {
@@ -55,36 +66,36 @@ export function MissionCard({ blurContent = false, emptyMessage = '표시할 미
         {isLoading ? (
           <View style={styles.stateBox}>
             <ActivityIndicator color={missionLevel.titleColor} />
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>미션을 불러오는 중</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>미션을 불러오는 중</AppText>
           </View>
         ) : errorMessage ? (
           <View style={styles.stateBox}>
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>{errorMessage}</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>{errorMessage}</AppText>
           </View>
         ) : mission ? (
           <>
             <View style={[styles.typeBadge, { borderColor: missionLevel.accentColor }]}>
-              <Text style={[styles.typeText, { color: missionLevel.accentColor }]}>{missionLevel.label}</Text>
+              <AppText variant="badge" style={[styles.typeText, { color: missionLevel.accentColor }]}>{missionLevel.label}</AppText>
             </View>
-            <Text style={[styles.title, blurContent && styles.blurredContent, { color: missionLevel.titleColor }]} numberOfLines={2}>
+            <AppText variant="subtitle" style={[styles.title, blurContent && styles.blurredContent, { color: missionLevel.titleColor }]} numberOfLines={2}>
               {mission.title ?? '미션명'}
-            </Text>
+            </AppText>
             <View style={[styles.iconBox, blurContent && styles.blurredIcon]}>
               {mission.iconUrl ? (
                 <Image blurRadius={blurContent ? 3 : 0} source={{ uri: mission.iconUrl }} style={styles.iconImage} cachePolicy="memory-disk" contentFit="contain" />
               ) : mission.iconText ? (
-                <Text style={styles.rewardIcon}>{mission.iconText}</Text>
+                <AppText variant="inherit" style={styles.rewardIcon}>{mission.iconText}</AppText>
               ) : (
                 <View style={styles.photoPlaceholder} />
               )}
             </View>
-            <Text style={[styles.description, blurContent && styles.blurredContent, { color: missionLevel.accentColor }]} numberOfLines={2}>
+            <AppText variant="label" style={[styles.description, blurContent && styles.blurredContent, { color: missionLevel.accentColor }]} numberOfLines={2}>
               {mission.description ?? '미션 설명이 아직 없습니다.'}
-            </Text>
+            </AppText>
           </>
         ) : (
           <View style={styles.stateBox}>
-            <Text style={[styles.stateText, { color: missionLevel.accentColor }]}>{emptyMessage}</Text>
+            <AppText variant="label" style={[styles.stateText, { color: missionLevel.accentColor }]}>{emptyMessage}</AppText>
           </View>
         )}
       </View>
@@ -114,35 +125,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     bottom: '15%',
     left: '10%',
-    paddingHorizontal: 10,
+    paddingHorizontal: Spacing[10],
     position: 'absolute',
     right: '10%',
     top: '15%',
     zIndex: 2,
   },
   typeBadge: {
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     borderWidth: 1,
-    marginBottom: 17,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    marginBottom: Spacing[17],
+    paddingHorizontal: Spacing.xs,
+    paddingVertical: Spacing.xxs,
   },
   typeText: {
-    fontSize: 10,
-    fontWeight: '500',
+    fontWeight: FontWeight.medium,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
-    lineHeight: 22,
-    marginBottom: 8,
-    minHeight: 22,
+    lineHeight: LineHeight.header,
+    marginBottom: Spacing.xs,
+    minHeight: Size.titleMinHeight,
     textAlign: 'center',
     width: '85%',
   },
   iconBox: {
     alignItems: 'center',
-    aspectRatio: 1,
+    aspectRatio: AspectRatio.square,
     justifyContent: 'center',
     width: '68%',
   },
@@ -151,35 +159,30 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   rewardIcon: {
-    fontSize: 64,
-    lineHeight: 72,
+    ...TextSymbol.reward,
     textAlign: 'center',
   },
   photoPlaceholder: {
-    aspectRatio: 1,
+    aspectRatio: AspectRatio.square,
     backgroundColor: 'rgba(255, 255, 255, 0.58)',
     borderColor: 'rgba(95, 121, 136, 0.26)',
     borderWidth: 1,
     width: '100%',
   },
   description: {
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 15,
-    marginTop: 7,
+    lineHeight: LineHeight.captionTight,
+    marginTop: Spacing[7],
     textAlign: 'center',
     width: '80%',
   },
   stateBox: {
     alignItems: 'center',
     flex: 1,
-    gap: 10,
+    gap: Spacing[10],
     justifyContent: 'center',
-    paddingHorizontal: 22,
+    paddingHorizontal: Spacing.panelPadding,
   },
   stateText: {
-    fontSize: 12,
-    fontWeight: '500',
     textAlign: 'center',
   },
 });

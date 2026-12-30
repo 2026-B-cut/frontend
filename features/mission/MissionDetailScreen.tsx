@@ -2,8 +2,11 @@
 
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
-import { ScalePressable } from '@/components/scale-pressable';
+import {
+  Spacing,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
+import { TopBar } from '@/components/top-bar';
 import { useLanguage } from '@/hooks/use-language';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
 import type { MissionItem } from '@/lib/mission-api';
@@ -67,35 +70,32 @@ export default function MissionDetailScreen() {
         contentContainerStyle={[
           styles.content,
           {
-            paddingBottom: bottomActionInset + 28,
+            paddingBottom: bottomActionInset + Spacing.scrollBottom,
             paddingHorizontal: horizontalPadding,
             paddingTop: topInset,
           },
         ]}
         showsVerticalScrollIndicator={false}>
         <View style={[styles.inner, { maxWidth: contentMaxWidth }]}>
-          <ScalePressable accessibilityLabel="뒤로 가기" onPress={() => router.back()} pressedScale={0.86} style={styles.backButton}>
-            <Text style={styles.backIcon}>‹</Text>
-          </ScalePressable>
-
-          <Text style={styles.title}>미션 상세 리스트</Text>
+          <TopBar onBack={() => router.back()} title="" />
+          <AppText variant="header" style={styles.title}>미션 상세 리스트</AppText>
 
           <MissionThemeSelector selectedTheme={selectedTheme} onSelectTheme={setSelectedTheme} />
 
-          {actionMessage ? <Text style={styles.actionMessage}>{actionMessage}</Text> : null}
+          {actionMessage ? <AppText variant="bodySmall" style={styles.actionMessage}>{actionMessage}</AppText> : null}
 
           {isLoading ? (
             <View style={styles.stateBox}>
               <ActivityIndicator color="#2B2F33" />
-              <Text style={styles.stateText}>미션 정보를 불러오는 중입니다.</Text>
+              <AppText variant="body" style={styles.stateText}>미션 정보를 불러오는 중입니다.</AppText>
             </View>
           ) : errorMessage ? (
             <View style={styles.stateBox}>
-              <Text style={styles.stateText}>{errorMessage}</Text>
+              <AppText variant="body" style={styles.stateText}>{errorMessage}</AppText>
             </View>
           ) : missions.length === 0 ? (
             <View style={styles.stateBox}>
-              <Text style={styles.stateText}>표시할 미션이 없습니다.</Text>
+              <AppText variant="body" style={styles.stateText}>표시할 미션이 없습니다.</AppText>
             </View>
           ) : (
             <MissionList

@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import {
+  Brand,
+  FontWeight,
+  Radius,
+  Size,
+  Spacing,
+  TextSymbol,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
@@ -136,21 +144,21 @@ export function TripDatePicker({ endDate, maxDate, minDate, onClose, onConfirm, 
     <Modal animationType="slide" transparent visible={visible} onRequestClose={onClose}>
       <View style={styles.overlay}>
         <Pressable accessibilityLabel="날짜 선택 닫기" onPress={onClose} style={StyleSheet.absoluteFill} />
-        <View style={[styles.sheet, { paddingBottom: bottomSafeInset + 20, paddingHorizontal: horizontalPadding }]}>
-          <Text style={styles.sheetTitle}>날짜 선택</Text>
+        <View style={[styles.sheet, { paddingBottom: bottomSafeInset + Spacing.lg, paddingHorizontal: horizontalPadding }]}>
+          <AppText variant="title" style={styles.sheetTitle}>날짜 선택</AppText>
           <View style={styles.calendarHeader}>
-            <Text style={styles.monthTitle}>{calendarMonth.year}년 {calendarMonth.month}월</Text>
+            <AppText variant="listTitle" style={styles.monthTitle}>{calendarMonth.year}년 {calendarMonth.month}월</AppText>
             <View style={styles.monthButtons}>
               <Pressable accessibilityLabel="이전 달" disabled={!canGoPrevMonth} onPress={() => setCalendarMonth((current) => shiftMonth(current, -1))} style={styles.monthButton}>
-                <Text style={[styles.monthButtonText, !canGoPrevMonth && styles.disabledMonthButtonText]}>‹</Text>
+                <AppText variant="inherit" style={[styles.monthButtonText, !canGoPrevMonth && styles.disabledMonthButtonText]}>‹</AppText>
               </Pressable>
               <Pressable accessibilityLabel="다음 달" disabled={!canGoNextMonth} onPress={() => setCalendarMonth((current) => shiftMonth(current, 1))} style={styles.monthButton}>
-                <Text style={[styles.monthButtonText, !canGoNextMonth && styles.disabledMonthButtonText]}>›</Text>
+                <AppText variant="inherit" style={[styles.monthButtonText, !canGoNextMonth && styles.disabledMonthButtonText]}>›</AppText>
               </Pressable>
             </View>
           </View>
           <View style={styles.weekdayRow}>
-            {weekdayLabels.map((day) => <Text key={day} style={styles.weekdayText}>{day}</Text>)}
+            {weekdayLabels.map((day) => <AppText variant="meta" key={day} style={styles.weekdayText}>{day}</AppText>)}
           </View>
           <View style={styles.calendarGrid}>
             {calendarDays.map((day) => {
@@ -167,7 +175,7 @@ export function TripDatePicker({ endDate, maxDate, minDate, onClose, onConfirm, 
                   onPress={() => handleDateSelect(day)}
                   style={styles.dayCell}>
                   {isSelected ? <View style={[styles.rangeFill, isStart && styles.rangeStart, isEnd && styles.rangeEnd]} /> : null}
-                  <Text style={[styles.dayText, !day.isCurrentMonth && styles.outsideMonthText, !day.isSelectable && styles.disabledDayText, isSelected && styles.selectedDayText]}>{day.day}</Text>
+                  <AppText variant="text" style={[styles.dayText, !day.isCurrentMonth && styles.outsideMonthText, !day.isSelectable && styles.disabledDayText, isSelected && styles.selectedDayText]}>{day.day}</AppText>
                 </Pressable>
               );
             })}
@@ -178,7 +186,7 @@ export function TripDatePicker({ endDate, maxDate, minDate, onClose, onConfirm, 
             onPress={() => hasDateChanges && draftStartDate && draftEndDate && onConfirm(draftStartDate, draftEndDate)}
             pressedScale={0.98}
             style={[styles.confirmButton, hasDateChanges ? styles.activeConfirmButton : styles.disabledConfirmButton]}>
-            <Text style={[styles.confirmButtonText, hasDateChanges && styles.activeConfirmButtonText]}>선택</Text>
+            <AppText variant="button" style={[styles.confirmButtonText, hasDateChanges && styles.activeConfirmButtonText]}>선택</AppText>
           </ScalePressable>
         </View>
       </View>
@@ -194,15 +202,13 @@ const styles = StyleSheet.create({
   },
   sheet: {
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    paddingTop: 26,
+    borderTopLeftRadius: Radius.sheet,
+    borderTopRightRadius: Radius.sheet,
+    paddingTop: Spacing.sectionTop,
   },
   sheetTitle: {
     color: '#10161F',
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 26,
+    marginBottom: Spacing[26],
   },
   calendarHeader: {
     alignItems: 'center',
@@ -211,51 +217,47 @@ const styles = StyleSheet.create({
   },
   monthTitle: {
     color: '#10161F',
-    fontSize: 16,
-    fontWeight: '600',
   },
   monthButtons: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Spacing.sm,
   },
   monthButton: {
     alignItems: 'center',
-    height: 32,
+    height: Size.monthButton,
     justifyContent: 'center',
-    width: 32,
+    width: Size.monthButton,
   },
   monthButtonText: {
     color: '#10161F',
-    fontSize: 34,
-    lineHeight: 28,
+    ...TextSymbol.monthArrow,
   },
   disabledMonthButtonText: {
     color: '#D8E0E4',
   },
   weekdayRow: {
     flexDirection: 'row',
-    marginTop: 20,
+    marginTop: Spacing.lg,
   },
   weekdayText: {
     color: '#303940',
     flex: 1,
-    fontSize: 12,
     textAlign: 'center',
   },
   calendarGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 4,
-    minHeight: 264,
+    marginTop: Spacing.xxs,
+    minHeight: Size.calendarMinHeight,
   },
   dayCell: {
     alignItems: 'center',
-    height: 48,
+    height: Size.dayCell,
     justifyContent: 'center',
     width: '14.2%',
   },
   rangeFill: {
-    backgroundColor: '#C9E4EE',
+    backgroundColor: Brand[200],
     bottom: 3,
     left: 0,
     position: 'absolute',
@@ -263,18 +265,17 @@ const styles = StyleSheet.create({
     top: 3,
   },
   rangeStart: {
-    borderBottomLeftRadius: 28,
-    borderTopLeftRadius: 28,
+    borderBottomLeftRadius: Radius.calendarRange,
+    borderTopLeftRadius: Radius.calendarRange,
     left: 0,
   },
   rangeEnd: {
-    borderBottomRightRadius: 28,
-    borderTopRightRadius: 28,
+    borderBottomRightRadius: Radius.calendarRange,
+    borderTopRightRadius: Radius.calendarRange,
     right: 0,
   },
   dayText: {
     color: '#222B31',
-    fontSize: 14,
     zIndex: 1,
   },
   outsideMonthText: {
@@ -285,25 +286,23 @@ const styles = StyleSheet.create({
   },
   selectedDayText: {
     color: '#10161F',
-    fontWeight: '600',
+    fontWeight: FontWeight.semiBold,
   },
   confirmButton: {
     alignItems: 'center',
-    borderRadius: 42,
-    height: 63,
+    borderRadius: Radius.buttonLarge,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
-    marginTop: 18,
+    marginTop: Spacing.actionGap,
   },
   activeConfirmButton: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   disabledConfirmButton: {
-    backgroundColor: '#E3F0F6',
+    backgroundColor: Brand[100],
   },
   confirmButtonText: {
-    color: '#409CB7',
-    fontSize: 16,
-    fontWeight: '500',
+    color: Brand[500],
   },
   activeConfirmButtonText: {
     color: '#FFFFFF',

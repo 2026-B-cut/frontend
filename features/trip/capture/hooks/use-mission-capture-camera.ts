@@ -8,7 +8,7 @@ type UseMissionCaptureCameraOptions = {
   bottomSafeInset: number;
   height: number;
   isShootingExpired: boolean;
-  onPhotoCaptured: (uri: string) => void;
+  onPhotoCaptured: (uri: string) => void | Promise<void>;
 };
 
 // 카메라 권한·촬영 설정·사진 촬영과 미션 카드 드래그 상태를 담당합니다.
@@ -80,7 +80,7 @@ export function useMissionCaptureCamera({ bottomSafeInset, height, isShootingExp
       setIsCapturing(true);
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.9 });
       if (photo?.uri) {
-        onPhotoCaptured(photo.uri);
+        await onPhotoCaptured(photo.uri);
       }
     } finally {
       setIsCapturing(false);

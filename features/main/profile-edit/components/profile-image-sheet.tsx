@@ -3,8 +3,13 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Animated, Modal, View } from 'react-native';
 
+import {
+  IconSize,
+  Size,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import type { ProfileIconKey } from '@/components/profile-avatar';
 import { ScalePressable } from '@/components/scale-pressable';
@@ -58,18 +63,18 @@ export function ProfileImageSheet({
           style={[
             styles.profileSheet,
             {
-              marginBottom: BOTTOM_NAVIGATION_RESERVED_HEIGHT - 42,
-              paddingBottom: Math.max(bottomActionInset - 20, 18),
+              marginBottom: BOTTOM_NAVIGATION_RESERVED_HEIGHT - Spacing[42],
+              paddingBottom: Math.max(bottomActionInset - Spacing.lg, Spacing[18]),
               transform: [{ translateY: sheetTranslateY }],
             },
           ]}>
-          <Text style={styles.sheetTitle}>{displayNickname}님{`\n`}프로필이미지를 골라보세요</Text>
+          <AppText variant="title" style={styles.sheetTitle}>{displayNickname}님{`\n`}프로필이미지를 골라보세요</AppText>
           <View style={styles.sheetPreviewWrap}>
-            <ProfileAvatar profileImageUrl={pendingProfileImageUrl} profileEmoji={pendingProfileEmoji} size={110} />
+            <ProfileAvatar profileImageUrl={pendingProfileImageUrl} profileEmoji={pendingProfileEmoji} size={Size.profileAvatar} />
           </View>
           <View style={styles.profileOptionsGrid}>
             <Pressable accessibilityRole="button" accessibilityLabel="앨범 또는 카메라에서 프로필 사진 선택" onPress={onOpenImageSourcePicker} style={styles.futureImageOption}>
-              {isSavingProfile ? <ActivityIndicator color="#4E5259" /> : <MaterialCommunityIcons color="#4E5259" name="image" size={28} />}
+              {isSavingProfile ? <ActivityIndicator color="#4E5259" /> : <MaterialCommunityIcons color="#4E5259" name="image" size={IconSize.xl} />}
             </Pressable>
             {profileIconOptions.map((option) => {
               const isSelected = pendingProfileEmoji === option.key;
@@ -86,17 +91,17 @@ export function ProfileImageSheet({
               );
             })}
           </View>
-          {sheetMessage ? <Text style={styles.sheetMessageText}>{sheetMessage}</Text> : null}
+          {sheetMessage ? <AppText variant="caption" style={styles.sheetMessageText}>{sheetMessage}</AppText> : null}
           <View style={styles.sheetActionRow}>
             <ScalePressable onPress={onClearPendingProfile} pressedScale={0.98} style={styles.sheetDeleteButton}>
-              <Text style={styles.sheetDeleteText}>지우기</Text>
+              <AppText variant="button" style={styles.sheetDeleteText}>지우기</AppText>
             </ScalePressable>
             <ScalePressable
               disabled={!canSaveProfile}
               onPress={onSaveProfileIcon}
               pressedScale={0.98}
               style={[styles.sheetSaveButton, !canSaveProfile && styles.sheetSaveButtonDisabled]}>
-              {isSavingProfile ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.sheetSaveText}>저장하기</Text>}
+              {isSavingProfile ? <ActivityIndicator color="#ffffff" /> : <AppText variant="button" style={styles.sheetSaveText}>저장하기</AppText>}
             </ScalePressable>
           </View>
         </Animated.View>

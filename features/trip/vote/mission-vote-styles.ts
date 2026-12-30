@@ -1,5 +1,13 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  AspectRatio,
+  Brand,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 // 미션 투표 화면의 선택 카드와 하단 버튼 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -12,81 +20,74 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
-    paddingTop: 16,
+    paddingTop: Spacing.md,
   },
   title: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
     textAlign: 'center',
   },
   description: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    marginTop: 8,
+    marginTop: Spacing.xs,
     textAlign: 'center',
   },
   photoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
-    marginTop: 52,
+    gap: Spacing.listGap,
+    marginTop: Spacing.voteGridTop,
   },
   photoCard: {
     borderColor: 'transparent',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     borderWidth: 4,
     overflow: 'hidden',
     position: 'relative',
     width: '48%',
   },
   selectedPhotoCard: {
-    borderColor: '#63B5CD',
+    borderColor: Brand[400],
   },
   ownPhotoCard: {
     opacity: 0.48,
   },
   photo: {
-    aspectRatio: 3 / 4,
+    aspectRatio: AspectRatio.portrait,
     width: '100%',
   },
   selectedBadge: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
-    height: 32,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    height: Size.selectionBadge,
     justifyContent: 'center',
     position: 'absolute',
     right: 9,
     top: 9,
-    width: 32,
+    width: Size.selectionBadge,
   },
   message: {
     color: '#D06958',
-    fontSize: 13,
-    marginTop: 18,
+    marginTop: Spacing[18],
     textAlign: 'center',
   },
   footer: {
     backgroundColor: '#FFFFFF',
     bottom: 0,
     left: 0,
-    paddingTop: 10,
+    paddingTop: Spacing[10],
     position: 'absolute',
     right: 0,
   },
   voteButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 100,
-    height: 63,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.voteButton,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
   },
   voteButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   disabledButton: {
     opacity: 0.42,

@@ -2,8 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 
+import {
+  IconSize,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import type { TripScheduleMission } from '@/lib/trip-schedule-api';
 import { getMissionDateLabel, isCompletedScheduleMission } from '../active-data';
@@ -56,20 +59,20 @@ export function ActiveMissionListModal({
     <Modal animationType="fade" transparent visible={visible} onRequestClose={onClose}>
       <Pressable accessibilityLabel="담긴 미션 닫기" onPress={onClose} style={styles.modalBackdrop}>
         <Pressable style={styles.missionPanel}>
-          <Text style={styles.panelTitle}>날짜별 담긴 미션</Text>
-          {missionListMessage ? <Text style={styles.missionListMessage}>{missionListMessage}</Text> : null}
+          <AppText variant="subtitle" style={styles.panelTitle}>날짜별 담긴 미션</AppText>
+          {missionListMessage ? <AppText variant="label" style={styles.missionListMessage}>{missionListMessage}</AppText> : null}
           <ScrollView contentContainerStyle={styles.panelMissionList} showsVerticalScrollIndicator={false}>
             {visibleMissions.length === 0 ? (
               <View style={styles.panelEmptyBox}>
-                <Text style={styles.emptyTitle}>담긴 미션이 없어요</Text>
-                <Text style={styles.emptyText}>미션 상세 리스트에서 원하는 미션을 담아보세요.</Text>
+                <AppText variant="listTitle" style={styles.emptyTitle}>담긴 미션이 없어요</AppText>
+                <AppText variant="caption" style={styles.emptyText}>미션 상세 리스트에서 원하는 미션을 담아보세요.</AppText>
               </View>
             ) : missionDateGroups.map((group) => (
               <View key={group.date} style={styles.missionDateGroup}>
-                <Text style={styles.missionDateTitle}>{getMissionDateLabel(group.date)}</Text>
+                <AppText variant="message" style={styles.missionDateTitle}>{getMissionDateLabel(group.date)}</AppText>
                 {group.missions.length === 0 ? (
                   <View style={styles.emptyDateBox}>
-                    <Text style={styles.emptyDateText}>담긴 미션 없음</Text>
+                    <AppText variant="label" style={styles.emptyDateText}>담긴 미션 없음</AppText>
                   </View>
                 ) : group.missions.map((mission) => {
                   const isBusy = busyScheduleMissionId === mission.scheduleMissionId;
@@ -84,17 +87,17 @@ export function ActiveMissionListModal({
                       <ScalePressable accessibilityRole="button" disabled={isBusy || isPlayBlocked} onPress={() => onOpenMissionSession(mission)} pressedScale={0.98} style={[styles.panelMissionOpenArea, isPlayBlocked && styles.blockedMissionOpenArea]}>
                         {mission.photoUrl ? <Image source={{ uri: mission.photoUrl }} style={styles.panelMissionPhoto} contentFit="cover" /> : <View style={styles.panelMissionPhotoPlaceholder} />}
                         <View style={styles.panelMissionCopy}>
-                          <Text numberOfLines={1} style={styles.panelMissionTitle}>{mission.title}</Text>
-                          <Text numberOfLines={2} style={styles.panelMissionDescription}>{mission.description}</Text>
-                          <Text style={styles.panelMissionStatus}>{mission.status ?? 'ADDED'}</Text>
+                          <AppText variant="cardTitle" numberOfLines={1} style={styles.panelMissionTitle}>{mission.title}</AppText>
+                          <AppText variant="caption" numberOfLines={2} style={styles.panelMissionDescription}>{mission.description}</AppText>
+                          <AppText variant="status" style={styles.panelMissionStatus}>{mission.status ?? 'ADDED'}</AppText>
                         </View>
                       </ScalePressable>
                       <View style={styles.panelMissionActions}>
                         <ScalePressable accessibilityLabel="미션 날짜 변경" disabled={!canEditMission} onPress={() => onToggleDateEditor(mission.scheduleMissionId)} pressedScale={0.9} style={[styles.iconActionButton, !canEditMission && styles.disabledButton]}>
-                          {isBusy ? <ActivityIndicator color="#626E75" /> : <Ionicons color="#626E75" name="calendar-outline" size={18} />}
+                          {isBusy ? <ActivityIndicator color="#626E75" /> : <Ionicons color="#626E75" name="calendar-outline" size={IconSize.sm} />}
                         </ScalePressable>
                         <ScalePressable accessibilityLabel="미션 삭제" disabled={!canDeleteMission || !canRemoveMission} onPress={() => onRemoveMission(mission)} pressedScale={0.9} style={[styles.iconActionButton, (!canDeleteMission || !canRemoveMission) && styles.disabledButton]}>
-                          <Ionicons color="#D06958" name="trash-outline" size={18} />
+                          <Ionicons color="#D06958" name="trash-outline" size={IconSize.sm} />
                         </ScalePressable>
                       </View>
                       {dateEditorMissionId === mission.scheduleMissionId ? (
@@ -110,7 +113,7 @@ export function ActiveMissionListModal({
                                 onPress={() => onChangeMissionDate(mission, date)}
                                 pressedScale={0.96}
                                 style={[styles.dateEditorOption, isSelectedDate && styles.selectedDateEditorOption, isBusy && styles.disabledButton]}>
-                                <Text style={[styles.dateEditorText, isSelectedDate && styles.selectedDateEditorText]}>{date}</Text>
+                                <AppText variant="label" style={[styles.dateEditorText, isSelectedDate && styles.selectedDateEditorText]}>{date}</AppText>
                               </ScalePressable>
                             );
                           })}

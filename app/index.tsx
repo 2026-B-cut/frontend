@@ -1,20 +1,32 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { AppText } from '@/components/ui/app-text';
+import {
+  Brand,
+  FontWeight,
+  Images,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
-import { refreshAuthToken, saveAuthTokens, saveWebKakaoAuthToken } from '@/lib/auth-api';
-import { deletePersistentAuthItem, getAuthItem, getPersistentAuthItem } from '@/lib/auth-storage';
-import { hasAcceptedTerms } from '@/lib/terms-storage';
-import { hasSeenWelcomeScreen } from '@/lib/tutorial-storage';
+import {
+  clearAuthSession,
+  isAuthSessionInvalidError,
+  refreshAuthToken,
+  resolveAuthenticatedRoute,
+  saveAuthTokens,
+  saveWebKakaoAuthToken,
+} from '@/lib/auth-api';
+import { getPersistentAuthItem } from '@/lib/auth-storage';
 
-const splashText = require('@/assets/svg/logo_text.svg');
-const splashMap = require('@/assets/svg/splash_map.svg');
-const welcomeImage = require('@/assets/svg/main/sig_home.svg');
 const MIN_SPLASH_DURATION = 1000;
 
-void Image.loadAsync(welcomeImage).catch(() => undefined);
+void Image.loadAsync(Images.home.mascot).catch(() => undefined);
 
 function waitForMinimumSplash(startedAt: number) {
   const remaining = MIN_SPLASH_DURATION - (Date.now() - startedAt);
@@ -56,29 +68,35 @@ function clearWebKakaoCallbackUrl() {
 
 export default function SplashScreen() {
   const { bottomSafeInset } = useResponsiveLayout();
+  const [restoreError, setRestoreError] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let isActive = true;
     const startedAt = Date.now();
+    setRestoreError('');
 
-    const routeAfterSplash = async (path: '/login' | '/main' | '/welcome' | '/terms') => {
+    const routeAfterSplash = async (path: '/login' | '/main' | '/welcome' | '/terms', params?: { showTerms?: string }) => {
       await waitForMinimumSplash(startedAt);
 
       if (isActive) {
-        router.replace(path);
+        if (params) {
+          router.replace({ pathname: path, params });
+        } else {
+          router.replace(path);
+        }
       }
     };
 
     const routeAfterAuthentication = async () => {
-      const userId = getAuthItem('user_id') ?? await getPersistentAuthItem('user_id');
+      const authenticatedRoute = await resolveAuthenticatedRoute();
 
-      if (userId && !(await hasAcceptedTerms(userId))) {
-        await routeAfterSplash('/terms');
+      if (authenticatedRoute === '/terms') {
+        await routeAfterSplash('/login', { showTerms: 'true' });
         return;
       }
 
-      const shouldShowWelcome = userId ? !(await hasSeenWelcomeScreen(userId)) : false;
-      await routeAfterSplash(shouldShowWelcome ? '/welcome' : '/main');
+      await routeAfterSplash(authenticatedRoute);
     };
 
     const restoreSession = async () => {
@@ -103,14 +121,16 @@ export default function SplashScreen() {
         const tokens = await refreshAuthToken(refreshToken);
         await saveAuthTokens(tokens, true);
         await routeAfterAuthentication();
-      } catch {
-        await Promise.all([
-          deletePersistentAuthItem('access_token'),
-          deletePersistentAuthItem('refresh_token'),
-          deletePersistentAuthItem('auto_login'),
-          deletePersistentAuthItem('user_id'),
-        ]);
-        await routeAfterSplash('/login');
+      } catch (error) {
+        if (isAuthSessionInvalidError(error)) {
+          await clearAuthSession();
+          await routeAfterSplash('/login');
+          return;
+        }
+
+        if (isActive) {
+          setRestoreError('네트워크 연결이 불안정합니다. 잠시 후 다시 시도해 주세요.');
+        }
       }
     };
 
@@ -119,13 +139,30 @@ export default function SplashScreen() {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [retryCount]);
+
+  if (restoreError) {
+    return (
+      <View style={[styles.container, { paddingBottom: bottomSafeInset }]}>
+        <View style={styles.brandGroup}>
+          <Image source={Images.brand.logoText} style={styles.logoText} contentFit="contain" />
+          <Image source={Images.brand.splashMap} style={styles.logoMap} contentFit="contain" />
+        </View>
+        <View style={styles.retryGroup}>
+          <AppText localize={false} variant="body" style={styles.retryMessage}>{restoreError}</AppText>
+          <Pressable onPress={() => setRetryCount((count) => count + 1)} style={styles.retryButton}>
+            <AppText localize={false} variant="buttonSmall" style={styles.retryButtonText}>다시 시도</AppText>
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.container, { paddingBottom: bottomSafeInset }]}>
       <View style={styles.brandGroup}>
-        <Image source={splashText} style={styles.logoText} contentFit="contain" />
-        <Image source={splashMap} style={styles.logoMap} contentFit="contain" />
+        <Image source={Images.brand.logoText} style={styles.logoText} contentFit="contain" />
+        <Image source={Images.brand.splashMap} style={styles.logoMap} contentFit="contain" />
       </View>
     </View>
   );
@@ -140,15 +177,37 @@ const styles = StyleSheet.create({
   },
   brandGroup: {
     alignItems: 'center',
-    gap: 28,
+    gap: Spacing[28],
     transform: [{ translateY: -36 }],
   },
+  retryGroup: {
+    alignItems: 'center',
+    marginTop: Spacing[36],
+    paddingHorizontal: Spacing[28],
+  },
+  retryMessage: {
+    color: '#8A9194',
+    textAlign: 'center',
+  },
+  retryButton: {
+    alignItems: 'center',
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    marginTop: Spacing.actionGap,
+    minWidth: Size.retryButtonMinWidth,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.sm,
+  },
+  retryButtonText: {
+    color: '#FFFFFF',
+    fontWeight: FontWeight.semiBold,
+  },
   logoText: {
-    height: 42,
-    width: 119,
+    height: Size.logoHeight,
+    width: Size.logoWidth,
   },
   logoMap: {
-    height: 170,
-    width: 218,
+    height: Size.logoMapHeight,
+    width: Size.logoMapWidth,
   },
 });

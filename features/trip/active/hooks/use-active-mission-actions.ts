@@ -6,14 +6,12 @@ import {
   getMissionStartErrorMessage,
   isFeedReadySession,
 } from '@/features/trip/active/active-data';
-import { getCurrentParticipationLocation } from '@/lib/mission-location';
 import {
   cancelMissionSession,
-  chooseMissionParticipation,
   createMissionSession,
   type MissionSession,
-  type MissionParticipationLocation,
 } from '@/lib/mission-session-api';
+import { ensureMissionLocation } from '@/lib/mission-location';
 import { removeMissionFromSchedule, updateScheduleMissionDate, type TripSchedule, type TripScheduleMission } from '@/lib/trip-schedule-api';
 
 type UseActiveMissionActionsOptions = {
@@ -38,7 +36,6 @@ type UseActiveMissionActionsOptions = {
 export function useActiveMissionActions({
   activeBlockingSession,
   clearMissionState,
-  isScheduleCreator,
   isMissionLockedForEdit,
   isTemporaryMission,
   leaderStartingMissionRef,
@@ -55,52 +52,25 @@ export function useActiveMissionActions({
   const [isSessionBusy, setIsSessionBusy] = useState(false);
   const [missionListVisible, setMissionListVisible] = useState(false);
   const [pendingMission, setPendingMission] = useState<TripScheduleMission | null>(null);
+  const [missionStartMessage, setMissionStartMessage] = useState('');
   const [dateEditorMissionId, setDateEditorMissionId] = useState<string | null>(null);
   const [busyScheduleMissionId, setBusyScheduleMissionId] = useState<string | null>(null);
   const [missionListMessage, setMissionListMessage] = useState('');
-  const pendingMissionLocationRef = useRef<MissionParticipationLocation | null>(null);
-  const pendingMissionLocationPromiseRef = useRef<Promise<MissionParticipationLocation> | null>(null);
-  const pendingMissionLocationRequestIdRef = useRef(0);
-
   const isMissionBlockedForPlay = useCallback((mission: TripScheduleMission) => {
     return Boolean(activeBlockingSession?.scheduleMissionId && activeBlockingSession.scheduleMissionId !== mission.scheduleMissionId);
   }, [activeBlockingSession]);
-
-  const preparePendingMissionLocation = useCallback((mission: TripScheduleMission) => {
-    const requiresGps = isScheduleCreator && mission.verificationType?.toUpperCase() === 'GPS_PHOTO';
-    pendingMissionLocationRef.current = null;
-    pendingMissionLocationPromiseRef.current = null;
-    const requestId = ++pendingMissionLocationRequestIdRef.current;
-
-    if (!requiresGps) {
-      return;
+  const canEnterMission = useCallback(async (mission: TripScheduleMission, existingSession?: MissionSession, reportError: (message: string) => void = onMessage) => {
+    try {
+      await ensureMissionLocation(
+        existingSession?.verificationType ?? mission.verificationType,
+        existingSession?.locations ?? mission.locations,
+      );
+      return true;
+    } catch (error) {
+      reportError(error instanceof Error ? error.message : '미션 장소를 확인하지 못했어요.');
+      return false;
     }
-
-    const locationPromise = getCurrentParticipationLocation();
-    pendingMissionLocationPromiseRef.current = locationPromise;
-    void locationPromise
-      .then((location) => {
-        if (pendingMissionLocationRequestIdRef.current === requestId) {
-          pendingMissionLocationRef.current = location;
-        }
-      })
-      .catch((error) => {
-        if (pendingMissionLocationRequestIdRef.current === requestId) {
-          onMessage(getMissionStartErrorMessage(error));
-        }
-      })
-      .finally(() => {
-        if (pendingMissionLocationRequestIdRef.current === requestId) {
-          pendingMissionLocationPromiseRef.current = null;
-        }
-      });
-  }, [isScheduleCreator, onMessage]);
-
-  useEffect(() => {
-    if (pendingMission) {
-      preparePendingMissionLocation(pendingMission);
-    }
-  }, [pendingMission, preparePendingMissionLocation]);
+  }, [onMessage]);
 
   const handleChangeMissionDate = async (mission: TripScheduleMission, plannedDate: string) => {
     if (!schedule?.scheduleId || busyScheduleMissionId || plannedDate === mission.plannedDate) {
@@ -172,7 +142,7 @@ export function useActiveMissionActions({
     router.push({ pathname: '/mission/detail', params: { scheduleId: schedule.scheduleId } });
   };
 
-  const openMissionSession = (mission: TripScheduleMission) => {
+  const openMissionSession = async (mission: TripScheduleMission) => {
     if (!schedule?.scheduleId || isSessionBusy) {
       return;
     }
@@ -182,30 +152,36 @@ export function useActiveMissionActions({
       return;
     }
 
-    onMessage('');
-    setMissionListVisible(false);
-
     const existingSession = missionSessions[mission.scheduleMissionId];
     if (
       existingSession
       && existingSession.id !== suppressedParticipationSessionId
       && ['WAITING', 'READY'].includes(existingSession.status)
     ) {
-      router.push({
-        pathname: '/trip/participation',
-        params: {
-          scheduleId: schedule.scheduleId,
-          scheduleMissionId: mission.scheduleMissionId,
-          sessionId: existingSession.id,
-          ...(existingSession.verificationType || mission.verificationType
-            ? { verificationType: existingSession.verificationType ?? mission.verificationType ?? '' }
-            : {}),
-        },
-      });
+      setIsSessionBusy(true);
+      try {
+        onMessage('');
+        setMissionListVisible(false);
+        router.push({
+          pathname: '/trip/participation',
+          params: {
+            scheduleId: schedule.scheduleId,
+            scheduleMissionId: mission.scheduleMissionId,
+            sessionId: existingSession.id,
+            ...(existingSession.verificationType || mission.verificationType
+              ? { verificationType: existingSession.verificationType ?? mission.verificationType ?? '' }
+              : {}),
+          },
+        });
+      } finally {
+        setIsSessionBusy(false);
+      }
       return;
     }
 
-    // 모달을 먼저 표시하고, 렌더링이 끝난 뒤 GPS 위치 확인을 시작합니다.
+    onMessage('');
+    setMissionStartMessage('');
+    setMissionListVisible(false);
     setPendingMission(mission);
   };
 
@@ -215,43 +191,21 @@ export function useActiveMissionActions({
     }
 
     const mission = pendingMission;
-    const requiresGps = isScheduleCreator && mission.verificationType?.toUpperCase() === 'GPS_PHOTO';
     let createdSessionId: string | null = null;
 
     try {
       setIsSessionBusy(true);
-      onMessage('');
-      const location = requiresGps
-        ? pendingMissionLocationRef.current
-          ?? await (pendingMissionLocationPromiseRef.current ?? getCurrentParticipationLocation())
-        : undefined;
+      setMissionStartMessage('');
       leaderStartingMissionRef.current = true;
+      if (!(await canEnterMission(mission, undefined, setMissionStartMessage))) {
+        return;
+      }
       const createdSession = await createMissionSession(schedule.scheduleId, mission.scheduleMissionId);
       createdSessionId = createdSession.id;
       let nextSession = createdSession;
 
-      if (requiresGps) {
-        try {
-          nextSession = await chooseMissionParticipation(
-            createdSession.id,
-            'PARTICIPATE',
-            location,
-          );
-        } catch (error) {
-          // 세션 생성 후 위치 검증이 실패하면 서버에 WAITING 세션이 남지 않도록 정리합니다.
-          try {
-            await cancelMissionSession(createdSession.id);
-          } catch {
-            // 원래 위치 검증 오류를 사용자에게 보여주고, 서버 정리는 백엔드 만료 처리에 맡깁니다.
-          }
-
-          clearMissionState(mission.scheduleMissionId);
-          throw error;
-        }
-      }
-
       rememberFeedSession(nextSession, mission.scheduleMissionId);
-      pendingMissionLocationRef.current = null;
+      setMissionStartMessage('');
       setPendingMission(null);
       router.push({
         pathname: '/trip/participation',
@@ -268,7 +222,6 @@ export function useActiveMissionActions({
       if (createdSessionId) {
         suppressedLeaderSessionIdsRef.current.add(createdSessionId);
       }
-      pendingMissionLocationRef.current = null;
       setPendingMission(null);
       onMessage(getMissionStartErrorMessage(error));
     } finally {
@@ -307,15 +260,14 @@ export function useActiveMissionActions({
     missionListMessage,
     missionListVisible,
     onClosePendingMission: () => {
-      pendingMissionLocationRequestIdRef.current += 1;
-      pendingMissionLocationPromiseRef.current = null;
-      pendingMissionLocationRef.current = null;
       setPendingMission(null);
+      setMissionStartMessage('');
     },
     openFeedSession,
     openMissionDetail,
     openMissionSession,
     pendingMission,
+    missionStartMessage,
     setDateEditorMissionId,
     setMissionListVisible,
     startPendingMission,

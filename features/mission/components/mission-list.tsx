@@ -4,7 +4,11 @@ import { Image } from 'expo-image';
 import * as Clipboard from 'expo-clipboard';
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  Brand,
+  IconSize,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useTutorialTarget } from '@/components/tutorial-provider';
 import type { MissionItem } from '@/lib/mission-api';
@@ -56,17 +60,17 @@ export function MissionList({
           <View key={mission.id} style={styles.missionCard}>
             <View style={styles.missionHeaderRow}>
               <View style={styles.missionTitleGroup}>
-                <Text style={styles.missionTitle}>{mission.title}</Text>
+                <AppText variant="missionName" style={styles.missionTitle}>{mission.title}</AppText>
                 <View style={styles.locationBlock}>
-                  <Text numberOfLines={2} style={styles.locationText}>{mission.location}</Text>
+                  <AppText variant="message" numberOfLines={2} style={styles.locationText}>{mission.location}</AppText>
                   <ScalePressable
                     accessibilityLabel={`${mission.location} 주소 복사`}
                     accessibilityRole="button"
                     onPress={() => void Clipboard.setStringAsync(mission.location)}
                     pressedScale={0.94}
                     style={styles.copyAddressButton}>
-                    <Feather color="#409CB7" name="copy" size={13} />
-                    <Text style={styles.copyAddressButtonText}>복사</Text>
+                    <Feather color={Brand[500]} name="copy" size={IconSize.copySmall} />
+                    <AppText variant="date" style={styles.copyAddressButtonText}>복사</AppText>
                   </ScalePressable>
                 </View>
               </View>
@@ -83,11 +87,11 @@ export function MissionList({
                     addedMission ? styles.addedMissionButton : styles.addMissionButton,
                     (isMissionBusy || isScheduleLoading || addedMission) && styles.disabledButton,
                   ]}>
-                  {isMissionBusy ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.addMissionButtonText}>{missionButtonLabel}</Text>}
+                  {isMissionBusy ? <ActivityIndicator color="#ffffff" /> : <AppText variant="sectionLabel" style={styles.addMissionButtonText}>{missionButtonLabel}</AppText>}
                 </ScalePressable>
               </View>
             </View>
-            <Text style={styles.descriptionText}>{mission.description}</Text>
+            <AppText variant="body" style={styles.descriptionText}>{mission.description}</AppText>
             {mission.photoUrl ? (
               <Image source={{ uri: mission.photoUrl }} style={styles.missionPhoto} contentFit="cover" />
             ) : (

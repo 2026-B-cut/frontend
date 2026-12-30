@@ -3,7 +3,8 @@
 import { View } from 'react-native';
 
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/localized-text';
+import { AppText } from '@/components/ui/app-text';
+import { AppTextInput } from '@/components/ui/app-text-input';
 
 import { styles } from '../trip-create-styles';
 
@@ -16,9 +17,10 @@ type TripCreateNameFormProps = {
 export function TripCreateNameForm({ scheduleName, onChangeName, onClearName }: TripCreateNameFormProps) {
   return (
     <View style={styles.tripSetupSection}>
-      <Text style={styles.formLabel}>일정 이름</Text>
+      <AppText variant="meta" style={styles.formLabel}>일정 이름</AppText>
       <View style={styles.inputLine}>
-        <TextInput
+        <AppTextInput
+          variant="heading"
           accessibilityLabel="일정 이름"
           onChangeText={onChangeName}
           placeholder="우정여행"
@@ -28,7 +30,7 @@ export function TripCreateNameForm({ scheduleName, onChangeName, onClearName }: 
         />
         {scheduleName ? (
           <Pressable accessibilityRole="button" accessibilityLabel="일정 이름 지우기" onPress={onClearName} style={styles.clearButton}>
-            <Text style={styles.clearButtonText}>×</Text>
+            <AppText variant="inherit" style={styles.clearButtonText}>×</AppText>
           </Pressable>
         ) : null}
       </View>

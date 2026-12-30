@@ -1,7 +1,6 @@
+import { API_BASE_URL, resolveApiAssetUrl } from '@/lib/api-config';
 import { getAuthItem, setAuthItem } from '@/lib/auth-storage';
 import { getLanguageHeaders } from '@/lib/language';
-
-import { API_BASE_URL } from '@/lib/auth-api';
 
 type MissionApiItem = Record<string, unknown>;
 
@@ -22,6 +21,14 @@ export type MissionItem = {
   type: string | null;
 };
 
+function normalizeValue(value: string | null | undefined) {
+  return value?.trim().toUpperCase() ?? '';
+}
+
+function isDemoMission(mission: MissionItem) {
+  return normalizeValue(mission.theme) === 'DEMO';
+}
+
 function getString(item: MissionApiItem, keys: string[]) {
   for (const key of keys) {
     const value = item[key];
@@ -38,29 +45,9 @@ function getString(item: MissionApiItem, keys: string[]) {
   return '';
 }
 
-function getLastAddressPart(value: unknown): string {
-  if (Array.isArray(value)) {
-    return value.map(getLastAddressPart).filter(Boolean).pop() ?? '';
-  }
-
-  if (typeof value === 'number') {
-    return String(value);
-  }
-
-  if (typeof value !== 'string') {
-    return '';
-  }
-
-  return value
-    .split(/\s*[·,]\s*/)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .pop() ?? '';
-}
-
-function getLastAddress(item: MissionApiItem, keys: string[]) {
+function getAddress(item: MissionApiItem, keys: string[]) {
   for (const key of keys) {
-    const value = getLastAddressPart(item[key]);
+    const value = getString(item, [key]);
 
     if (value) {
       return value;
@@ -92,8 +79,9 @@ function toMissionItem(item: MissionApiItem, index: number): MissionItem {
   const id = getString(item, ['id', 'mission_id', 'missionId']) || code || `mission-${index}`;
   const district = getString(item, ['district_label', 'districtLabel', 'district', 'district_name', 'districtName', 'gu']);
   const districtCode = getString(item, ['district_code', 'districtCode']);
-  const place = getLastAddress(item, ['place', 'place_name', 'placeName', 'location', 'address']);
-  const location = place || district || '부산';
+  const address = getAddress(item, ['address', 'detail_address', 'detailAddress']);
+  const place = getString(item, ['place_label', 'placeLabel', 'place', 'place_name', 'placeName', 'location']);
+  const location = address || place || district || '부산';
   const photoUrl = getString(item, ['target_photo_url', 'photo_url', 'photoUrl', 'image_url', 'imageUrl']);
   const emojiUrl = getString(item, ['emoji_url', 'emojiUrl', 'mission_emoji_url', 'missionEmojiUrl']);
 
@@ -105,8 +93,8 @@ function toMissionItem(item: MissionApiItem, index: number): MissionItem {
     title: getString(item, ['title', 'name', 'mission_name', 'missionName']) || '미션명',
     location: location || '부산',
     description: getString(item, ['description', 'content', 'guide', 'summary']) || '미션 설명이 아직 없습니다.',
-    emojiUrl: normalizePhotoUrl(emojiUrl),
-    photoUrl: normalizePhotoUrl(photoUrl) || (code ? getMissionPhotoUrl(code) : null),
+    emojiUrl: resolveApiAssetUrl(emojiUrl),
+    photoUrl: resolveApiAssetUrl(photoUrl) || (code ? getMissionPhotoUrl(code) : null),
     rewardItemIcon: getString(item, ['reward_item_icon', 'rewardItemIcon']) || null,
     theme: getString(item, ['theme']) || null,
     type: getString(item, ['type', 'mission_type', 'missionType']) || null,
@@ -125,14 +113,6 @@ async function readMissionResponse<T>(res: Response): Promise<T> {
   return data;
 }
 
-function normalizePhotoUrl(photoUrl: string) {
-  if (!photoUrl) {
-    return null;
-  }
-
-  return photoUrl.startsWith('http') ? photoUrl : `${API_BASE_URL}${photoUrl}`;
-}
-
 export function getMissionPhotoUrl(missionCode: string) {
   return `${API_BASE_URL}/missions/${encodeURIComponent(missionCode)}/photo`;
 }
@@ -146,17 +126,29 @@ export function getCachedMissions() {
 
   try {
     const parsed = JSON.parse(raw) as MissionItem[];
-    return Array.isArray(parsed) ? parsed.filter((mission) => mission.id && mission.title) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((mission) => mission.id && mission.title && !isDemoMission(mission))
+      .map((mission) => ({
+        ...mission,
+        emojiUrl: resolveApiAssetUrl(mission.emojiUrl),
+        photoUrl: resolveApiAssetUrl(mission.photoUrl),
+      }));
   } catch {
     return [];
   }
 }
 
 function saveMissionCache(missions: MissionItem[]) {
-  setAuthItem(MISSION_CACHE_KEY, JSON.stringify(missions));
+  setAuthItem(MISSION_CACHE_KEY, JSON.stringify(missions.filter((mission) => !isDemoMission(mission))));
 }
 
 export async function fetchMissions(params: { districtCode?: string; theme?: string }) {
+  // Demo missions are intentionally not part of the user-facing mission catalog.
+  if (normalizeValue(params.theme) === 'DEMO') {
+    return [];
+  }
+
   const query = new URLSearchParams();
 
   if (params.districtCode) {
@@ -172,5 +164,5 @@ export async function fetchMissions(params: { districtCode?: string; theme?: str
     headers: getLanguageHeaders(),
   }));
 
-  return getListPayload(data).map(toMissionItem);
+  return getListPayload(data).map(toMissionItem).filter((mission) => !isDemoMission(mission));
 }

@@ -1,20 +1,26 @@
-import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, usePathname, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import {
+  Brand,
+  IconSize,
+  Icons,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
 import { GuardedPressable as Pressable } from '@/components/guarded-pressable';
 import { useTutorialTarget, type TutorialTargetId } from '@/components/tutorial-provider';
 
-const hiddenPathnames = ['/', '/login', '/terms', '/terms-detail', '/welcome', '/onboarding/step1', '/auth/callback', '/main/waiting', '/search', '/trip/participation', '/trip/capture', '/trip/review', '/trip/vote', '/trip/vote-waiting', '/trip/result', '/trip/edit'];
-
-type FeatherIconName = React.ComponentProps<typeof Feather>['name'];
+const hiddenPathnames = ['/', '/login', '/terms', '/terms-detail', '/welcome', '/onboarding/step1', '/auth/callback', '/main/waiting', '/main/notifications', '/main/privacy-security', '/trip/participation', '/trip/capture', '/trip/review', '/trip/vote', '/trip/vote-waiting', '/trip/result', '/trip/edit', '/search-detail'];
 
 const navItems: {
   accessibilityLabel: string;
   href: Href;
-  icon: FeatherIconName;
+  icon: number;
+  filledIcon?: number;
   match: string[];
   tutorialId?: TutorialTargetId;
   type: 'standard' | 'search';
@@ -22,15 +28,17 @@ const navItems: {
   {
     accessibilityLabel: '홈',
     href: '/main',
-    icon: 'home',
+    icon: Icons.navigation.home,
+    filledIcon: Icons.navigation.homeFilled,
     match: ['/main'],
     tutorialId: 'home-nav',
     type: 'standard',
   },
   {
-    accessibilityLabel: '미션',
+    accessibilityLabel: '지도',
     href: '/map',
-    icon: 'flag',
+    icon: Icons.navigation.map,
+    filledIcon: Icons.navigation.mapFilled,
     match: ['/mission/detail', '/mission/locked', '/map', '/map/district'],
     tutorialId: 'mission-nav',
     type: 'standard',
@@ -38,21 +46,23 @@ const navItems: {
   {
     accessibilityLabel: '검색',
     href: '/search',
-    icon: 'search',
+    icon: Icons.navigation.search,
     match: ['/search'],
     type: 'search',
   },
   {
     accessibilityLabel: '일정',
     href: '/trip/hub',
-    icon: 'calendar',
+    icon: Icons.navigation.calendar,
+    filledIcon: Icons.navigation.calendarFilled,
     match: ['/trip', '/trip/hub', '/trip/invite', '/trip/active', '/trip/after', '/trip/result'],
     type: 'standard',
   },
   {
     accessibilityLabel: '프로필',
     href: '/main/profile',
-    icon: 'user',
+    icon: Icons.navigation.profile,
+    filledIcon: Icons.navigation.profileFilled,
     match: ['/main/profile', '/main/profile-edit'],
     tutorialId: 'profile-nav',
     type: 'standard',
@@ -67,9 +77,9 @@ export function BottomNavigationBar() {
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const bottomInset = Math.max(insets.bottom, 0);
-  const homeTarget = useTutorialTarget('home-nav', { height: 44, offsetY: 26, width: 44 });
-  const missionTarget = useTutorialTarget('mission-nav', { height: 44, offsetY: 26, width: 44 });
-  const profileTarget = useTutorialTarget('profile-nav', { height: 44, offsetY: 26, width: 44 });
+  const homeTarget = useTutorialTarget('home-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
+  const missionTarget = useTutorialTarget('mission-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
+  const profileTarget = useTutorialTarget('profile-nav', { height: Size.navTutorialTarget, offsetY: 26, width: Size.navTutorialTarget });
 
   if (hiddenPathnames.includes(pathname)) {
     return null;
@@ -81,7 +91,6 @@ export function BottomNavigationBar() {
         {navItems.map((item) => {
           const isActive = isActivePath(pathname, item.match);
           const isSearch = item.type === 'search';
-          const color = isSearch ? '#ffffff' : isActive ? '#6EA4BF' : '#8A9194';
           const tutorialTarget = item.tutorialId === 'home-nav'
             ? homeTarget
             : item.tutorialId === 'mission-nav'
@@ -99,7 +108,7 @@ export function BottomNavigationBar() {
               accessibilityLabel={item.accessibilityLabel}
               accessibilityRole="button"
               accessibilityState={{ selected: isActive }}
-              hitSlop={10}
+              hitSlop={16}
               key={item.accessibilityLabel}
               onPress={handlePress}
               onLayout={tutorialTarget?.onLayout}
@@ -107,9 +116,13 @@ export function BottomNavigationBar() {
               style={[styles.item, isSearch && styles.searchItem]}>
               <View style={[isSearch ? styles.searchButton : styles.iconSlot]}>
                 {isSearch ? (
-                  <Image contentFit="contain" source={require('@/assets/svg/navigation_bar/search.svg')} style={styles.searchIcon} />
+                  <Image contentFit="contain" source={item.icon} style={styles.searchIcon} />
                 ) : (
-                  <Feather name={item.icon} size={22} color={color} />
+                  <Image
+                    contentFit="contain"
+                    source={isActive ? item.filledIcon : item.icon}
+                    style={styles.navIcon}
+                  />
                 )}
               </View>
             </Pressable>
@@ -120,7 +133,7 @@ export function BottomNavigationBar() {
   );
 }
 
-export const BOTTOM_NAVIGATION_RESERVED_HEIGHT = 52;
+export const BOTTOM_NAVIGATION_RESERVED_HEIGHT = Size.navigationHeight;
 
 const styles = StyleSheet.create({
   wrapper: {
@@ -131,34 +144,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: BOTTOM_NAVIGATION_RESERVED_HEIGHT,
     justifyContent: 'space-between',
-    paddingHorizontal: 28,
+    paddingHorizontal: Spacing[28],
   },
   item: {
     alignItems: 'center',
-    height: 58,
+    height: Size.navigationItemHeight,
     justifyContent: 'center',
-    width: 48,
+    width: Size.navigationItemWidth,
   },
   searchItem: {
     transform: [{ translateY: -12 }],
-    width: 58,
+    width: Size.navigationSearchWidth,
   },
   iconSlot: {
     alignItems: 'center',
-    height: 42,
+    height: Size.iconSlot,
     justifyContent: 'center',
-    width: 42,
+    width: Size.iconSlot,
   },
   searchButton: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
-    height: 52,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    height: Size.search,
     justifyContent: 'center',
-    width: 52,
+    width: Size.search,
   },
   searchIcon: {
-    height: 20,
-    width: 20,
+    height: IconSize.navigation,
+    width: IconSize.navigation,
+  },
+  navIcon: {
+    height: IconSize.navigation,
+    width: IconSize.navigation,
   },
 });

@@ -1,47 +1,60 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
-import { LocalizedText as Text } from '@/components/localized-text';
+import {
+  AspectRatio,
+  Brand,
+  FontWeight,
+  Images,
+  LineHeight,
+  Radius,
+  Size,
+  Spacing,
+} from '@/constants/design';
+import { AppText } from '@/components/ui/app-text';
 import { ScalePressable } from '@/components/scale-pressable';
 import { useResponsiveLayout } from '@/hooks/use-responsive-layout';
+import { AuthApiError, completeOnboarding, fetchAuthBootstrap } from '@/lib/auth-api';
+import { getAuthItem } from '@/lib/auth-storage';
+import { getRequestErrorMessage } from '@/lib/auth-error';
 
 const onboardingSteps = [
   {
     description: '해당 카테고리의 지역만 활성화되고,\n이를 클릭하면 미션 카드가 나와요\n(현재 일정에 미션을 추가할 수도 있어요)',
-    image: require('@/assets/svg/onboarding/step1.svg'),
+    image: Images.onboarding.step1,
     title: '미션 카테고리 선택',
   },
   {
     description: '해당 카테고리의 지역만 활성화되고,\n이를 클릭하면 미션 카드가 나와요\n(현재 일정에 미션을 추가할 수도 있어요)',
-    image: require('@/assets/svg/onboarding/step2.svg'),
+    image: Images.onboarding.step2,
     title: '미션 카테고리 선택',
   },
   {
     description: '많은 미션들을 확인하거나 추가할 수 있고,\n담긴 미션 카드를 누르면\n곧바로 해당 미션을 수행할 수 있어요',
-    image: require('@/assets/svg/onboarding/step3.svg'),
+    image: Images.onboarding.step3,
     title: '일정에서 미션 관리',
   },
   {
     description: '많은 미션들을 확인하거나 추가할 수 있고,\n담긴 미션 카드를 누르면\n곧바로 해당 미션을 수행할 수 있어요',
-    image: require('@/assets/svg/onboarding/step4.svg'),
+    image: Images.onboarding.step4,
     title: '일정에서 미션 관리',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step5.svg'),
+    image: Images.onboarding.step5,
     title: '미션 피드백',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step6.svg'),
+    image: Images.onboarding.step6,
     title: '미션 피드백',
   },
   {
     description: '서로의 사진에 댓글을 달고,\n매거진에 실릴 사진을 투표할 수 있어요\n매거진은 전체 일정이 끝나면 자동으로 완성돼요',
-    image: require('@/assets/svg/onboarding/step7.svg'),
+    image: Images.onboarding.step7,
     title: '미션 피드백',
   },
 ] as const;
@@ -49,18 +62,74 @@ const onboardingSteps = [
 export default function MissionCategoryScreen() {
   const { bottomSafeInset, height, topSafeInset, width } = useResponsiveLayout();
   const [stepIndex, setStepIndex] = useState(0);
+  const [onboardingVersion, setOnboardingVersion] = useState<number | null>(null);
+  const [isFirstImageReady, setIsFirstImageReady] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const isHandlingStep = useRef(false);
   const currentStep = onboardingSteps[stepIndex];
   const isLastStep = stepIndex === onboardingSteps.length - 1;
-  const imageWidth = Math.min(Math.max(width * 0.46, 178), 210);
-  const imageHeight = imageWidth * (340 / 168);
+  const imageWidth = Math.min(Math.max(width * 0.46, Size.onboardingMin), Size.onboardingMax);
+  const imageHeight = imageWidth / AspectRatio.onboarding;
+
+  useEffect(() => {
+    let isActive = true;
+
+    if (!getAuthItem('access_token')) {
+      router.replace('/login');
+      return () => {
+        isActive = false;
+      };
+    }
+
+    void fetchAuthBootstrap()
+      .then((bootstrap) => {
+        if (!isActive) {
+          return;
+        }
+
+        if (!bootstrap.terms.is_accepted) {
+          router.replace('/terms');
+          return;
+        }
+
+        if (bootstrap.onboarding.is_completed) {
+          router.replace('/main');
+          return;
+        }
+
+        setOnboardingVersion(bootstrap.onboarding.required_version);
+      })
+      .catch(() => {
+        if (isActive) {
+          router.replace('/login');
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   useEffect(() => {
     // The onboarding SVGs contain large embedded PNGs. Load them in parallel
     // when the first step opens so changing steps can reuse the memory cache.
-    onboardingSteps.forEach(({ image }) => {
+    let isActive = true;
+
+    void Image.loadAsync(onboardingSteps[0].image)
+      .catch(() => undefined)
+      .then(() => {
+        if (isActive) {
+          setIsFirstImageReady(true);
+        }
+      });
+
+    onboardingSteps.slice(1).forEach(({ image }) => {
       void Image.loadAsync(image).catch(() => undefined);
     });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -69,7 +138,7 @@ export default function MissionCategoryScreen() {
     isHandlingStep.current = false;
   }, [stepIndex]);
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (isHandlingStep.current) {
       return;
     }
@@ -77,20 +146,57 @@ export default function MissionCategoryScreen() {
     isHandlingStep.current = true;
 
     if (isLastStep) {
-      router.replace('/main');
+      if (onboardingVersion === null) {
+        isHandlingStep.current = false;
+        return;
+      }
+
+      try {
+        await completeOnboarding(onboardingVersion);
+        router.replace('/main');
+      } catch (error) {
+        if (error instanceof AuthApiError && error.code === 'ONBOARDING_VERSION_MISMATCH') {
+          try {
+            const latest = await fetchAuthBootstrap();
+
+            if (latest.onboarding.is_completed) {
+              router.replace('/main');
+              return;
+            }
+
+            setOnboardingVersion(latest.onboarding.required_version);
+            setStepIndex(0);
+            setErrorMessage('온보딩이 업데이트되어 처음부터 다시 진행해 주세요.');
+          } catch (refreshError) {
+            setErrorMessage(getRequestErrorMessage(refreshError));
+          }
+        } else {
+          setErrorMessage(getRequestErrorMessage(error));
+        }
+      } finally {
+        isHandlingStep.current = false;
+      }
       return;
     }
 
     setStepIndex((currentIndex) => currentIndex + 1);
   };
 
+  if (onboardingVersion === null || !isFirstImageReady) {
+    return (
+      <View style={[styles.container, styles.loadingContainer]}>
+        <ActivityIndicator color={Brand[400]} />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Svg height={height} pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} width={width}>
         <Defs>
           <LinearGradient id="onboarding-background" x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor="#BDEAFB" stopOpacity="0.7" />
-            <Stop offset="0.24" stopColor="#BDEAFB" stopOpacity="0.32" />
+            <Stop offset="0" stopColor={Brand[200]} stopOpacity="0.7" />
+            <Stop offset="0.24" stopColor={Brand[200]} stopOpacity="0.32" />
             <Stop offset="0.56" stopColor="#FFFFFF" stopOpacity="0" />
           </LinearGradient>
         </Defs>
@@ -101,14 +207,14 @@ export default function MissionCategoryScreen() {
         style={[
           styles.content,
           {
-            paddingBottom: bottomSafeInset + 28,
-            paddingTop: Math.max(topSafeInset + 52, height * 0.145),
+            paddingBottom: bottomSafeInset + Spacing[28],
+            paddingTop: Math.max(topSafeInset + Spacing.onboardingTop, height * 0.145),
           },
         ]}>
         <View style={styles.copy}>
-          <Text style={styles.stepLabel}>step{stepIndex + 1}</Text>
-          <Text style={styles.title}>{currentStep.title}</Text>
-          <Text style={styles.subtitle}>{currentStep.description}</Text>
+          <AppText variant="label" style={styles.stepLabel}>step{stepIndex + 1}</AppText>
+          <AppText variant="heading" style={styles.title}>{currentStep.title}</AppText>
+          <AppText variant="body" style={styles.subtitle}>{currentStep.description}</AppText>
         </View>
 
         <Image
@@ -116,7 +222,7 @@ export default function MissionCategoryScreen() {
           cachePolicy="memory-disk"
           contentFit="contain"
           source={currentStep.image}
-          style={[styles.image, { height: imageHeight, marginTop: Math.max(26, height * 0.035), width: imageWidth }]}
+          style={[styles.image, { height: imageHeight, marginTop: Math.max(Spacing.sectionTop, height * 0.035), width: imageWidth }]}
           transition={0}
         />
 
@@ -129,8 +235,9 @@ export default function MissionCategoryScreen() {
         <View style={styles.spacer} />
 
         <ScalePressable accessibilityRole="button" onPress={handleNext} pressGuard={false} style={styles.button}>
-          <Text style={styles.buttonText}>{isLastStep ? '여행 시작하기' : '다음'}</Text>
+          <AppText variant="button" style={styles.buttonText}>{isLastStep ? '여행 시작하기' : '다음'}</AppText>
         </ScalePressable>
+        {errorMessage ? <AppText variant="message" style={styles.errorText}>{errorMessage}</AppText> : null}
       </View>
     </View>
   );
@@ -141,32 +248,30 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     flex: 1,
   },
+  loadingContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   content: {
     flex: 1,
-    paddingHorizontal: 24,
+    paddingHorizontal: Spacing.screenHorizontal,
   },
   copy: {
     alignItems: 'flex-start',
   },
   stepLabel: {
     color: '#8A9194',
-    fontSize: 12,
-    fontWeight: '500',
-    lineHeight: 17,
-    marginBottom: 6,
+    lineHeight: LineHeight.caption,
+    marginBottom: Spacing[6],
   },
   title: {
     color: '#10161F',
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 34,
+    lineHeight: LineHeight.onboardingTitle,
   },
   subtitle: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
-    marginTop: 21,
+    fontWeight: FontWeight.medium,
+    marginTop: Spacing[21],
   },
   image: {
     alignSelf: 'center',
@@ -174,33 +279,36 @@ const styles = StyleSheet.create({
   progress: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 6,
+    gap: Spacing.iconGap,
     justifyContent: 'center',
-    marginTop: 14,
+    marginTop: Spacing[14],
   },
   progressDot: {
     backgroundColor: '#D5E0E4',
-    borderRadius: 2,
-    height: 4,
-    width: 4,
+    borderRadius: Radius.dot,
+    height: Size.dotSmall,
+    width: Size.dotSmall,
   },
   activeProgressDot: {
-    backgroundColor: '#63B5CD',
+    backgroundColor: Brand[400],
   },
   spacer: {
     flex: 1,
   },
   button: {
     alignItems: 'center',
-    backgroundColor: '#63B5CD',
-    borderRadius: 999,
-    height: 63,
+    backgroundColor: Brand[400],
+    borderRadius: Radius.pill,
+    height: Size.primaryButtonHeight,
     justifyContent: 'center',
     width: '100%',
   },
   buttonText: {
     color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
+  },
+  errorText: {
+    color: '#D26A6A',
+    marginTop: Spacing.sm,
+    textAlign: 'center',
   },
 });

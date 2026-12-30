@@ -1,39 +1,37 @@
 // 지도 asset, 구역 터치 영역과 관련 상수 데이터입니다.
+import {
+  AspectRatio,
+  Icons,
+  Images,
+} from '@/constants/design';
 import type { CategoryItem, MapPieceTarget, MissionTheme } from './types';
 
-export const dividedMap = require('@/assets/svg/map/demo_map.svg');
+export const dividedMap = Images.map.overview;
 
 export const themeMapByCategory: Record<MissionTheme, number> = {
-  MOUNTAIN: require('@/assets/svg/map/mountain_map.svg'),
-  SEA: require('@/assets/svg/map/sea_map.svg'),
-  CITY: require('@/assets/svg/map/city_map.svg'),
-  DEMO: dividedMap,
+  MOUNTAIN: Images.map.mountain,
+  SEA: Images.map.sea,
+  CITY: Images.map.city,
 };
 
 export const categoryItems: CategoryItem[] = [
   {
-    icon: require('@/assets/svg/theme_icon/mountain.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/mountain_filled.svg'),
+    icon: Icons.map.mountain,
+    selectedIcon: Icons.map.mountainFilled,
     label: '산',
     value: 'MOUNTAIN',
   },
   {
-    icon: require('@/assets/svg/theme_icon/sea.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/sea_filled.svg'),
+    icon: Icons.map.sea,
+    selectedIcon: Icons.map.seaFilled,
     label: '바다',
     value: 'SEA',
   },
   {
-    icon: require('@/assets/svg/theme_icon/city.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/city_filled.svg'),
+    icon: Icons.map.city,
+    selectedIcon: Icons.map.cityFilled,
     label: '도시',
     value: 'CITY',
-  },
-  {
-    icon: require('@/assets/svg/theme_icon/flag.svg'),
-    selectedIcon: require('@/assets/svg/theme_icon/flag_filled.svg'),
-    label: '데모',
-    value: 'DEMO',
   },
 ];
 
@@ -56,9 +54,9 @@ export const mapPieceTargets: MapPieceTarget[] = [
   { number: 16, district: '기장군', districtCode: 'GIJANG', x: 0.815, y: 0.247 },
 ];
 
-export const districtTouchPolygons: Record<number, string> = {
-  1: '0.02,0.46 0.30,0.50 0.28,0.86 0.04,0.86 0.02,0.68',
-  2: '0.27,0.66 0.44,0.69 0.44,0.83 0.26,0.88 0.20,0.76',
+const baseDistrictTouchPolygons: Record<number, string> = {
+  1: '0.02,0.36 0.30,0.50 0.28,0.86 0.04,0.86 0.02,0.68',
+  2: '0.17,0.56 0.44,0.69 0.44,0.83 0.26,0.88 0.20,0.76',
   3: '0.28,0.45 0.43,0.43 0.42,0.60 0.31,0.63 0.24,0.55',
   4: '0.36,0.23 0.51,0.18 0.51,0.38 0.43,0.44 0.33,0.36',
   5: '0.50,0.17 0.67,0.16 0.69,0.34 0.60,0.39 0.49,0.35',
@@ -75,15 +73,78 @@ export const districtTouchPolygons: Record<number, string> = {
   16: '0.68,0.02 0.98,0.02 0.96,0.37 0.80,0.42 0.67,0.31',
 };
 
-export const DEFAULT_THEME_DISTRICTS: Record<MissionTheme, string[]> = {
-  MOUNTAIN: [],
-  SEA: [],
-  CITY: [],
-  DEMO: [],
+type DistrictTouchAdjustment = {
+  moveX?: number;
+  moveY?: number;
+  scale?: number;
+  scaleX?: number;
+  scaleY?: number;
 };
 
-export const MAP_ASPECT_RATIO = 1;
-export const MISSION_FRAME_ASPECT_RATIO = 164 / 209;
+// 이동값은 각 구역의 기존 bounds 크기를 기준으로 한 비율입니다.
+const districtTouchAdjustments: Record<number, DistrictTouchAdjustment> = {
+  1: { moveX: 0.05, scaleX: 0.8 }, // 강서구: 가로 길이 축소, 오른쪽으로 조금
+  2: { moveX: 0.25, moveY: -0.15, scale: 1 / 2 }, // 사하구: 기존 크기의 1.5배, 조금 아래
+  3: { moveX: 0.45, moveY: -0.25, scaleX: 0.4, scaleY: 0.6 }, // 사상구: 남구와 같은 크기, 왼쪽·아래쪽으로 조금 이동
+  4: { moveX: 0.15, moveY: 0.15, scale: 1 / 2 }, // 북구: 좌측으로 조금, 살짝 위
+  5: { moveX: -0.1, scale: 3 / 4 }, // 금정구: 3/4, 좌측으로 조금
+  6: { moveX: -0.1, moveY: -0.15, scaleX: 0.6, scaleY: 3 / 4 }, // 동래구: 가로 길이 추가 축소, 오른쪽으로 조금
+  7: { moveX: -0.1, moveY: -0.2, scaleX: 0.8, scaleY: 0.72 }, // 연제구: 세로 길이 조금 축소, 우측 위
+  8: { moveX: 0.25, moveY: -0.25, scale: 1 / 2 }, // 부산진구: 1/2, 우측 위
+  9: { moveX: 0.15, moveY: -0.5, scale: 0.26 }, // 서구: 기존 크기의 1.3배, 살짝 좌측
+  11: { moveX: -0.35, moveY: -0.45, scale: 0.8 }, // 중구: 0.8배, 살짝 위
+  12: { moveY: -0.1, scale: 1 / 2 }, // 수영구: 1/2, 조금 위
+  13: { moveY: -0.4, scaleX: 0.4, scaleY: 0.5 }, // 남구: 아래쪽을 줄여 세로 길이 축소
+  14: { moveX: 0.05, moveY: -0.75, scale: 1 / 4 }, // 영도구: 1/4, 우측 위로 조금
+  15: { moveX: -0.25, moveY: -0.15, scaleX: 1 / 3, scaleY: 1 / 2 }, // 해운대구: 세로가 더 긴 1/3 크기, 우측으로 조금
+  16: { moveX: -0.15, scale: 3 / 4 }, // 기장군: 3/4, 살짝 좌측
+};
+
+function adjustDistrictTouchPolygon(points: string, adjustment: DistrictTouchAdjustment) {
+  const coordinates = points.split(' ').map((point) => {
+    const [x, y] = point.split(',').map(Number);
+
+    return { x, y };
+  });
+  const xValues = coordinates.map((coordinate) => coordinate.x);
+  const yValues = coordinates.map((coordinate) => coordinate.y);
+  const minX = Math.min(...xValues);
+  const maxX = Math.max(...xValues);
+  const minY = Math.min(...yValues);
+  const maxY = Math.max(...yValues);
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+  const width = maxX - minX;
+  const height = maxY - minY;
+  const scaleX = adjustment.scaleX ?? adjustment.scale ?? 1;
+  const scaleY = adjustment.scaleY ?? adjustment.scale ?? 1;
+
+  return coordinates
+    .map((coordinate) => {
+      const x = centerX + (coordinate.x - centerX) * scaleX + width * (adjustment.moveX ?? 0);
+      const y = centerY + (coordinate.y - centerY) * scaleY + height * (adjustment.moveY ?? 0);
+
+      return `${x.toFixed(4)},${y.toFixed(4)}`;
+    })
+    .join(' ');
+}
+
+export const districtTouchPolygons: Record<number, string> = Object.fromEntries(
+  Object.entries(baseDistrictTouchPolygons).map(([number, points]) => {
+    const adjustment = districtTouchAdjustments[Number(number)];
+
+    return [number, adjustment ? adjustDistrictTouchPolygon(points, adjustment) : points];
+  }),
+) as Record<number, string>;
+
+export const DEFAULT_THEME_DISTRICTS: Record<MissionTheme, string[]> = {
+  MOUNTAIN: ['DONGNAE', 'SAHA', 'SASANG', 'BUK', 'GEUMJEONG', 'BUSANJIN', 'NAM'],
+  SEA: ['GIJANG', 'HAEUNDAE', 'SUYEONG', 'YEONGDO', 'SEO', 'SAHA', 'JUNG'],
+  CITY: ['GANGSEO', 'BUK', 'DONGNAE', 'YEONJE', 'NAM', 'JUNG', 'BUSANJIN', 'SAHA'],
+};
+
+export const MAP_ASPECT_RATIO = AspectRatio.square;
+export const MISSION_FRAME_ASPECT_RATIO = AspectRatio.missionFrame;
 
 export function getPolygonBounds(points: string) {
   const coordinates = points.split(' ').map((point) => {

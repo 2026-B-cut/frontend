@@ -1,5 +1,11 @@
 import { StyleSheet } from 'react-native';
 
+import {
+  FontWeight,
+  Size,
+  Spacing,
+} from '@/constants/design';
+
 // 투표 대기 화면의 결과 안내와 장식 스타일입니다.
 export const styles = StyleSheet.create({
   container: {
@@ -9,34 +15,32 @@ export const styles = StyleSheet.create({
   },
   title: {
     color: '#2D3C43',
-    fontSize: 24,
-    fontWeight: '600',
-    marginTop: 100,
+    marginTop: Spacing.voteWaitingTop,
     textAlign: 'center',
   },
   effects: {
     ...StyleSheet.absoluteFillObject,
   },
   pinkEffect: {
-    height: 375,
+    height: Size.pinkEffectHeight,
     left: -8,
     position: 'absolute',
     top: 165,
-    width: 270,
+    width: Size.pinkEffectWidth,
   },
   yellowEffect: {
-    height: 650,
+    height: Size.yellowEffectLargeHeight,
     position: 'absolute',
     right: -90,
     top: 120,
-    width: 550,
+    width: Size.yellowEffectLargeWidth,
   },
   blueEffect: {
     bottom: 72,
-    height: 386,
+    height: Size.blueEffectHeight,
     left: -20,
     position: 'absolute',
-    width: 303,
+    width: Size.blueEffectWidth,
   },
   copy: {
     bottom: 118,
@@ -46,9 +50,7 @@ export const styles = StyleSheet.create({
   },
   description: {
     color: '#8A9194',
-    fontSize: 14,
-    fontWeight: '500',
-    lineHeight: 21,
+    fontWeight: FontWeight.medium,
     textAlign: 'center',
   },
 });
