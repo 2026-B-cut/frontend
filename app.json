@@ -19,16 +19,6 @@
       "intentFilters": [
         {
           "action": "VIEW",
-          "category": ["BROWSABLE", "DEFAULT"],
-          "data": [
-            {
-              "scheme": "kakao632bc2c26ffd61c3edfcdcdcc4169436",
-              "host": "kakaolink"
-            }
-          ]
-        },
-        {
-          "action": "VIEW",
           "autoVerify": true,
           "category": [
             "BROWSABLE",
@@ -88,12 +78,7 @@
         }
       ],
       "expo-secure-store",
-      [
-        "@react-native-seoul/kakao-login",
-        {
-          "kakaoAppKey": "632bc2c26ffd61c3edfcdcdcc4169436"
-        }
-      ],
+      "@react-native-seoul/kakao-login",
       [
         "expo-build-properties",
         {

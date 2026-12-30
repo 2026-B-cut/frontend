@@ -363,10 +363,6 @@ export const TextSymbol = {
     fontSize: 64,
     lineHeight: 72,
   },
-  wave: {
-    fontSize: 28,
-    lineHeight: 32,
-  },
   avatar: {
     lineHeight: 62,
   },

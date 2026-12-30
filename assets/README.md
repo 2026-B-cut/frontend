@@ -33,5 +33,4 @@ import { Icons, IconSize } from '@/constants/design';
 
 - 앱 아이콘과 웹 파비콘은 `public/favicon.png`, 시작 화면 이미지는 `assets/app/splash_icon.png`를 사용합니다. 경로는 `app.json`에서 관리합니다.
 - 브랜드 색상을 변경한 뒤 `npm run colors:sync`를 실행하면 `assets/`의 SVG에서 `data-brand` 표시가 있는 색상이 갱신됩니다.
-- `asset-archive/originals/`에는 PNG와 같은 기능별 경로로 변환 전 SVG를 보관합니다.
-- `asset-archive/unused/`에는 정리할 때 직접 참조를 찾지 못한 파일을 기존 경로대로 보관합니다. 다시 사용할 때는 해당 기능 폴더로 옮긴 뒤 등록합니다.
+- 변환 전 SVG와 이전 이미지가 필요하면 Git 커밋 `89a2823`의 `asset-archive/originals/`와 `asset-archive/unused/`에서 찾을 수 있습니다. 다시 사용할 때는 해당 기능 폴더에 복사한 뒤 등록합니다.

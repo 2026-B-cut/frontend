@@ -57,7 +57,6 @@ export const Size = {
   navigationItemHeight: 58,
   navigationItemWidth: 48,
   navigationSearchWidth: 58,
-  parallaxHeight: 250,
   tabHeight: 54,
   tabIndicatorHeight: 2,
   tabIndicatorWidth: 26,
